@@ -259,7 +259,7 @@ const SVG = {
   web: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
 };
 const ICO_IF = { cli: ["cli", "terminal"], tui: ["cli", "terminal UI"], "ide-extension": ["ide", "editor extension"], ide: ["ide", "its own editor"],
-  desktop: ["desktop", "desktop app"], web: ["web", "web app"], api: ["web", "API"], "chat-apps": ["web", "chat apps"] };
+  desktop: ["desktop", "desktop app"], web: ["web", "web app"], api: ["web", "API"], "chat-apps": ["web", "chat apps"], mobile: ["desktop", "mobile app"] };
 function modelIco(f) {
   if (!f.models) return `<span class="ico no" title="model support not verified yet">?</span>`;
   const any = f.models === "any";
@@ -285,13 +285,15 @@ const colorOf = h => HCOL[h.id] ? `var(--lab-${HCOL[h.id]})` : "var(--accent)";
   hs.forEach(h => h.weekly.forEach(([w, n]) => { series[w] = (series[w] || 0) + n; }));
   const weeks = Object.keys(series).sort().slice(-52);
   const tot = weeks.map(w => series[w]);
-  const yearAgo = tot.length > 50 ? tot[0] : null;
+  /* four weeks against the same four a year earlier: a single week can be Christmas */
+  const allw = Object.keys(series).sort(), sum4 = ws => ws.reduce((a, w) => a + series[w], 0);
+  const mult = allw.length >= 56 ? sum4(allw.slice(-4)) / sum4(allw.slice(-56, -52)) : null;
   const top = DATA.tbench.rows[0];
   const since30 = new Date(Date.parse(DATA.as_of) - 30 * 864e5).toISOString().slice(0, 10);
   const rel30 = hs.reduce((s, h) => s + h.releases.filter(d => d >= since30).length, 0);
   $("kpis").innerHTML = `
     <div class="kpi"><div><div class="k">Downloads, week of ${fmt.day(DATA.week)}</div><div class="v">${fmt.num(weekTotal)}</div>
-      <div class="s">${yearAgo ? `<b class="up">${(weekTotal / yearAgo).toFixed(1)}×</b> a year ago, across the tracked harnesses` : "across the tracked harnesses"}</div></div>${spark(tot)}</div>
+      <div class="s">${mult ? `<b class="up">${mult.toFixed(0)}×</b> a year ago (four-week average), across the tracked harnesses` : "across the tracked harnesses"}</div></div>${spark(tot)}</div>
     <div class="kpi"><div><div class="k">Best on ${esc(DATA.tbench.title)}</div><div class="v">${top ? top.accuracy.toFixed(1) + "%" : "—"}</div>
       <div class="s">${top ? `${esc(top.agent)} + ${esc(top.model)}` : ""}</div></div></div>
     <div class="kpi"><div><div class="k">Releases in the last 30 days</div><div class="v">${rel30}</div>

@@ -690,7 +690,7 @@
     <div class="eyebrow">Models · hardware · harnesses · data as of <span class="asof">24 Sep 2026</span></div>
     <h1>Artificial Acceleration<br><span class="thin">How fast AI is moving: the models, the machines, the agents.</span></h1>
     <p class="lede">
-      Every frontier lab published calls to pace or throttle AI development in 2026, while shipping faster than ever.
+      In 2026 OpenAI and Anthropic called for a slower pace, and paused or delayed training to match, while releases kept coming.
       Nine labs over <span id="tlwin">four years</span>, every release dated, measured two ways:
       <b>how many models shipped</b>, and <b>how much smarter they got</b>. Then what it costs to run them, and the agents that put them to work.
     </p>
@@ -768,6 +768,10 @@
           <button data-gap="region" aria-pressed="true">US vs China</button>
           <button data-gap="weights" aria-pressed="false">Closed vs open weights</button>
         </div>
+        <div class="seg mini" id="idxseg" hidden title="Artificial Analysis rebuilt its index in October 2026; the two scales cannot be compared">
+          <button data-idx="new" aria-pressed="false"></button>
+          <button data-idx="old" aria-pressed="true"></button>
+        </div>
         <span class="kicker" id="chartKicker" aria-live="polite"></span>
       </div>
       <div class="scrollx"><svg class="chart" id="chart" width="1400" height="470"></svg></div>
@@ -784,7 +788,7 @@
 
   <footer>
     <span id="srcLine"></span>
-    <span class="attr">Benchmark data: <b>Artificial Analysis</b> — artificialanalysis.ai · index v4.3.2. Release dates cross-checked against each lab’s own announcement.</span>
+    <span class="attr">Benchmark data: <b>Artificial Analysis</b> — artificialanalysis.ai · Intelligence Index __IDX__. Release dates cross-checked against each lab’s own announcement.</span>
     <span class="proj">A project of the <a href="https://resonantdao.com" target="_blank" rel="noopener">ResonantDAO</a></span>
     <span>Data as of <span class="asof">24 Sep 2026</span> · refreshed every six hours</span>
     <span class="flinks"><a href="feed.xml">Atom feed</a> · <a href="sitemap.xml">All release pages</a></span>
@@ -1027,7 +1031,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 /* ---------------- state ---------------- */
-const S = { win: 48, mode: "rel", gap: "region", labs: new Set(DATA.labs.map(l => l.id)), focus: null, cursor: null };
+const S = { win: 48, mode: "rel", gap: "region", idx: null, labs: new Set(DATA.labs.map(l => l.id)), focus: null, cursor: null };
 let resetReplay = () => {};                 // filled in by the replay control below
 /* the right edge of what is currently revealed: the scrub cursor, or now */
 const cutEnd = () => (S.cursor && S.cursor < NOW ? S.cursor : NOW);
@@ -1112,11 +1116,32 @@ function tickMonths(start, end, step) {
    windows keep an `n` flag so the curated ones stay visually emphasised. */
 const NOTABLE_KEY = new Set(DATA.rows.map(r => r.lab + "|" + r.m + "|" + r.d));
 const FULL = (DATA.stream || []).map(r => ({
-  d: r.d, lab: r.l, m: r.m, ii: r.i === undefined ? null : r.i,
+  d: r.d, lab: r.l, m: r.m, ii: r.i ?? null, ii5: r.i ?? null, ii4: r.j ?? null,
   est: r.e ? 1 : 0, note: "", n: NOTABLE_KEY.has(r.l + "|" + r.m + "|" + r.d),
   u: r.u, open: !!r.o, price: r.p === undefined ? null : r.p,
 }));
-const CURATED = DATA.rows.map(r => Object.assign({}, r, { n: true }));
+const CURATED = DATA.rows.map(r => Object.assign({}, r, { n: true, ii5: r.ii ?? null, ii4: r.ii4 ?? null }));
+/* ---------- two index versions, never mixed ----------
+   Artificial Analysis rebuilt its Intelligence Index on 27 October 2026 and re-scored only
+   current models, so each row carries both measurements and the charts read one at a time:
+   the older version for the long windows (it has the history), the current one for the
+   recent windows (it has the newest models), or whichever the reader picks. */
+const IDX = DATA.meta.idx || {};
+const idxNow = () => (IDX.old_label ? (S.idx || (S.win > 6 ? "old" : "new")) : "new");
+/* the older version stops where Artificial Analysis stopped publishing it: lines must not run on to today */
+const idxEnd = () => (idxNow() === "old" && IDX.old_last ? D(IDX.old_last).getTime() : Infinity);
+const idxLabel = () => (idxNow() === "old" ? IDX.old_label : IDX.label) || "";
+function applyIdx() {
+  const k = idxNow() === "old" ? "ii4" : "ii5";
+  FULL.forEach(r => { r.ii = r[k]; }); CURATED.forEach(r => { r.ii = r[k]; });
+  document.querySelectorAll("#idxseg button").forEach(b => {
+    const old = b.dataset.idx === "old";
+    b.textContent = old ? `Index ${IDX.old_label}: history` : `Index ${IDX.label}: today's models`;
+    b.setAttribute("aria-pressed", String(b.dataset.idx === idxNow()));
+  });
+}
+/* one row's score wherever it is shown on its own: the current version if it has one */
+const scoreText = r => r.ii5 !== null ? `<b>${r.ii5}</b> index ${IDX.label || ""}` : r.ii4 !== null ? `<b>${r.ii4}</b> index ${IDX.old_label}` : "";
 const plotRows = () => (S.win > 12 && FULL.length ? FULL : CURATED);
 /* cost and the gaps are about the whole field: a cheap model that beats a threshold
    is rarely a "notable" one, so those two modes always read the full record */
@@ -1201,6 +1226,7 @@ document.querySelectorAll("#gapseg button").forEach(b => b.onclick = () => {
   document.querySelectorAll("#gapseg button").forEach(x => x.setAttribute("aria-pressed", x === b));
   morph(sync);
 });
+document.querySelectorAll("#idxseg button").forEach(b => b.onclick = () => { S.idx = b.dataset.idx; morph(sync); });
 document.querySelectorAll("#modeseg button").forEach(b => b.onclick = () => {
   S.mode = b.dataset.mode;
   document.querySelectorAll("#modeseg button").forEach(x => x.setAttribute("aria-pressed", x === b));
@@ -1262,13 +1288,13 @@ function drawTimeline() {
       el.setAttribute("aria-label",
         `${lab.short} ${r.m}, released ${dayLabel(r.d)}` +
         (r.n ? ", notable release" : ", from the full release record") +
-        (r.ii ? `, intelligence index ${r.ii}${r.est ? " estimated" : ""}` : ", no index score") +
+        (scoreText(r) ? ", intelligence " + scoreText(r).replace(/<\/?b>/g, "") : ", no index score") +
         ". Enter isolates this lab; click opens its page.");
       if (!firstDot) firstDot = el;
       el.innerHTML = `<span class="tip">
           <span class="t1">${lab.short} &middot; ${dayLabel(r.d)}</span>
           <span class="t2">${r.m}</span>
-          ${r.ii ? `<span class="sc"><b>${r.ii}</b> index${r.est ? " (est.)" : ""}</span>` : `<span class="sc">no index score</span>`}
+          <span class="sc">${scoreText(r) || "no index score"}</span>
           ${r.note ? `<span class="t3">${r.note}</span>` : ""}
           ${r.u ? `<span class="t4">click for its page &rarr;</span>` : ""}
         </span>`;
@@ -1439,7 +1465,7 @@ const shortName = m => m.replace(/^Claude /, "");
 function renderCap(svg) {
   const [start, end] = windowBounds();
   const H = CH, PADL = 46, PADB = 40, PADT = 18;
-  const cut = cutEnd(), t0 = start.getTime(), t1 = Math.min(end.getTime(), cut.getTime());
+  const cut = cutEnd(), t0 = start.getTime(), t1 = Math.min(end.getTime(), cut.getTime(), idxEnd());
   const src = plotRows().filter(r => S.labs.has(r.lab) && r.ii !== null && D(r.d).getTime() <= t1)
     .map(r => Object.assign({ t: D(r.d).getTime() }, r)).sort((a, b) => a.t - b.t || b.ii - a.ii);
   const labsOn = DATA.labs.filter(l => src.some(r => r.lab === l.id));
@@ -1487,7 +1513,7 @@ function renderCap(svg) {
   });
   if (fpath) {
     fpath += ` H${x(t1).toFixed(1)}`;
-    h += `<path class="frontier" d="${fpath} V${PADT + ph} H${PADL} Z"/>`;
+    h += `<path class="frontier" d="${fpath} V${PADT + ph} H${parseFloat(fpath.slice(1))} Z"/>`;   /* close under the first record, not at the axis */
   }
 
   const labels = [];
@@ -1618,6 +1644,9 @@ function placeLabels(svg, reqs, PADL, PADR, PADT, ph, railCut) {
 }
 
 const STAIR = `<svg class="stp" width="18" height="10" aria-hidden="true"><path d="M0 9H7V2H18" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+const idxNote = () => idxNow() === "old"
+  ? `Scores are index <b>${IDX.old_label}</b>, which has the history back to 2022 and ends on ${dayLabel(IDX.old_last)}, when Artificial Analysis replaced it; <b>newer models are on ${IDX.label}</b> (switch above). The two scales cannot be compared, so they are never drawn together.`
+  : `Scores are index <b>${IDX.label}</b>, the current version: only models still current in October 2026, and those released since, were scored on it. ${IDX.old_label ? `For the history back to 2022, switch to ${IDX.old_label}; the two scales cannot be compared.` : ""}`;
 const MODES = {
   rel: {
     title: "Releases over time", render: s => renderRel(s),
@@ -1630,19 +1659,19 @@ const MODES = {
   },
   cap: {
     title: "Intelligence over time", render: s => renderCap(s),
-    sub: () => "time on X · Artificial Analysis Intelligence Index on Y",
+    sub: () => `time on X · Artificial Analysis Intelligence Index ${idxLabel()} on Y`,
     legend: () => `<span class="lg">${STAIR}staircase = that lab's best score so far</span>
        <span class="lg"><span class="pt sm"></span>dot = a release</span>
        <span class="lg"><span class="pt ring"></span>ring = a new all-time high</span>
        <span class="lg">hover a lab to see its release-by-release path</span>`,
-    note: () => `<b>Reading it:</b> each staircase is a lab's best <b>max-effort</b> score to date. It steps up only when that lab beats its own record, so a tall, frequent staircase is a lab improving fast; cheaper models that score lower stay as dots beneath it. Scores are from index <b>v4.3.2</b> — comparable to each other, but historical values were re-measured on the current index, and those flagged <b>(est.)</b> are AA's own estimates. Effort levels are not identical across labs (Google publishes "high", others "max"/"xhigh"), so treat small gaps as noise.`,
+    note: () => `<b>Reading it:</b> each staircase is a lab's best <b>max-effort</b> score to date. It steps up only when that lab beats its own record, so a tall, frequent staircase is a lab improving fast; cheaper models that score lower stay as dots beneath it. ${idxNote()} Effort levels are not identical across labs (Google publishes "high", others "max"/"xhigh"), so treat small gaps as noise.`,
   },
   cost: {
     title: "Cost of intelligence", render: s => renderCost(s),
     sub: () => "time on X · cheapest price per 1M tokens on Y (log scale) · every priced release",
     legend: () => `<span class="lg">${STAIR}staircase = the cheapest model so far that scores at least that much</span>
        <span class="lg"><span class="pt sm"></span>dot = a priced release</span>`,
-    note: () => `<b>Reading it:</b> each line answers "what is the cheapest way to buy this much intelligence?" — the lowest blended price (3 input : 1 output tokens) among models scoring at least the threshold. It only ever steps <b>down</b>, and the scale is logarithmic, so every gridline is 10× cheaper. Prices are today's list prices from Artificial Analysis, not the price on launch day: a model since cut in price pulls its line down from its release date. Unpriced models (preview, not on an API) are left out.`,
+    note: () => `<b>Reading it:</b> each line answers "what is the cheapest way to buy this much intelligence?" — the lowest blended price (3 input : 1 output tokens) among models scoring at least the threshold. It only ever steps <b>down</b>, and the scale is logarithmic, so every gridline is 10× cheaper. Prices are today's list prices from Artificial Analysis, not the price on launch day: a model since cut in price pulls its line down from its release date. Unpriced models (preview, not on an API) are left out. ${idxNote()}`,
   },
   gap: {
     title: "The gaps", render: s => renderGap(s),
@@ -1651,19 +1680,30 @@ const MODES = {
        <span class="lg"><span class="sw gb"></span>${GAPS[S.gap].b.label}</span>
        <span class="lg"><span class="sw gf"></span>shading = the gap between them</span>`,
     note: () => S.gap === "region"
-      ? `<b>Reading it:</b> each line is the best score anyone in that group had reached by that date. US: OpenAI, Anthropic, Google, xAI, Meta. China: DeepSeek, Alibaba (Qwen), Moonshot (Kimi), Z.ai. Labs switched off in the chips above drop out of their group.`
-      : `<b>Reading it:</b> each line is the best score reached by models of that kind by that date. Artificial Analysis does not publish licences, so open-weight status is <b>our classification</b>, by rule per lab (all of DeepSeek and Kimi; Meta's Llama line but not Muse; Qwen models published with a parameter count; Google's Gemma; OpenAI's gpt-oss; Z.ai except Turbo variants). It is the honest weak point of this view.`,
+      ? `<b>Reading it:</b> each line is the best score anyone in that group had reached by that date. US: OpenAI, Anthropic, Google, xAI, Meta. China: DeepSeek, Alibaba (Qwen), Moonshot (Kimi), Z.ai. Labs switched off in the chips above drop out of their group. ${idxNote()}`
+      : `<b>Reading it:</b> each line is the best score reached by models of that kind by that date. Artificial Analysis does not publish licences, so open-weight status is <b>our classification</b>, by rule per lab (all of DeepSeek and Kimi; Meta's Llama line but not Muse; Qwen models published with a parameter count; Google's Gemma; OpenAI's gpt-oss; Z.ai except Turbo variants). It is the honest weak point of this view. ${idxNote()}`,
   },
 };
+/* where the older index version ends, and why the lines stop there */
+function markIdxEnd(svg) {
+  if (S.mode === "rel" || idxNow() !== "old") return;
+  const [a, b] = windowBounds(), t = idxEnd();
+  if (t <= a.getTime() || t >= b.getTime()) return;
+  const PL = S.mode === "cost" ? 56 : 46, xx = PL + (t - a) / (b - a) * (W - PL - RAILW);
+  svg.insertAdjacentHTML("beforeend", `<line class="ax" x1="${xx}" x2="${xx}" y1="18" y2="${CH - 40}" stroke-dasharray="3 4" opacity=".7"/>
+    <text class="axl" x="${xx - 6}" y="${CH - 50}" text-anchor="end">${IDX.old_label} ends ${dayLabel(IDX.old_last)}; newer models are on ${IDX.label}</text>`);
+}
 function drawChart() {
   const svg = document.getElementById("chart");
   svg.setAttribute("viewBox", `0 0 ${W} ${CH}`);
   const M = MODES[S.mode] || MODES.rel;
   M.render(svg);
+  markIdxEnd(svg);
   paintChartFocus();
   document.getElementById("chartTitle").textContent = M.title;
   document.getElementById("chartSub").textContent = M.sub();
   document.getElementById("gapseg").hidden = S.mode !== "gap";
+  document.getElementById("idxseg").hidden = S.mode === "rel" || !IDX.old_label;
   document.getElementById("chartpanel").classList.toggle("gap-weights", S.mode === "gap" && S.gap === "weights");
   drawKicker();
   document.getElementById("legend").innerHTML = M.legend();
@@ -1688,7 +1728,7 @@ const priceTxt = v => v >= 100 ? `$${v.toFixed(0)}` : v >= 1 ? `$${v.toFixed(2)}
 function renderCost(svg) {
   const [start, end] = windowBounds();
   const H = CH, PADL = 56, PADB = 40, PADT = 18, PADR = RAILW;
-  const cut = cutEnd(), t0 = start.getTime(), t1 = Math.min(end.getTime(), cut.getTime());
+  const cut = cutEnd(), t0 = start.getTime(), t1 = Math.min(end.getTime(), cut.getTime(), idxEnd());
   const src = fieldRows().filter(r => S.labs.has(r.lab) && D(r.d).getTime() <= t1)
     .map(r => Object.assign({ t: D(r.d).getTime() }, r)).sort((a, b) => a.t - b.t);
   const priced = src.filter(r => r.price !== null && r.price > 0);
@@ -1754,7 +1794,7 @@ const levelAt = (steps, t) => { let v = null; for (const r of steps) { if (r.t <
 function renderGap(svg) {
   const [start, end] = windowBounds();
   const H = CH, PADL = 46, PADB = 40, PADT = 18, PADR = RAILW;
-  const cut = cutEnd(), t0 = start.getTime(), t1 = Math.min(end.getTime(), cut.getTime());
+  const cut = cutEnd(), t0 = start.getTime(), t1 = Math.min(end.getTime(), cut.getTime(), idxEnd());
   const src = fieldRows().filter(r => S.labs.has(r.lab) && r.ii !== null && D(r.d).getTime() <= t1)
     .map(r => Object.assign({ t: D(r.d).getTime() }, r)).sort((a, b) => a.t - b.t || b.ii - a.ii);
   const G = GAPS[S.gap];
@@ -1849,8 +1889,8 @@ const STALE_HOURS = 24;
   const box = document.getElementById("since");
   if (!box) return;
   const keyOf = r => r.lab + "|" + r.m + "|" + r.d;
-  const top = FULL.filter(r => r.ii !== null).reduce((a, r) => (!a || r.ii > a.ii ? r : a), null);
-  const cur = { t: Date.now(), keys: FULL.map(keyOf), idx: DATA.accel ? DATA.accel.value : null, top: top ? top.ii : null };
+  const top = FULL.filter(r => r.ii5 !== null).reduce((a, r) => (!a || r.ii5 > a.ii5 ? r : a), null);
+  const cur = { t: Date.now(), keys: FULL.map(keyOf), idx: DATA.accel ? DATA.accel.value : null, top: top ? top.ii5 : null, ver: IDX.label };
   let prev = null, held = null;
   try { prev = JSON.parse(localStorage.getItem("aa-seen") || "null"); } catch (e) {}
   try { held = JSON.parse(sessionStorage.getItem("aa-since") || "null"); } catch (e) {}
@@ -1858,20 +1898,20 @@ const STALE_HOURS = 24;
   let diff = held;
   if (!diff && prev && prev.keys && Date.now() - prev.t > 30 * 60 * 1000) {
     const seen = new Set(prev.keys);
-    diff = { t: prev.t, fresh: FULL.filter(r => !seen.has(keyOf(r))).map(keyOf), idx: prev.idx, top: prev.top };
+    diff = { t: prev.t, fresh: FULL.filter(r => !seen.has(keyOf(r))).map(keyOf), idx: prev.idx, top: prev.ver === IDX.label ? prev.top : null };
     try { sessionStorage.setItem("aa-since", JSON.stringify(diff)); } catch (e) {}
   }
   if (!diff) return;
   const fresh = FULL.filter(r => diff.fresh.includes(keyOf(r))).sort((a, b) => (a.d < b.d ? 1 : -1));
   const idxMoved = diff.idx !== null && DATA.accel && diff.idx !== DATA.accel.value;
-  const topMoved = diff.top !== null && top && top.ii > diff.top;
+  const topMoved = diff.top !== null && top && top.ii5 > diff.top;
   if (!fresh.length && !idxMoved && !topMoved) return;
   const when = new Date(diff.t).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
   const chips = fresh.slice(0, 8).map(r => `<a class="newchip" href="m/${r.u}/" style="--c:${byId[r.lab].hex}"><i></i>${r.m}</a>`).join("");
   box.innerHTML = `<span class="sincecap">Since your visit on ${when}</span>` +
     (fresh.length ? `<b>${fresh.length}</b> new release${fresh.length > 1 ? "s" : ""} ${chips}${fresh.length > 8 ? `<span class="more">+${fresh.length - 8} more</span>` : ""}` : "") +
     (idxMoved ? `<span class="moved">Acceleration Index <b>${diff.idx} &rarr; ${DATA.accel.value}</b></span>` : "") +
-    (topMoved ? `<span class="moved">Frontier <b>${diff.top} &rarr; ${top.ii}</b></span>` : "") +
+    (topMoved ? `<span class="moved">Frontier <b>${diff.top} &rarr; ${top.ii5}</b></span>` : "") +
     `<button class="sincex" type="button" aria-label="Dismiss">&times;</button>`;
   box.hidden = false;
   box.querySelector(".sincex").onclick = () => {
@@ -1888,7 +1928,7 @@ const CMP_WORDS = { 45: "45 days", 91: "three months", 182: "six months", 365: "
 function drawKicker() {
   const k = document.getElementById("chartKicker");
   if (!k) return;
-  const P = CMP_DAYS[S.win] || 365, words = CMP_WORDS[P], cut = cutEnd().getTime(), then = cut - P * day;
+  const P = CMP_DAYS[S.win] || 365, words = CMP_WORDS[P], cut = Math.min(cutEnd().getTime(), S.mode === "rel" ? Infinity : idxEnd()), then = cut - P * day;
   const rows = plotRows().filter(r => S.labs.has(r.lab));
   const field = fieldRows().filter(r => S.labs.has(r.lab)).map(r => Object.assign({ t: D(r.d).getTime() }, r))
     .sort((a, b) => a.t - b.t || (b.ii ?? -1) - (a.ii ?? -1));
@@ -1904,7 +1944,7 @@ function drawKicker() {
     const prev = scored.filter(r => D(r.d).getTime() <= then).reduce((m, r) => Math.max(m, r.ii), -1);
     if (!lead) { k.innerHTML = ""; return; }
     const gain = prev >= 0 ? lead.ii - prev : null;
-    k.innerHTML = `Frontier <b>${lead.ii}</b> &middot; ${lead.m}` + (gain !== null
+    k.innerHTML = `Frontier${idxNow() === "old" ? ` on ${dayLabel(IDX.old_last)}` : ""} <b>${lead.ii}</b> &middot; ${lead.m}` + (gain !== null
       ? ` &middot; <b class="${gain > 0 ? "up" : "down"}">${gain > 0 ? "+" : ""}${gain.toFixed(1)}</b> points in the last ${words}` : "");
   } else if (S.mode === "cost") {
     /* the highest bar that was already reachable a period ago, so the ratio is like for like */
@@ -1966,7 +2006,7 @@ document.getElementById("dtable")?.addEventListener("toggle", fillTable);
     out.innerHTML = v >= 1000
       ? `all <b>${rows.length}</b> releases in the window`
       : `as of <b>${dayLabel(iso)}</b> · <b>${rows.length}</b> released` +
-        (best !== null ? ` · best index <b>${best}</b>` : "");
+        (best !== null ? ` · best index <b>${best}</b> (${idxLabel()})` : "");
     box.setAttribute("aria-valuetext", v >= 1000 ? "whole window shown" : "up to " + dayLabel(iso));
   };
   const apply = () => { setCut(); sync(); };   // sync keeps the footer count honest too
@@ -2004,6 +2044,7 @@ document.getElementById("dtable")?.addEventListener("toggle", fillTable);
 
 /* ---------------- sync ---------------- */
 function sync() {
+  applyIdx();
   const [start, end] = windowBounds();
   document.querySelectorAll("#chips .chip").forEach(c => c.setAttribute("aria-pressed", S.labs.has(c.dataset.lab)));
   const labsOn = DATA.labs.filter(l => S.labs.has(l.id));

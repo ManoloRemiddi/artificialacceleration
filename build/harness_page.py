@@ -106,7 +106,8 @@ def payload(as_of):
         })
     tb = st.get("tbench", {})
     flat = lambda o: o.get("label") if isinstance(o, dict) else o
-    rows = [dict(r, agent_org=flat(r.get("agent_org")), model_org=flat(r.get("model_org")),
+    spelling = {"mini-swe-agent": "mini-SWE-agent"}      # the leaderboard uses both
+    rows = [dict(r, agent=spelling.get(r.get("agent"), r.get("agent")), agent_org=flat(r.get("agent_org")), model_org=flat(r.get("model_org")),
                  lab=lab_for(r.get("model_org"), r.get("model"))) for r in tb.get("rows", []) if r.get("accuracy") is not None]
     out = [h for h in out if (h["f"].get("category") != "not-a-harness")]
     return {"as_of": as_of.isoformat(), "fetched": st.get("fetched"), "week": last_full,

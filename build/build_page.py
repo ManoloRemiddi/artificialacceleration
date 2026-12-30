@@ -67,6 +67,8 @@ def lab_css():
     light = ";".join("--lab-%s:%s" % (L["id"], L.get("hex_light", L["hex"])) for L in LABS)
     return ":root{%s}[data-theme=\"light\"]{%s}" % (dark, light)
 
+IDX = DATA.get("index") or {}          # {label, old_label, old_last}: the index versions behind the scores
+
 # ---- rows for the page: notable releases only, in date order ----
 page_rows = []
 for r in rows:
@@ -75,7 +77,7 @@ for r in rows:
         continue
     page_rows.append({
         "d": r.get("date"), "lab": r["lab"], "m": r["release"],
-        "ii": r.get("ii"), "gap": r.get("gap"),
+        "ii": r.get("ii"), "ii4": r.get("ii_old"), "gap": r.get("gap"),
         "open": bool(r.get("open")), "price": r.get("price"),
         "note": NOTES.get(norm(r["release"]), ""), "u": r["page"],
         "est": 0,
@@ -89,6 +91,8 @@ page_rows.sort(key=lambda r: (r["d"], r["lab"]))
 def _stream_row(r):
     row = {"d": r["date"], "l": r["lab"], "m": r["release"], "u": r["page"],
            "i": (round(r["ii"], 1) if r.get("ii") is not None else None)}
+    if r.get("ii_old") is not None:
+        row["j"] = round(r["ii_old"], 1)             # the same model on the older index version
     if r.get("estimated"):
         row["e"] = 1
     if r.get("open"):
@@ -213,7 +217,9 @@ def stream_cards():
             o.append('</div>')
         o.append('<ul class="rel">')
         for r in rel:
-            sc = ('<span class="sc" style="color:%s">%s</span>' % (lab_var(L["id"]), r["ii"])) if r["ii"] else '<span class="sc dim">no score</span>'
+            sc = ('<span class="sc" style="color:%s">%s</span>' % (lab_var(L["id"]), r["ii"])) if r["ii"] else (
+                '<span class="sc dim" title="measured on index %s, a different scale">%s <small>%s</small></span>' % (IDX["old_label"], r["ii4"], IDX["old_label"]) if r["ii4"]
+                else '<span class="sc dim">no score</span>')
             gap = ('<span class="delta %s">+%dd</span>' % ("acc" if med and r["gap"] and r["gap"] <= med else "", r["gap"])) if r.get("gap") else ""
             o.append('<li><span class="dt">%s</span><span><span class="rn">%s %s %s</span>%s</li>'
                      % (r["d"], esc(r["m"]), gap, sc, ('<span class="cap">%s</span>' % esc(r["note"])) if r["note"] else ""))
@@ -221,9 +227,34 @@ def stream_cards():
     o.append('</div>')
     return "".join(o)
 
+def gap_card():
+    """US against Chinese labs, from today's scores: this card was once typed by hand and went stale."""
+    best = {}
+    for r in rows:
+        if r.get("ii") is not None and (r.get("region") not in best or r["ii"] > best[r["region"]]["ii"]):
+            best[r["region"]] = r
+    us, cn = best["US"], best["CN"]
+    d = us["ii"] - cn["ii"]
+    names = {L["id"]: L["short"] for L in LABS}
+    cn_labs = {}
+    for r in rows:
+        if r.get("region") == "CN" and r.get("ii") is not None and r["ii"] > (cn_labs.get(r["lab"]) or {"ii": -1})["ii"]:
+            cn_labs[r["lab"]] = r
+    rank = sorted(cn_labs.values(), key=lambda r: -r["ii"])
+    ahead = [r for r in rows if r.get("ii") is not None and r["region"] == "US" and r["ii"] > cn["ii"]]
+    return ("The Chinese labs: %g points behind" % d if d > 0 else "The Chinese labs are ahead",
+            ["On index %s the best Chinese model is <b>%s</b> (%s, %g); the best American one is <b>%s</b> (%s, %g). %d US models score higher than any Chinese one."
+             % (IDX.get("label") or "", esc(cn["release"]), names[cn["lab"]], cn["ii"], esc(us["release"]), names[us["lab"]], us["ii"], len(ahead)),
+             "Best per lab: %s. %d of these %d are open-weight, by our classification."
+             % (", ".join("%s %g" % (esc(r["release"]), r["ii"]) for r in rank), sum(bool(r.get("open")) for r in rank), len(rank))])
+
+
 def evidence_cards():
     o = ['<div class="evgrid">', said_then_shipped()]
     for e in SEC.EVIDENCE:
+        if e["title"] == "__GAP_TITLE__":
+            t, ps = gap_card()
+            e = dict(e, title=t, paras=ps)
         o.append('<div class="card" style="--c:%s"><h4>%s</h4>' % (lab_var(e["colour"]), esc(e["title"])))
         for q, a in e.get("quotes", []):
             o.append('<div class="quote"><div class="q">%s</div><div class="a">%s</div></div>' % (q, esc(a)))
@@ -262,17 +293,19 @@ def main():
                "sections": sections_html(),
                "meta": {"compiled": DATA.get("generated_utc", "")[:10],
                         "generated": DATA.get("generated_utc", ""),
-                        "index_version": "Artificial Analysis Intelligence Index v4.3.2",
+                        "index_version": "Artificial Analysis Intelligence Index %s" % (IDX.get("label") or ""),
+                        "idx": IDX,
                         "source": "artificialanalysis.ai"}}
     out = (tpl.replace("/*__LABVARS__*/", lab_css()).replace("<!--__PILLARS__-->", pillars.cards(rows, LABS, as_of_date()))
               .replace("__PAYLOAD__", json.dumps(payload)))
+    out = out.replace("__IDX__", IDX.get("label") or "")
     if "__PAYLOAD__" in out or "__LABVARS__" in out:
         sys.exit("template placeholder not replaced")
     # publish ONLY the site: the pipeline, data and docs must not go live
     site = R / "site"
     site.mkdir(exist_ok=True)
     (site / "index.html").write_text(out)
-    extras.write_all(site, rows, LABS, mark_html, NOTES, ACCEL_IDX, (DATA.get("generated_utc") or "")[:10])
+    extras.write_all(site, rows, LABS, mark_html, NOTES, ACCEL_IDX, (DATA.get("generated_utc") or "")[:10], IDX)
     hardware_page.write(site, as_of_date())
     harness_page.write(site, as_of_date())
     print(f"index.html written: {len(out)} bytes, {len(page_rows)} curated rows, "

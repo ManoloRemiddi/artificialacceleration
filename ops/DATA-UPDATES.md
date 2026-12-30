@@ -12,10 +12,16 @@ with a quoted source and approved by a person before it goes live.
 | Model releases, scores, prices | Artificial Analysis API | daily | `pipeline/fetch.py` |
 | GPU rental prices | GetDeploying open dataset | weekly | `pipeline/fetch_hardware.py` |
 | Exchange rates | ECB via frankfurter.dev | daily | `pipeline/fetch_fx.py` |
-| Graphics-card prices, 17 countries | GPUPrix | daily | `pipeline/fetch_gpuprix.py` |
+| Buy-now graphics-card prices, 8 countries | one shop each: Caseking, Overclockers UK, LDLC, Dospara, PLE | daily | `pipeline/fetch_retail.py` |
 | Harness adoption: npm, PyPI, GitHub stars and releases, VS Code installs, Open VSX downloads, Docker pulls, desktop-app downloads | public APIs | daily | `pipeline/fetch_harnesses.py` |
 | Harness benchmark (Terminal-Bench) and OpenRouter tokens | tbench.ai, openrouter.ai | daily | `pipeline/fetch_harnesses.py` |
 | Licence and archived status of every open repository | GitHub API | daily | `pipeline/fetch_harnesses.py` |
+
+**What broke in autumn 2026, and what changed.** On 4 Nov the Artificial Analysis API moved to a new
+address; that step failed first and stopped the whole job, so nothing updated until 30 Dec. Now a dead
+source no longer blocks the others: the rest refreshes and deploys, and the run is marked failed (GitHub
+e-mails about that). A lab that vanishes from the data (a renamed creator) also fails the model step
+instead of silently emptying its lane.
 
 Safety nets already in place: every fetcher keeps the last good file when its source
 fails; the run opens one GitHub issue when it breaks and closes it when it recovers; the
@@ -38,13 +44,11 @@ The issue is a to-do list, not an automatic edit: nothing is added to the site w
 | Purchase prices of home-lab and datacenter hardware in five markets | no keyless source publishes them | a pull request with every price quoted from its page |
 | Harness facts (pricing, which models it works with, local-model support, telemetry, interfaces) | written on web pages, not in an API | a pull request that changes only facts it can quote, with the quote and the link. **Proposed, not built yet**: the first full check was done by hand-supervised research on 15 Oct 2026 (37 tools, every fact sourced) |
 
-Both run on the systemd timer `aa-price-check.timer` (3rd of each month), which opens pull
-requests for review. **Status: installed and enabled on 15 Oct 2026; first run 3 Nov 2026, 09:23.**
-Dry runs that day confirmed MiniMax answers and quotes are checked. MiniMax's search refuses
-many shopping queries, so the agent falls back to the local SearXNG. Products with
-registered price monitors work well. Products found only through search (DGX Spark, the
-Strix Halo machines) mostly come back "no data", and need monitored pages added to
-`build/price_sources.json`.
+The price check runs on the systemd timer `aa-price-check.timer` (3rd of each month) and opens a pull
+request. Its November and December runs found nothing it could verify, because its main source had
+closed and it could not see price and stock inside shops' order forms; both were fixed on 30 Dec 2026,
+and the registry now lists shops that allow automated reading. US offers, mini PCs and harness facts
+still need a research pass like the ones of 15 Oct and 30 Dec 2026.
 
 ## 3. Editorial (a person decides)
 

@@ -5,7 +5,7 @@ Monthly price re-check for build/hardware.json (v2), run by scripts/price_check_
 For every product in every market (US, Euro area, UK, China, Japan), and every datacenter
 part with a purchase estimate, it:
   1. goes first to the price-monitoring pages registered for that product and market in
-     build/price_sources.json (gpuprix per country, kakaku for Japan, ZOL / nvidia.cn for
+     build/price_sources.json (one or two shops per country, kakaku for Japan, ZOL / nvidia.cn for
      China, official stores, amcompute for datacenter parts); only if none of them yields a
      verified price does it search, restricted to that market's monitor sites, and it
      registers any new page that works, so next month goes straight there
@@ -117,7 +117,7 @@ def search(query):
 # ------------------------------------------------------------------ pages
 
 class _Text(HTMLParser):
-    SKIP = {"script", "style", "noscript", "svg", "head", "nav", "footer", "form"}
+    SKIP = {"script", "style", "noscript", "svg", "head", "nav", "footer"}     # forms stay in: "add to basket" forms hold the price and stock
 
     def __init__(self):
         super().__init__()
@@ -257,31 +257,12 @@ def numbers(text):
 # A price only counts when the item can be bought at it now. Advertised lows for boards that are
 # out of stock are lures (Oct 2026: RTX 5090 "from $2,869" in the US, nothing under $7,200 in
 # stock). The model must quote the page's own words showing availability; the code checks them.
-IN_STOCK = re.compile(r"in stock|add to (cart|basket)|buy now|available to order|ships (in|within|today)|in den warenkorb|auf lager|"
+IN_STOCK = re.compile(r"in stock|add to (cart|basket)|get it (today|tomorrow)|buy now|available to order|ships (in|within|today)|in den warenkorb|auf lager|"
                       r"sofort lieferbar|lieferbar|sofort verfügbar|verfügbar|en stock|有货|现货|在售|加入购物车|立即购买|在庫あり|在庫有|カートに入れる|即納|"
                       r"以内に出荷|営業日で出荷|出荷予定|お取り寄せ", re.I)
-NOT_BUYABLE = re.compile(r"out of stock|sold out|pre-?order|notify me|coming soon|currently unavailable|not available|backorder|"
+NOT_BUYABLE = re.compile(r"out of stock|sold out|once it is in stock|pre-?order|notify me|coming soon|currently unavailable|not available|backorder|"
                          r"nicht (auf lager|lieferbar|verfügbar)|ausverkauft|vorbestell|缺货|无货|售罄|到货通知|预售|預約|"
-                         r"在庫切れ|在庫なし|売り切れ|完売|予約|入荷待ち|refurbished|renewed|used|gebraucht|中古", re.I)
-GPUPRIX = "gpuprix.com"
-
-
-def gpuprix_offer(url, text):
-    """A GPUPrix page read without the model: the cheapest new board marked In stock.
-    (ans, why); (None, None) when the page has no offer table (then it is not used at all)."""
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from fetch_gpuprix import offers
-    rows = offers(re.sub(r"\s+", " ", text))
-    if not rows:
-        return None, None
-    stocked = sorted((r for r in rows if r[2] and r[1]), key=lambda r: r[1])
-    if not stocked:
-        return None, f"nothing in stock at {url} ({len(rows)} boards tracked, all out of stock)"
-    board, amount, _, raw = stocked[0]
-    return {"amount": amount, "basis": "lowest in stock", "source": url, "quote": raw, "stock": "In stock",
-            "confidence": "high"}, None
-
-
+                         r"在庫切れ|在庫なし|売り切れ|完売|予約|入荷待ち|refurbished|renewed|used|gebraucht|nicht vorrätig|中古", re.I)
 CURRENCY_MARKS = {"USD": ("$", "usd", "us$"), "EUR": ("€", "eur", "euro"), "GBP": ("£", "gbp"),
                   "CNY": ("¥", "￥", "元", "cny", "rmb", "yuan"), "JPY": ("¥", "￥", "円", "jpy", "yen")}
 
@@ -292,7 +273,8 @@ def verify(ans, pages, keys, currency=None):
     if src not in pages:
         return "the cited page was not one we fetched"
     quote = norm(ans.get("quote"))
-    if len(quote) < 12 or quote not in norm(pages[src]):
+    bare = lambda t: re.sub(r"\s+", "", t)              # a tag between "£" and "799" must not matter
+    if len(quote) < 12 or bare(quote) not in bare(norm(pages[src])):
         return "the quoted sentence is not on the cited page"
     found = numbers(quote)
     for k in keys:
@@ -305,7 +287,7 @@ def verify(ans, pages, keys, currency=None):
         return f"the quote does not show the price in {currency}"
     if "stock" in ans:                                   # products: proof that it can be bought now
         stock = norm(ans.get("stock"))
-        if not stock or stock not in norm(pages[src]):
+        if not stock or bare(stock) not in bare(norm(pages[src])):
             return "no proof on the page that it is in stock"
         if NOT_BUYABLE.search(stock) or NOT_BUYABLE.search(quote):
             return "the page shows it is not buyable now (out of stock, pre-order or used)"
@@ -413,23 +395,6 @@ def read_pages(t, urls):
 
 def judge(t, pages, blocks):
     """Ask the model, verify the answer. Returns (ans, reason): reason None = verified."""
-    if t["kind"] == "product":
-        nothing = None
-        for url in list(pages):
-            if GPUPRIX in url:
-                ans, why = gpuprix_offer(url, pages[url])
-                if ans:
-                    bad = verify(ans, pages, ["amount"], t["currency"])
-                    if not bad:
-                        ans["_currency"] = t["currency"]
-                        return ans, None
-                nothing = why or nothing
-                # a GPUPrix page is never handed to the model: its headline "current low"
-                # includes out-of-stock offers
-                pages.pop(url)
-                blocks = [b for b in blocks if f"URL: {url}\n" not in b]
-        if not blocks:
-            return None, nothing or "no readable pages with prices"
     if not blocks:
         return None, "no readable pages with prices"
     prompt = (f"Find {t['ask']}\nToday is {date.today():%d %B %Y}. Use only these pages; prefer the most recent "
@@ -499,17 +464,6 @@ def check(t, rates, reg):
         row.update(status="rejected" if ans and ans.get("source") and "no current price" not in why else "no data", why=why)
         return row
     new = row["now"]
-    # GPUPrix quotes give the country's 12-month median too. The site's world map only trusts a
-    # "current low" within 0.6-1.6x of that median (outside it, usually a bundle or a prebuilt
-    # PC); the agent applies the same rule, so the two never disagree about the same number.
-    med = re.search(r"12-month median\D{0,4}([\d][\d.,\s]*\d)", row.get("quote") or "")
-    if med and new:
-        readings = [v for v in numbers(med.group(1)) if v > 0]      # "3,436" could be read as 3.436 or 3436
-        mv = min(readings, key=lambda v: abs(math.log(new / v))) if readings else None
-        if mv and not (0.6 <= new / mv <= 1.6):
-            row.update(status="held", why=f"{new / mv:.1f}x that country's 12-month median ({med.group(1).strip()}): "
-                                         f"probably a bundle or a prebuilt PC; left out for a human to confirm")
-            return row
     ref = was if was else (us_reference(t, rates) if t["kind"] == "product" else None)
     if ref:
         ratio = new / float(ref)
@@ -600,9 +554,9 @@ def main():
         time.sleep(1)
     good = [r for r in rows if r["status"] in ("updated", "confirmed", "new market")]
     if not good and all(r["status"] == "no data" for r in rows):
-        log("nothing could be checked; leaving hardware.json alone")
+        log("no buy-now price could be verified; leaving hardware.json alone")
         REPORT.write_text(report(rows, date.today().isoformat()))
-        return 1
+        return 0
     if good:
         hw["checked"] = date.today().isoformat()
     HW.write_text(json.dumps(hw, indent=1, ensure_ascii=False) + "\n")

@@ -1,17 +1,6 @@
 {
  "_about": "Where the monthly price agent looks first, per product and market: price-monitoring sites and official stores that allow automated access (robots.txt) and show prices in the page itself. The agent fetches these directly; it searches only when a product has no working page, restricted to the sites listed for that market, and adds any page that yields a verified price, so the registry grows. Sites that forbid automated access are never used, whatever a search returns. Not used because their robots.txt forbids automated access: geizhals, idealo, ComputerBase, PriceSpy, bestvaluegpu.",
  "sites": {
-  "gpuprix": {
-   "name": "GPUPrix",
-   "url": "https://gpuprix.com",
-   "markets": [
-    "US",
-    "EU",
-    "UK",
-    "JP"
-   ],
-   "covers": "graphics cards (NVIDIA, AMD, Intel), cheapest new listing across retailers, per country"
-  },
   "kakaku": {
    "name": "Kakaku.com",
    "url": "https://kakaku.com",
@@ -61,14 +50,6 @@
    ],
    "covers": "China datacenter chip and server rental quotes (news items, found by search)"
   },
-  "videocardprices": {
-   "name": "VideoCardPrices",
-   "url": "https://videocardprices.com",
-   "markets": [
-    "US"
-   ],
-   "covers": "US graphics-card price history (cheapest new)"
-  },
   "scan": {
    "name": "Scan",
    "url": "https://www.scan.co.uk",
@@ -96,26 +77,83 @@
     "US"
    ],
    "covers": "datacenter GPU purchase prices, updated regularly"
+  },
+  "caseking": {
+   "name": "Caseking",
+   "url": "https://www.caseking.de",
+   "markets": [
+    "EU"
+   ],
+   "covers": "graphics cards and AI workstations, price and stock"
+  },
+  "alternate": {
+   "name": "Alternate",
+   "url": "https://www.alternate.de",
+   "markets": [
+    "EU"
+   ],
+   "covers": "graphics cards and AI mini PCs, price and stock"
+  },
+  "ocuk": {
+   "name": "Overclockers UK",
+   "url": "https://www.overclockers.co.uk",
+   "markets": [
+    "UK"
+   ],
+   "covers": "graphics cards, price and stock"
+  },
+  "dospara": {
+   "name": "Dospara",
+   "url": "https://www.dospara.co.jp",
+   "markets": [
+    "JP"
+   ],
+   "covers": "graphics cards and AI mini PCs, price and shipping time"
+  },
+  "ark": {
+   "name": "Ark",
+   "url": "https://www.ark-pc.co.jp",
+   "markets": [
+    "JP"
+   ],
+   "covers": "graphics cards, price and stock"
+  },
+  "cdw": {
+   "name": "CDW",
+   "url": "https://www.cdw.com",
+   "markets": [
+    "US"
+   ],
+   "covers": "workstation cards; its stock line must say In Stock"
+  },
+  "gmktec": {
+   "name": "GMKtec",
+   "url": "https://www.gmktec.com",
+   "markets": [
+    "US",
+    "EU",
+    "UK",
+    "JP"
+   ],
+   "covers": "its own mini PCs"
   }
  },
  "search_sites": {
   "US": [
-   "gpuprix.com/us",
-   "videocardprices.com",
-   "amcompute.com"
+   "cdw.com",
+   "gmktec.com"
   ],
   "EU": [
-   "gpuprix.com/germany",
-   "frame.work/de"
+   "caseking.de",
+   "alternate.de"
   ],
   "UK": [
-   "gpuprix.com/uk",
    "scan.co.uk",
-   "frame.work/gb"
+   "overclockers.co.uk"
   ],
   "JP": [
-   "kakaku.com",
-   "gpuprix.com/japan"
+   "dospara.co.jp",
+   "ark-pc.co.jp"
   ],
   "CN": [
    "zol.com.cn",
@@ -125,20 +163,21 @@
  },
  "products": {
   "rtx-5090": {
-   "US": [
-    "https://gpuprix.com/us/gpus/geforce-rtx-5090",
-    "https://videocardprices.com/card/nvidia-rtx-5090/"
-   ],
+   "US": [],
    "EU": [
-    "https://gpuprix.com/germany/gpus/geforce-rtx-5090"
+    "https://www.caseking.de/pc-komponenten/grafikkarten/nvidia/rtx-5000/geforce-rtx-5090",
+    "https://www.caseking.de/zotac-gaming-geforce-rtx-5090-solid-oc-32768-mb-gddr7/GCZT-262.html"
    ],
    "UK": [
-    "https://gpuprix.com/uk/gpus/geforce-rtx-5090",
-    "https://www.scan.co.uk/shop/computer-hardware/gpu-nvidia-gaming/geforce-rtx-5090-graphics-cards"
+    "https://www.scan.co.uk/shop/computer-hardware/gpu-nvidia-gaming/geforce-rtx-5090-graphics-cards",
+    "https://www.overclockers.co.uk/pc-components/graphics-cards/nvidia-graphics-cards/nvidia-geforce-rtx-5090-graphics-cards",
+    "https://box.co.uk/nvidia-graphic-cards",
+    "https://www.scan.co.uk/products/gigabyte-aorus-nvidia-geforce-rtx-5090-stealth-ice-32gb-gddr7-ray-tracing-graphics-card-dlss-4-21760"
    ],
    "JP": [
-    "https://gpuprix.com/japan/gpus/geforce-rtx-5090",
-    "https://kakaku.com/item/K0001679253/"
+    "https://kakaku.com/item/K0001679253/",
+    "https://www.dospara.co.jp/SBR1892/",
+    "https://www.sofmap.com/product_detail.aspx?sku=101441978"
    ],
    "CN": [
     "https://www.nvidia.cn/geforce/graphics-cards/50-series/rtx-5090-d/",
@@ -147,19 +186,21 @@
   },
   "rtx-5080": {
    "US": [
-    "https://gpuprix.com/us/gpus/geforce-rtx-5080",
-    "https://videocardprices.com/card/nvidia-rtx-5080/"
+    "https://eshop.asus.com/us/90yv0m30-m0aa00-asus-tuf-gaming-geforce-rtxtm-5080-16gb-gddr7-oc-edition.html"
    ],
    "EU": [
-    "https://gpuprix.com/germany/gpus/geforce-rtx-5080"
+    "https://www.alternate.de/listing.xhtml?q=RTX+5080",
+    "https://www.alternate.de/Gainward/GeForce-RTX-5080-Python-III-Grafikkarte/html/product/100204362"
    ],
    "UK": [
-    "https://gpuprix.com/uk/gpus/geforce-rtx-5080",
-    "https://www.scan.co.uk/shop/computer-hardware/gpu-nvidia-gaming/geforce-rtx-5080-graphics-cards"
+    "https://www.scan.co.uk/shop/computer-hardware/gpu-nvidia-gaming/geforce-rtx-5080-graphics-cards",
+    "https://www.overclockers.co.uk/pc-components/graphics-cards/nvidia-graphics-cards/nvidia-geforce-rtx-5080-graphics-cards",
+    "https://www.scan.co.uk/products/palit-nvidia-geforce-rtx-5080-gaming-pro-oc-v1-16gb-gddr7-ray-tracing-graphics-card-dlss-4-10752-cor"
    ],
    "JP": [
-    "https://gpuprix.com/japan/gpus/geforce-rtx-5080",
-    "https://kakaku.com/item/K0001673957/"
+    "https://kakaku.com/item/K0001673957/",
+    "https://www.dospara.co.jp/SBR1892/",
+    "https://www.dospara.co.jp/SBR1892/IC663515.html"
    ],
    "CN": [
     "https://www.nvidia.cn/geforce/graphics-cards/50-series/rtx-5080/",
@@ -167,112 +208,97 @@
    ]
   },
   "rtx-5070-ti": {
-   "US": [
-    "https://gpuprix.com/us/gpus/geforce-rtx-5070-ti",
-    "https://videocardprices.com/card/nvidia-rtx-5070-ti/"
-   ],
+   "US": [],
    "EU": [
-    "https://gpuprix.com/germany/gpus/geforce-rtx-5070-ti"
+    "https://www.alternate.de/listing.xhtml?q=RTX+5070+Ti",
+    "https://www.alternate.de/MSI/GeForce-RTX-5070-Ti-16G-VENTUS-3X-OC-Grafikkarte/html/product/100111973"
    ],
    "UK": [
-    "https://gpuprix.com/uk/gpus/geforce-rtx-5070-ti",
-    "https://www.scan.co.uk/shop/computer-hardware/gpu-nvidia-gaming/geforce-rtx-5070-ti-graphics-cards"
+    "https://www.scan.co.uk/shop/computer-hardware/gpu-nvidia-gaming/geforce-rtx-5070-ti-graphics-cards",
+    "https://www.overclockers.co.uk/pc-components/graphics-cards/nvidia-graphics-cards/nvidia-geforce-rtx-5070-ti-graphics-cards",
+    "https://www.scan.co.uk/products/palit-nvidia-geforce-rtx-5070-ti-gamingpro-s-oc-16gb-gddr7-ray-tracing-graphics-card-dlss-4-8960-cor"
    ],
    "JP": [
-    "https://gpuprix.com/japan/gpus/geforce-rtx-5070-ti"
+    "https://www.dospara.co.jp/SBR1892/",
+    "https://www.dospara.co.jp/SBR1892/IC526330.html"
    ],
    "CN": [
     "https://www.nvidia.cn/geforce/graphics-cards/50-series/"
    ]
   },
   "rtx-4090": {
-   "US": [
-    "https://gpuprix.com/us/gpus/geforce-rtx-4090"
-   ],
-   "EU": [
-    "https://gpuprix.com/germany/gpus/geforce-rtx-4090"
-   ],
-   "UK": [
-    "https://gpuprix.com/uk/gpus/geforce-rtx-4090"
-   ],
-   "JP": [
-    "https://gpuprix.com/japan/gpus/geforce-rtx-4090"
-   ]
+   "US": [],
+   "EU": [],
+   "UK": [],
+   "JP": []
   },
   "rtx-3090": {
-   "US": [
-    "https://gpuprix.com/us/gpus/geforce-rtx-3090"
-   ],
-   "EU": [
-    "https://gpuprix.com/germany/gpus/geforce-rtx-3090"
-   ],
-   "UK": [
-    "https://gpuprix.com/uk/gpus/geforce-rtx-3090"
-   ],
-   "JP": [
-    "https://gpuprix.com/japan/gpus/geforce-rtx-3090"
-   ]
+   "US": [],
+   "EU": [],
+   "UK": [],
+   "JP": []
   },
   "rtx-pro-6000": {
    "US": [
-    "https://gpuprix.com/us/gpus/rtx-pro-6000-blackwell",
-    "https://videocardprices.com/card/nvidia-rtx-pro-6000-blackwell/",
     "https://marketplace.nvidia.com/en-us/enterprise/laptops-workstations/nvidia-rtx-pro-6000-blackwell-workstation-edition/",
-    "https://www.neweggbusiness.com/Product/ProductList.aspx?Submit=ENE&DEPA=0&Order=BESTMATCH&Description=rtx+pro+6000",
-    "https://www.neweggbusiness.com/nvidia-900-5g153-2200-000-rtx-pro-6000-96gb-graphics-card/p/9B-14-132-105"
+    "https://www.cdw.com/product/nvidia-rtx-pro-6000-blackwell-max-q-workstation-edition/8326706"
    ],
    "EU": [
-    "https://gpuprix.com/germany/gpus/rtx-pro-6000-blackwell",
     "https://www.alternate.de/listing.xhtml?q=RTX+PRO+6000",
     "https://www.caseking.de/pc-komponenten/grafikkarten/nvidia/rtx-pro",
-    "https://www.caseking.de/pny-geforce-rtx-pro-6000-blackwell-workstation-edition-96-gb-gddr7/GCPN-119.html"
+    "https://www.caseking.de/pny-rtx-pro-6000-blackwell-workstation-edition-96gb-gddr7/GCPN-120.html",
+    "https://www.alternate.de/NVIDIA/RTX-PRO-6000-Blackwell-Max-Q-Workstation-Edition-Grafikkarte/html/product/100209670"
    ],
    "UK": [
-    "https://gpuprix.com/uk/gpus/rtx-pro-6000-blackwell",
     "https://www.scan.co.uk/shop/computer-hardware/gpu-nvidia-workstation/all",
     "https://www.cclonline.com/pc-components/graphics-cards/ai-ready-graphics-cards/",
-    "https://www.cclonline.com/900-5g153-2200-000-nvidia-rtx-pro-6000-blackwell-max-q-workstation-edition-96gb-graphics-card/"
+    "https://www.cclonline.com/900-5g153-2200-000-nvidia-rtx-pro-6000-blackwell-max-q-workstation-edition-96gb-graphics-card/",
+    "https://www.overclockers.co.uk/pc-components/graphics-cards/nvidia-graphics-cards/nvidia-rtx-pro-graphics-cards",
+    "https://www.overclockers.co.uk/nvidia-rtx-pro-6000-blackwell-workstation-edition-96gb-gddr7-graphics-card-oem/GRA-NVI-05589.html"
    ],
    "JP": [
-    "https://gpuprix.com/japan/gpus/rtx-pro-6000-blackwell",
     "https://www.ark-pc.co.jp/search/?key=RTX+PRO+6000&unselect=1",
-    "https://shop.applied-net.co.jp/view/item/000000444180"
+    "https://shop.applied-net.co.jp/view/item/000000444180",
+    "https://shop.applied-net.co.jp/view/category/ct2358"
    ]
   },
   "amd-radeon-ai-pro-r9700": {
    "US": [
-    "https://gpuprix.com/us/gpus/radeon-ai-pro-r9700",
-    "https://www.neweggbusiness.com/Product/ProductList.aspx?Submit=ENE&DEPA=0&Order=BESTMATCH&Description=radeon+ai+pro+r9700",
-    "https://www.neweggbusiness.com/p/9B-14-930-143"
+    "https://www.pcnation.com/asrock-america-inc-r9700-ct-32g-pna10yaft"
    ],
    "EU": [
-    "https://gpuprix.com/germany/gpus/radeon-ai-pro-r9700",
     "https://www.alternate.de/listing.xhtml?q=R9700",
-    "https://www.caseking.de/pc-komponenten/grafikkarten/amd/radeon-ai-pro/amd-radeon-ai-pro-r9700-grafikkarten"
+    "https://www.caseking.de/pc-komponenten/grafikkarten/amd/radeon-ai-pro/amd-radeon-ai-pro-r9700-grafikkarten",
+    "https://www.caseking.de/powercolor-radeon-ai-pro-r9700-grafikkarte-32gb-gddr6/GCPC-079.html"
    ],
    "UK": [
-    "https://gpuprix.com/uk/gpus/radeon-ai-pro-r9700",
     "https://www.scan.co.uk/search?q=r9700",
     "https://www.scan.co.uk/products/powercolor-amd-radeon-ai-pro-r9700-32gb-gddr6-graphics-card-black-rdna-4-4096-stre"
    ],
    "JP": [
-    "https://gpuprix.com/japan/gpus/radeon-ai-pro-r9700",
     "https://www.ark-pc.co.jp/search/?key=R9700&unselect=1",
-    "https://shop.tsukumo.co.jp/search?keyword=R9700"
+    "https://shop.tsukumo.co.jp/search?keyword=R9700",
+    "https://www.dospara.co.jp/products/all-item?q=R9700",
+    "https://www.dospara.co.jp/SBR1907/IC572511.html"
    ]
   },
   "amd-rx-9070-xt": {
    "US": [
-    "https://gpuprix.com/us/gpus/radeon-rx-9070-xt"
+    "https://eshop.asus.com/us/90yv0l71-mvaa00-asus-prime-radeontm-rx-9070-xt-oc-edition-16gb-gddr6.html"
    ],
    "EU": [
-    "https://gpuprix.com/germany/gpus/radeon-rx-9070-xt"
+    "https://www.caseking.de/pc-komponenten/grafikkarten/amd/rx-9000/radeon-rx-9070-xt",
+    "https://www.caseking.de/xfx-swift-radeon-rx-9070-xt-white-triple-fan-gaming-edition-16384-mb-gddr6/GCXF-170.html"
    ],
    "UK": [
-    "https://gpuprix.com/uk/gpus/radeon-rx-9070-xt"
+    "https://www.overclockers.co.uk/pc-components/graphics-cards/amd-graphics-cards/amd-radeon-rx-9070-xt-graphics-cards",
+    "https://www.scan.co.uk/shop/computer-hardware/gpu-amd-gaming/all",
+    "https://www.overclockers.co.uk/xfx-swift-radeon-rx-9070-xt-triple-fan-gaming-edition-16gb-gddr6-pci-express-graphics-card/GRA-XFX-05454.html"
    ],
    "JP": [
-    "https://gpuprix.com/japan/gpus/radeon-rx-9070-xt"
+    "https://www.dospara.co.jp/products/all-item?q=RX9070XT",
+    "https://www.ark-pc.co.jp/i/20107857/",
+    "https://www.dospara.co.jp/SBR1891/IC678261.html"
    ],
    "CN": [
     "https://detail.zol.com.cn/2142/2141540/price.shtml"
@@ -280,99 +306,89 @@
   },
   "arc-pro-b50": {
    "US": [
-    "https://gpuprix.com/us/gpus/arc-pro-b50",
-    "https://www.neweggbusiness.com/Product/ProductList.aspx?Submit=ENE&DEPA=0&Order=BESTMATCH&Description=arc+pro+b50",
-    "https://www.neweggbusiness.com/intel-arc-pro-b50-16gb-workstation-sff-graphics-card/p/9B-14-883-007"
+    "https://www.pcnation.com/intel-33p6peb0bb-pna10ya37"
    ],
    "EU": [
-    "https://gpuprix.com/germany/gpus/arc-pro-b50",
     "https://www.caseking.de/pc-komponenten/grafikkarten/intel",
-    "https://www.caseking.de/sparkle-arc-pro-b50-grafikkarte-16384-mb-gddr6/GCSK-015.html"
+    "https://www.caseking.de/sparkle-arc-pro-b50-grafikkarte-16384-mb-gddr6/GCSK-015.html",
+    "https://www.caseking.de/pc-komponenten/grafikkarten/intel/arc-pro",
+    "https://www.caseking.de/intel-arc-pro-b50-grafikkarte-16384-mb-gddr6/GCIT-004.html"
    ],
    "UK": [
-    "https://gpuprix.com/uk/gpus/arc-pro-b50",
     "https://www.overclockers.co.uk/pc-components/graphics-cards/intel-arc-graphics-cards/intel-arc-pro-graphics-cards",
     "https://www.overclockers.co.uk/intel-arc-pro-b50-16gb-gddr6-ray-tracing-workstation-sff-graphics-card/GRA-INT-06622.html"
    ],
    "JP": [
-    "https://gpuprix.com/japan/gpus/arc-pro-b50",
-    "https://nttxstore.jp/shop/goods/search.aspx?keyword=Arc%20Pro&search=x"
+    "https://nttxstore.jp/shop/goods/search.aspx?keyword=Arc%20Pro&search=x",
+    "https://www.ark-pc.co.jp/search/?key=Arc+Pro&unselect=1"
    ]
   },
   "arc-pro-b60": {
    "US": [
-    "https://gpuprix.com/us/gpus/arc-pro-b60",
-    "https://www.neweggbusiness.com/Product/ProductList.aspx?Submit=ENE&DEPA=0&Order=BESTMATCH&Description=arc+pro+b60",
-    "https://www.neweggbusiness.com/asrock-intel-arc-pro-b60-24gb-graphics/p/9B-14-930-148"
+    "https://www.pcnation.com/asrock-america-inc-b60-ct-24g-pna10yafu"
    ],
    "EU": [
-    "https://gpuprix.com/germany/gpus/arc-pro-b60",
     "https://www.caseking.de/pc-komponenten/grafikkarten/intel",
-    "https://www.caseking.de/sparkle-arc-pro-b60-blower-grafikkarte-24576-mb-gddr6/GCSK-014.html"
+    "https://www.caseking.de/sparkle-arc-pro-b60-blower-grafikkarte-24576-mb-gddr6/GCSK-014.html",
+    "https://www.caseking.de/pc-komponenten/grafikkarten/intel/arc-pro"
    ],
    "UK": [
-    "https://gpuprix.com/uk/gpus/arc-pro-b60",
     "https://box.co.uk/intel-graphic-cards",
-    "https://box.co.uk/90ga60zz00ubnf-asrock-arc-pro-b60-creator-24gb-gpu"
+    "https://box.co.uk/90ga60zz00ubnf-asrock-arc-pro-b60-creator-24gb-gpu",
+    "https://www.overclockers.co.uk/sparkle-intel-arc-pro-b60-blower-24gb-gddr6-graphics-card/GRA-SPK-07796.html"
    ],
    "JP": [
-    "https://gpuprix.com/japan/gpus/arc-pro-b60",
     "https://www.ark-pc.co.jp/search/?key=Arc+Pro&unselect=1"
    ]
   },
   "arc-pro-b65": {
    "US": [
-    "https://gpuprix.com/us/gpus/arc-pro-b65",
-    "https://www.neweggbusiness.com/Product/ProductList.aspx?Submit=ENE&DEPA=0&Order=BESTMATCH&Description=arc+pro+b65"
+    "https://www.ipsecuritydepot.com/asrock-intel-arc-pro-b65-creator-32gb-256-bit-gddr6-pci-express-5-0-x16-dual-slo/b65-ct-32g/"
    ],
    "EU": [
-    "https://gpuprix.com/germany/gpus/arc-pro-b65",
     "https://www.caseking.de/pc-komponenten/grafikkarten/intel",
-    "https://www.caseking.de/asrock-arc-pro-b65-creator-grafikkarte-32768-mb-gddr6/GCAR-042.html"
+    "https://www.caseking.de/asrock-arc-pro-b65-creator-grafikkarte-32768-mb-gddr6/GCAR-042.html",
+    "https://www.alternate.de/listing.xhtml?q=Arc+Pro+B65",
+    "https://www.alternate.de/ASUS/UGen-Intel-Arct-Pro-B65-32-GB-GDDR6-mit-ECC-Grafikkarte/html/product/100231559"
    ],
    "UK": [
-    "https://gpuprix.com/uk/gpus/arc-pro-b65",
-    "https://www.overclockers.co.uk/pc-components/graphics-cards/intel-arc-graphics-cards/intel-arc-pro-graphics-cards"
+    "https://www.overclockers.co.uk/pc-components/graphics-cards/intel-arc-graphics-cards/intel-arc-pro-graphics-cards",
+    "https://www.overclockers.co.uk/asrock-intel-arc-pro-b65-creator-32gb-gddr6-pci-express-graphics-card/GRA-ASR-08976.html"
    ],
    "JP": [
-    "https://gpuprix.com/japan/gpus/arc-pro-b65",
     "https://www.dospara.co.jp/products/all-item?q=Arc+Pro&includeNotInventory=true"
    ]
   },
   "arc-pro-b70": {
-   "US": [
-    "https://gpuprix.com/us/gpus/arc-pro-b70",
-    "https://www.neweggbusiness.com/Product/ProductList.aspx?Submit=ENE&DEPA=0&Order=BESTMATCH&Description=arc+pro+b70",
-    "https://www.neweggbusiness.com/asrock-b70-ct-intel-arc-pro-b70-32gb-graphics-card/p/9B-14-930-149"
-   ],
+   "US": [],
    "EU": [
-    "https://gpuprix.com/germany/gpus/arc-pro-b70",
     "https://www.caseking.de/pc-komponenten/grafikkarten/intel",
-    "https://www.caseking.de/asrock-arc-pro-b70-creator-grafikkarte-32768-mb-gddr6/GCAR-041.html"
+    "https://www.caseking.de/asrock-arc-pro-b70-creator-grafikkarte-32768-mb-gddr6/GCAR-041.html",
+    "https://www.caseking.de/pc-komponenten/grafikkarten/intel/arc-pro",
+    "https://www.caseking.de/asus-ugen-arc-pro-b70-grafikkarte-32768-mb-gddr6/GCAS-725.html"
    ],
    "UK": [
-    "https://gpuprix.com/uk/gpus/arc-pro-b70",
     "https://box.co.uk/intel-graphic-cards",
-    "https://box.co.uk/90ga6gzz00uanf-asrock-arc-pro-b70-creator-32gb-gpu"
+    "https://box.co.uk/90ga6gzz00uanf-asrock-arc-pro-b70-creator-32gb-gpu",
+    "https://www.overclockers.co.uk/asrock-intel-arc-pro-b70-creator-32gb-gddr6-pci-express-graphics-card/GRA-ASR-08761.html"
    ],
    "JP": [
-    "https://gpuprix.com/japan/gpus/arc-pro-b70",
     "https://www.dospara.co.jp/products/all-item?q=Arc+Pro&includeNotInventory=true",
-    "https://www.dospara.co.jp/SBR1750/IC627450.html"
+    "https://www.dospara.co.jp/SBR1750/IC627450.html",
+    "https://www.dospara.co.jp/SBR1750/IC627774.html"
    ]
   },
   "arc-b580": {
-   "US": [
-    "https://gpuprix.com/us/gpus/arc-b580"
-   ],
+   "US": [],
    "EU": [
-    "https://gpuprix.com/germany/gpus/arc-b580"
+    "https://www.caseking.de/pc-komponenten/grafikkarten/intel/battlemage"
    ],
    "UK": [
-    "https://gpuprix.com/uk/gpus/arc-b580"
+    "https://www.overclockers.co.uk/pc-components/graphics-cards/intel-arc-graphics-cards",
+    "https://www.overclockers.co.uk/sparkle-intel-arc-b580-titan-oc-12gb-gddr6-graphics-card/GRA-SPK-03779.html"
    ],
    "JP": [
-    "https://gpuprix.com/japan/gpus/arc-b580"
+    "https://www.dospara.co.jp/products/all-item?q=Arc+B580&includeNotInventory=true"
    ]
   },
   "framework-desktop-495-192": {
@@ -416,7 +432,8 @@
   "dgx-spark-128": {
    "UK": [
     "https://www.scan.co.uk/shop/computer-hardware/nvidia-dgx-rtx-spark/all",
-    "https://www.scan.co.uk/products/nvidia-dgx-spark-personal-ai-supercomputer-gb10-blackwell-superchip-4tb-ssd-128gb-lpddr5x-connectx7"
+    "https://www.scan.co.uk/products/nvidia-dgx-spark-personal-ai-supercomputer-gb10-blackwell-superchip-4tb-ssd-128gb-lpddr5x-connectx7",
+    "https://www.overclockers.co.uk/pc-systems/business-computers-workstations/nvidia-dgx-spark"
    ],
    "EU": [
     "https://www.caseking.de/professionell-und-ki/ai-llm-und-deep-learning-pcs-und-workstations/nvidia-dgx-spark",
@@ -436,20 +453,36 @@
   },
   "dgx-spark-64": {
    "UK": [
-    "https://www.scan.co.uk/products/asus-ascent-gx10-desktop-ai-supercomputer-gb10-blackwell-superchip-64gb-lpddr5x-1tb-ssd"
+    "https://www.scan.co.uk/products/asus-ascent-gx10-desktop-ai-supercomputer-gb10-blackwell-superchip-64gb-lpddr5x-1tb-ssd",
+    "https://www.scan.co.uk/shop/computer-hardware/nvidia-dgx-spark/all"
+   ],
+   "JP": [
+    "https://www.ark-pc.co.jp/i/31401295/",
+    "https://www.ark-pc.co.jp/category/NVIDIA%20GB10%20%E6%90%AD%E8%BC%89/?p2=c61090"
+   ],
+   "EU": [
+    "https://www.alternate.de/listing.xhtml?q=GB10"
+   ],
+   "US": [
+    "https://www.dell.com/en-us/shop/desktop-computers/spd/dellpromaxwithgb10fcm1253"
    ]
   },
   "asus-gx10": {
    "UK": [
     "https://www.scan.co.uk/shop/computer-hardware/nvidia-dgx-rtx-spark/all",
-    "https://www.scan.co.uk/products/asus-ascent-gx10-desktop-ai-supercomputer-gb10-blackwell-superchip-128gb-lpddr5x-1tb-ssd-cx7"
+    "https://www.scan.co.uk/products/asus-ascent-gx10-desktop-ai-supercomputer-gb10-blackwell-superchip-128gb-lpddr5x-1tb-ssd-cx7",
+    "https://www.scan.co.uk/products/asus-ascent-gx10-desktop-ai-supercomputer-gb10-superchip-128gb-lpddr5x-1tb-ssd-200gb-connectx-7",
+    "https://www.overclockers.co.uk/pc-systems/business-computers-workstations/nvidia-dgx-spark"
    ],
    "EU": [
     "https://www.caseking.de/asus-ascent-gx10-dgx-spark-mini-pc-nvidia-blackwell-gb10-1tb/ASPC-001.html",
     "https://www.alternate.de/ASUS/Ascent-GX10-GG0003BN-1TB-KI-Supercomputer-Mini-PC/html/product/100166008"
    ],
    "US": [
-    "https://www.cdw.com/product/asus-ascent-gx10-ai-supercomputer-nvidia-gb10-superchip-taa-compliant-dgx-s/8534235"
+    "https://www.cdw.com/product/asus-ascent-gx10-ai-supercomputer-nvidia-gb10-superchip-taa-compliant-dgx-s/8534235",
+    "https://www.quill.com/asus-ascent-desktop-computer-nvidia-gb10-128gb-ram-1tb-ssd-nvidia-dgx-os-gx10-gg0010bn/cbs/55534411.html",
+    "https://www.staples.com/asus-ascent-desktop-computer-nvidia-gb10-128gb-ram-1tb-ssd-nvidia-dgx-os-gx10-gg0010bn/product_24702493",
+    "https://eshop.asus.com/us/ascent-gx10.html"
    ],
    "JP": [
     "https://www.dospara.co.jp/SBR1899/IC559368.html",
@@ -477,10 +510,12 @@
   },
   "framework-desktop-128": {
    "EU": [
-    "https://frame.work/de/en/meta_product_feeds.xml"
+    "https://frame.work/de/en/meta_product_feeds.xml",
+    "https://frame.work/de/en/products/desktop-diy-amd-aimax300/configuration/new"
    ],
    "UK": [
-    "https://frame.work/gb/en/meta_product_feeds.xml"
+    "https://frame.work/gb/en/meta_product_feeds.xml",
+    "https://frame.work/gb/en/products/desktop-diy-amd-aimax300/configuration/new"
    ]
   },
   "lisuan-7g100": {
@@ -491,6 +526,16 @@
   "mtt-s80": {
    "CN": [
     "https://detail.zol.com.cn/1434/1433801/price.shtml"
+   ]
+  },
+  "rtx-spark-128": {
+   "UK": [
+    "https://www.scan.co.uk/products/msi-edgemesa-n-aiplus-silver-nvidia-rtx-spark-n1x-20-core-cpu-6144-core-gpu-128gb-unified-memory-4tb"
+   ]
+  },
+  "gmktec-evo-x5-pro-192": {
+   "US": [
+    "https://www.gmktec.com/products/gmktec-evo-x5-pro-amd-ryzen-ai-max-pro-495-ai-mini-pc"
    ]
   }
  },

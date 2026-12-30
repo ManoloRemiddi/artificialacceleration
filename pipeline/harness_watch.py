@@ -46,7 +46,11 @@ def main():
             continue
         page_lic = (h.get("facts") or {}).get("license")
         gh_lic = g.get("license")
-        if page_lic and gh_lic and gh_lic not in ("NOASSERTION", "Other") and gh_lic != page_lic:
+        # GitHub says "AGPL-3.0" where a page can say "AGPL-3.0-only"; and a closed app's side repo
+        # (LM Studio's command-line tool) has its own licence, which is not the app's
+        bare = (page_lic or "").replace("-only", "").replace("-or-later", "")
+        if (page_lic and gh_lic and gh_lic not in ("NOASSERTION", "Other") and gh_lic != bare
+                and not (page_lic == "Proprietary" and h.get("repo_note"))):
             changed.append(f"**{h['name']}**: licence on GitHub is now `{gh_lic}`, the page says `{page_lic}` ({h['repo']})")
         if g.get("archived") and h.get("status", "active") not in ("archived", "discontinued"):
             changed.append(f"**{h['name']}**: repository {h['repo']} is archived")

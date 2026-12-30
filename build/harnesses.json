@@ -10,7 +10,7 @@
    "repo": "anthropics/claude-code",
    "npm": "@anthropic-ai/claude-code",
    "vscode": "anthropic.claude-code",
-   "pricing": "Subscription (Pro $20/mo, Max from $100/mo; not on Free) or pay-per-token API key / Bedrock / Vertex / Foundry",
+   "pricing": "Subscription (Pro $20/mo, Max $100/mo, Ultra $200/mo; not on Free) or pay-per-token API key / Bedrock / Vertex / Foundry",
    "kind": "coding",
    "notes": "Public GitHub repo holds docs, plugins, changelog and issues, not the source; LICENSE.md reads 'All rights reserved' under Anthropic's Commercial Terms. Works only with Claude models (direct, or via Bedrock, Google Cloud, Microsoft Foundry); the docs state routing to non-Claude models through gateways is not supported.",
    "openvsx": "Anthropic/claude-code",
@@ -30,7 +30,7 @@
     "models": "own",
     "local_models": false,
     "telemetry": "on, opt-out",
-    "pricing": "Subscription (Pro $20/mo, Max from $100/mo; not on Free) or pay-per-token API key / Bedrock / Vertex / Foundry",
+    "pricing": "Subscription (Pro $20/mo, Max $100/mo, Ultra $200/mo; not on Free) or pay-per-token API key / Bedrock / Vertex / Foundry",
     "status": "active",
     "website": "https://code.claude.com",
     "sources": {
@@ -55,7 +55,10 @@
      "launch uses first npm publish (0.2.6, 2025-02-24, research preview); GA came later (May 2025) — pick which date the site means by 'launch'.",
      "Metrics telemetry is on by default only for the direct Claude API; off by default on Bedrock/Vertex/Foundry."
     ],
-    "checked": "2026-10-15"
+    "checked": "2026-10-15",
+    "fact_checked": {
+     "pricing": "2026-12-30"
+    }
    },
    "status": "active",
    "aka": [],
@@ -127,14 +130,14 @@
   },
   {
    "id": "cursor",
-   "name": "Cursor",
-   "vendor": "SpaceX (Anysphere)",
+   "name": "Grok Build desktop (formerly Cursor)",
+   "vendor": "SpaceXSI (SpaceX)",
    "open_source": false,
    "launch": "2023-03",
    "repo": "cursor/cursor",
-   "pricing": "Free tier; Plus $8/mo (Grok models only); Premium $30, Super $100, Ultra $200/mo; Teams $30+/user; third-party models billed at API list price",
+   "pricing": "Free tier; Plus $8/mo (Grok and Composer models only); Premium $30, Super $100, Ultra $200/mo; Teams and Enterprise; third-party models billed at API list price from prepaid credit",
    "kind": "coding",
-   "notes": "SpaceX completed its all-stock acquisition of Anysphere (implied $60B) on 2026-08-14; plans are now bundled with Grok and X features, and only Grok/Composer models are in the included usage pool, with Claude, GPT, Gemini and others billed at API list price (Premium and up). VS Code fork; the public cursor/cursor repo holds only a README and security policy.",
+   "notes": "SpaceX completed its acquisition of Cursor in August 2026, and on 2026-11-30 Cursor was renamed Grok Build: it is now the desktop app alongside the Grok Build terminal UI, which runs Cursor's agent harness. Only Grok and Composer models are in the included usage; third-party models are billed at API list price on Premium and above. The public cursor/cursor repo holds no source.",
    "aka": [
     "Cursor",
     "Cursor (editor, Cursor CLI, cloud agents)",
@@ -153,25 +156,25 @@
     "models": "own-plus",
     "local_models": null,
     "telemetry": null,
-    "pricing": "Free tier; Plus $8/mo (Grok models only); Premium $30, Super $100, Ultra $200/mo; Teams $30+/user; third-party models billed at API list price",
-    "status": "acquired:SpaceX",
-    "website": "https://cursor.com",
+    "pricing": "Free tier; Plus $8/mo (Grok and Composer models only); Premium $30, Super $100, Ultra $200/mo; Teams and Enterprise; third-party models billed at API list price from prepaid credit",
+    "status": "renamed:Grok Build",
+    "website": "https://grok.com/product/build",
     "sources": {
-     "name": "https://cursor.com/pricing",
-     "vendor": "https://cursor.com/blog/joining-spacex",
-     "website": "https://cursor.com/pricing",
+     "name": "https://grok.com/news/cursor-is-now-grok-build",
+     "vendor": "https://grok.com/news/cursor-is-now-grok-build",
+     "website": "https://grok.com/product/build",
      "category": "https://cursor.com/docs/cli/overview",
      "interfaces": "https://cursor.com/docs/cli/overview",
      "source": "https://api.github.com/repos/cursor/cursor",
      "license": "https://api.github.com/repos/cursor/cursor",
      "models": "https://cursor.com/docs/models",
      "local_models": null,
-     "pricing": "https://cursor.com/pricing",
+     "pricing": "https://grok.com/pricing",
      "telemetry": null,
      "launch": "https://api.github.com/repos/cursor/cursor",
-     "status": "https://cursor.com/blog/joining-spacex",
+     "status": "https://grok.com/news/cursor-is-now-grok-build",
      "adoption": "https://api.github.com/repos/cursor/cursor",
-     "notes": "https://cursor.com/blog/joining-spacex"
+     "notes": "https://grok.com/news/cursor-is-now-grok-build"
     },
     "confidence": "medium",
     "open_questions": [
@@ -181,7 +184,10 @@
      "Whether 'web' (cloud agents) and Slack/'Grok Bot' should count as interfaces; only CLI confirmed from docs.",
      "cursor/cursor repo is empty apart from README/SECURITY; stars are a weak adoption signal."
     ],
-    "checked": "2026-10-15"
+    "checked": "2026-10-15",
+    "fact_checked": {
+     "pricing": "2026-12-30"
+    }
    },
    "status": "active"
   },
@@ -194,7 +200,7 @@
    "repo": "github/copilot-cli",
    "npm": "@github/copilot",
    "vscode": "GitHub.copilot-chat",
-   "pricing": "Free tier (2,000 completions + 50 chat requests/mo); Pro $10/mo, Pro+ $39/mo, Max $100/mo; Business/Enterprise via sales; BYOK possible",
+   "pricing": "Free tier (2,000 completions/mo plus limited AI use); Pro $10/mo, Pro+ $39/mo, Max $100/mo, each with monthly AI credits; Business/Enterprise; BYOK possible",
    "kind": "coding",
    "notes": "Copilot CLI ships under a custom GitHub licence that forbids modification (repo holds only README, changelog, installer); the VS Code Copilot Chat client was MIT-licensed and in 2026 moved into the main microsoft/vscode repo. Both CLI and VS Code support BYOK, including OpenAI-compatible local endpoints such as Ollama and vLLM.",
    "aka": [
@@ -215,7 +221,7 @@
     "models": "any",
     "local_models": true,
     "telemetry": "on, opt-out",
-    "pricing": "Free tier (2,000 completions + 50 chat requests/mo); Pro $10/mo, Pro+ $39/mo, Max $100/mo; Business/Enterprise via sales; BYOK possible",
+    "pricing": "Free tier (2,000 completions/mo plus limited AI use); Pro $10/mo, Pro+ $39/mo, Max $100/mo, each with monthly AI credits; Business/Enterprise; BYOK possible",
     "status": "active",
     "website": "https://github.com/features/copilot",
     "sources": {
@@ -243,7 +249,10 @@
      "Launch = Copilot technical preview 2021-06-29 (marketplace release date); Copilot CLI npm package first published 2025-09-25.",
      "Plans page did not show Business/Enterprise prices."
     ],
-    "checked": "2026-10-15"
+    "checked": "2026-10-15",
+    "fact_checked": {
+     "pricing": "2026-12-30"
+    }
    },
    "status": "active",
    "dl_note": "the Copilot CLI only",
@@ -260,7 +269,7 @@
    "vscode": "google.gemini-cli-vscode-ide-companion",
    "pricing": "Paid Gemini API / Vertex AI keys or Gemini Code Assist Standard/Enterprise licences; individual free and Google AI Pro/Ultra access ended 2026-06-18 (moved to Antigravity CLI)",
    "kind": "coding",
-   "notes": "Google announced on 2026-05-19 that Gemini CLI is being folded into the Go-based Antigravity CLI; since 2026-06-18 it no longer serves free, Google AI Pro/Ultra or individual Code Assist users, only enterprise licences and paid API keys. The Apache-2.0 repo is still active (releases in Oct 2026); the README still advertises the old free tier.",
+   "notes": "Google announced on 2026-05-19 that Gemini CLI users were moving to Antigravity CLI; since 2026-06-18 it no longer serves free or Google AI Pro/Ultra accounts. The Apache-2.0 repo still gets releases, but its README now says it is meant for Gemini Code Assist Standard/Enterprise and is not tuned for Gemini 4 or later.",
    "openvsx": "google/gemini-cli-vscode-ide-companion",
    "facts": {
     "category": "cli-agent",
@@ -292,7 +301,7 @@
      "launch": "https://registry.npmjs.org/@google/gemini-cli",
      "status": "https://api.github.com/repos/google-gemini/gemini-cli",
      "adoption": "https://registry.npmjs.org/@google/gemini-cli",
-     "notes": "https://developers.googleblog.com/en/an-important-update-transitioning-gemini-cli-to-antigravity-cli/"
+     "notes": "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/README.md"
     },
     "confidence": "high",
     "open_questions": [
@@ -312,7 +321,10 @@
    "open_source": true,
    "launch": "2025-05-14",
    "repo": "anomalyco/opencode",
-   "npm": "opencode-ai",
+   "npm": [
+    "@opencode/cli",
+    "opencode-ai"
+   ],
    "vscode": "sst-dev.opencode",
    "pricing": "Free, bring your own key; optional OpenCode Zen pay-as-you-go models and OpenCode Go subscription ($10/mo, Go Plus $40/mo)",
    "kind": "coding",
@@ -350,7 +362,8 @@
      "launch": "https://github.com/anomalyco/opencode/releases/tag/0.0.45",
      "status": "https://api.github.com/repos/anomalyco/opencode",
      "adoption": "https://www.npmjs.com/package/opencode-ai",
-     "notes": "https://github.com/opencode-ai/opencode"
+     "notes": "https://github.com/opencode-ai/opencode",
+     "npm": "https://raw.githubusercontent.com/anomalyco/opencode/HEAD/README.md"
     },
     "confidence": "high",
     "open_questions": [
@@ -539,7 +552,7 @@
   {
    "id": "kilo-code",
    "name": "Kilo Code",
-   "vendor": "Kilo Code",
+   "vendor": "Anaconda (Kilo Code)",
    "open_source": true,
    "launch": "2025-03-07",
    "repo": "Kilo-Org/kilocode",
@@ -555,7 +568,8 @@
      "ide-extension",
      "cli",
      "tui",
-     "web"
+     "web",
+     "desktop"
     ],
     "source": "open-source",
     "license": "MIT",
@@ -563,13 +577,13 @@
     "local_models": true,
     "telemetry": "on, opt-out",
     "pricing": "Free with your own key or local models; Kilo Gateway credits at provider rates, Kilo Pass ($19-$199/mo), Teams $15/user/mo, Enterprise custom",
-    "status": "active",
+    "status": "acquired:Anaconda",
     "website": "https://kilo.ai",
     "sources": {
-     "vendor": "https://github.com/Kilo-Org/kilocode/blob/HEAD/LICENSE",
+     "vendor": "https://www.anaconda.com/blog/anaconda-acquires-kilo-code",
      "website": "https://api.github.com/repos/Kilo-Org/kilocode",
      "category": "https://github.com/Kilo-Org/kilocode#readme",
-     "interfaces": "https://github.com/Kilo-Org/kilocode#readme",
+     "interfaces": "https://kilo.ai/",
      "source": "https://github.com/Kilo-Org/kilocode/blob/HEAD/LICENSE",
      "license": "https://github.com/Kilo-Org/kilocode/blob/HEAD/LICENSE",
      "models": "https://github.com/Kilo-Org/kilocode#readme",
@@ -577,7 +591,7 @@
      "pricing": "https://kilo.ai/pricing",
      "telemetry": "https://kilo.ai/docs/code-with-ai/platforms/cli",
      "launch": "https://marketplace.visualstudio.com/items?itemName=kilocode.Kilo-Code",
-     "status": "https://api.github.com/repos/Kilo-Org/kilocode",
+     "status": "https://www.anaconda.com/blog/anaconda-acquires-kilo-code",
      "adoption": "https://www.npmjs.com/package/@kilocode/cli",
      "notes": "https://github.com/Kilo-Org/kilocode-legacy"
     },
@@ -594,15 +608,15 @@
   {
    "id": "cline",
    "name": "Cline",
-   "vendor": "Cline Bot Inc.",
+   "vendor": "Replit (Cline Bot Inc.)",
    "open_source": true,
    "launch": "2024-07-10",
    "repo": "cline/cline",
    "npm": "cline",
    "vscode": "saoudrizwan.claude-dev",
-   "pricing": "Free, bring your own key (pay only for inference); Enterprise custom",
+   "pricing": "Free, bring your own key or local models; Cline accounts closed to new sign-ups since 2026-12-16, existing credits and ClinePass usable until 2027-01-15",
    "kind": "coding",
-   "notes": "Began as 'Claude Dev' (the extension id still says so) and now ships as a VS Code extension, JetBrains plugin, CLI, desktop app and SDK. The JetBrains plugin is not open source. Telemetry is on by default across all clients, and one shared switch turns it off.",
+   "notes": "Began as 'Claude Dev' (the extension id still says so) and ships as a VS Code extension, JetBrains plugin, CLI, desktop app and SDK. Replit announced its acquisition on 2026-12-16; the code stays available under Apache-2.0, while Cline's own hosted accounts and credits are being wound down.",
    "openvsx": "saoudrizwan/claude-dev",
    "facts": {
     "category": "ide-extension",
@@ -617,11 +631,11 @@
     "models": "any",
     "local_models": true,
     "telemetry": "on, opt-out",
-    "pricing": "Free, bring your own key (pay only for inference); Enterprise custom",
-    "status": "active",
+    "pricing": "Free, bring your own key or local models; Cline accounts closed to new sign-ups since 2026-12-16, existing credits and ClinePass usable until 2027-01-15",
+    "status": "acquired:Replit",
     "website": "https://cline.bot",
     "sources": {
-     "vendor": "https://github.com/cline/cline/blob/HEAD/LICENSE",
+     "vendor": "https://www.replit.com/news/replit-acquires-cline",
      "website": "https://api.github.com/repos/cline/cline",
      "category": "https://github.com/cline/cline#readme",
      "interfaces": "https://github.com/cline/cline#readme",
@@ -629,12 +643,12 @@
      "license": "https://github.com/cline/cline/blob/HEAD/LICENSE",
      "models": "https://github.com/cline/cline#readme",
      "local_models": "https://github.com/cline/cline#readme",
-     "pricing": "https://cline.bot/pricing",
+     "pricing": "https://cline.bot/",
      "telemetry": "https://docs.cline.bot/enterprise-solutions/monitoring/telemetry",
      "launch": "https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev",
-     "status": "https://api.github.com/repos/cline/cline",
+     "status": "https://www.replit.com/news/replit-acquires-cline",
      "adoption": "https://www.npmjs.com/package/cline",
-     "notes": "https://github.com/cline/cline#readme"
+     "notes": "https://cline.bot/"
     },
     "confidence": "high",
     "open_questions": [
@@ -642,7 +656,10 @@
      "ClinePass (a Cline-hosted inference offering referenced in the telemetry docs) exists, but I could not find its price; the pricing page lists no figure.",
      "Whether the closed JetBrains plugin makes it 'open-core' is a judgement call; it is free, so I kept 'open-source'."
     ],
-    "checked": "2026-10-15"
+    "checked": "2026-10-15",
+    "fact_checked": {
+     "pricing": "2026-12-30"
+    }
    },
    "status": "active",
    "downloads_since": "2025-10-13",
@@ -657,7 +674,7 @@
    "repo": "OpenHands/OpenHands",
    "npm": "@openhands/agent-canvas",
    "pypi": "openhands-ai",
-   "pricing": "Free self-hosted (bring your own key); OpenHands Cloud individual tier free with BYOK or at-cost LLM usage; Enterprise custom",
+   "pricing": "Free self-hosted (bring your own key); Teams $500/mo for 10 users (+$50/mo per extra seat); Enterprise custom",
    "kind": "coding",
    "notes": "Started as OpenDevin in March 2024. By October 2026 the OpenHands/OpenHands repo holds 'Agent Canvas', a self-hosted web control centre that runs the OpenHands agent (from the MIT software-agent-sdk) or any ACP agent such as Claude Code or Codex; the old Python app moved to the archived OpenHands/legacy repo and the separate OpenHands CLI is marked no longer maintained.",
    "facts": {
@@ -672,7 +689,7 @@
     "models": "any",
     "local_models": true,
     "telemetry": "opt-in",
-    "pricing": "Free self-hosted (bring your own key); OpenHands Cloud individual tier free with BYOK or at-cost LLM usage; Enterprise custom",
+    "pricing": "Free self-hosted (bring your own key); Teams $500/mo for 10 users (+$50/mo per extra seat); Enterprise custom",
     "status": "active",
     "website": "https://openhands.dev",
     "sources": {
@@ -699,7 +716,10 @@
      "Vendor: website copyright says 'OpenHands'; the 2026 enterprise LICENSE still names 'All Hands AI' as copyright holder. Unclear whether the company formally renamed.",
      "Launch date is repo creation (2024-03-13, OpenDevin); first PyPI release openhands-ai 0.8.3 was 2024-08-20."
     ],
-    "checked": "2026-10-15"
+    "checked": "2026-10-15",
+    "fact_checked": {
+     "pricing": "2026-12-30"
+    }
    },
    "status": "active",
    "aka": [],
@@ -765,7 +785,7 @@
    "open_source": false,
    "launch": "2024-11",
    "repo": null,
-   "pricing": "Free tier; Pro $20/mo; Max $200/mo; Teams usage-based (min $80/mo); Enterprise custom",
+   "pricing": "Free tier; Pro $20/mo; Max $200/mo; Teams flat $80/mo for up to 100 members plus usage; Enterprise custom",
    "kind": "coding",
    "notes": "Cognition renamed the Windsurf editor to Devin Desktop on 2026-06-02 (windsurf.com now redirects to devin.ai/desktop) and replaced its Cascade agent with 'Devin Local', the Devin CLI harness. The Windsurf/Codeium VS Code extension (Codeium.codeium) has been removed from the VS Code Marketplace; JetBrains plugins remain in maintenance.",
    "facts": {
@@ -783,7 +803,7 @@
     "models": "curated",
     "local_models": null,
     "telemetry": "on, opt-out",
-    "pricing": "Free tier; Pro $20/mo; Max $200/mo; Teams usage-based (min $80/mo); Enterprise custom",
+    "pricing": "Free tier; Pro $20/mo; Max $200/mo; Teams flat $80/mo for up to 100 members plus usage; Enterprise custom",
     "status": "renamed:Devin Desktop",
     "website": "https://devin.ai",
     "sources": {
@@ -796,7 +816,7 @@
      "license": null,
      "models": "https://docs.devin.ai/desktop/models.md",
      "local_models": null,
-     "pricing": "https://cognition.com/blog/new-self-serve-plans-for-devin",
+     "pricing": "https://devin.ai/pricing",
      "telemetry": "https://docs.devin.ai/desktop/troubleshooting/plugins-common-issues.md",
      "launch": "https://devin.ai/blog/changelist-nov24",
      "status": "https://docs.devin.ai/desktop/devin-desktop-faq",
@@ -812,7 +832,10 @@
      "Telemetry: docs say code-snippet telemetry can be opted out in account settings; default implied on, not stated.",
      "No live adoption identifier: Codeium.codeium returns 404 on the VS Code Marketplace (flagged unpublished, ~3.98M historical installs); Open VSX copy last updated 2025-06-16. devin.ai pricing page returned 404 to our User-Agent, so prices come from Cognition's April 2026 blog."
     ],
-    "checked": "2026-10-15"
+    "checked": "2026-10-15",
+    "fact_checked": {
+     "pricing": "2026-12-30"
+    }
    },
    "status": "active",
    "aka": [
@@ -830,7 +853,7 @@
    "repo": null,
    "npm": "@factory/cli",
    "vscode": "Factory.factory-vscode-extension",
-   "pricing": "Subscription (Pro $20/mo, Plus $100/mo, Max $200/mo; Teams/Business/Enterprise); bring-your-own-key custom models supported",
+   "pricing": "Free with your own keys or subscriptions; Pro $20/mo, Plus $100/mo, Max $200/mo; Teams $60/mo plus $40 per person; Business/Enterprise custom",
    "kind": "coding",
    "notes": "Closed-source agent (npm package is UNLICENSED; the public Factory-AI/factory repo holds only a README and docs). Hosts frontier models from several labs and also accepts your own OpenAI/Anthropic keys or any OpenAI-compatible endpoint, including Ollama and LM Studio on localhost; site and docs moved from factory.ai to factory.com.",
    "openvsx": "Factory/factory-vscode-extension",
@@ -850,7 +873,7 @@
     "models": "any",
     "local_models": true,
     "telemetry": "on, opt-out",
-    "pricing": "Subscription (Pro $20/mo, Plus $100/mo, Max $200/mo; Teams/Business/Enterprise); bring-your-own-key custom models supported",
+    "pricing": "Free with your own keys or subscriptions; Pro $20/mo, Plus $100/mo, Max $200/mo; Teams $60/mo plus $40 per person; Business/Enterprise custom",
     "status": "active",
     "website": "https://factory.com",
     "sources": {
@@ -876,7 +899,10 @@
      "Pricing page shows no free tier; unclear whether BYOK-only use requires a paid plan or just a Factory login.",
      "npm package 'droid' (same maintainers, same description) is a second install name; package was originally registered in 2013 and appears to have been taken over by Factory. Not counted in adoption."
     ],
-    "checked": "2026-10-15"
+    "checked": "2026-10-15",
+    "fact_checked": {
+     "pricing": "2026-12-30"
+    }
    },
    "status": "active",
    "aka": []
@@ -892,7 +918,7 @@
     "@ampcode/cli",
     "@sourcegraph/amp"
    ],
-   "pricing": "Free with your own model subscriptions/keys (BYOK, ChatGPT or Claude plans); Individual $20/mo includes remote 'orb' time; inference via Amp at cost; Enterprise custom",
+   "pricing": "Free with your own model subscriptions/keys or pay-as-you-go credits; individual plans $20, $50, $100 and $200/mo; Enterprise custom",
    "kind": "coding",
    "notes": "Amp announced on 2025-12-02 that it was spinning out of Sourcegraph as Amp Frontier Corporation, and it shut down its VS Code/editor extensions on 2026-03-05 to focus on the CLI, web and macOS/iOS apps. The npm package moved from @sourcegraph/amp to @ampcode/cli in May 2026; the bundled LICENSE.md still says 'Sourcegraph Inc. All rights reserved'.",
    "facts": {
@@ -908,7 +934,7 @@
     "models": "any",
     "local_models": null,
     "telemetry": null,
-    "pricing": "Free with your own model subscriptions/keys (BYOK, ChatGPT or Claude plans); Individual $20/mo includes remote 'orb' time; inference via Amp at cost; Enterprise custom",
+    "pricing": "Free with your own model subscriptions/keys or pay-as-you-go credits; individual plans $20, $50, $100 and $200/mo; Enterprise custom",
     "status": "active",
     "website": "https://ampcode.com",
     "sources": {
@@ -921,7 +947,7 @@
      "license": "https://unpkg.com/@ampcode/cli@latest/LICENSE.md",
      "models": "https://ampcode.com/news/free-agent",
      "local_models": null,
-     "pricing": "https://ampcode.com/news/free-agent",
+     "pricing": "https://ampcode.com/pricing",
      "telemetry": null,
      "launch": "https://ampcode.com/news",
      "status": "https://ampcode.com/news",
@@ -936,7 +962,10 @@
      "Legacy npm @sourcegraph/amp still publishes the same version (~17k/week vs ~23.5k/week for @ampcode/cli); sum both for adoption. sourcegraph.amp VS Code extension now 404 (removed).",
      "Launch = general availability (waitlist removed) 2025-05-15; earlier private preview from ~April 2025."
     ],
-    "checked": "2026-10-15"
+    "checked": "2026-10-15",
+    "fact_checked": {
+     "pricing": "2026-12-30"
+    }
    },
    "status": "active",
    "aka": []
@@ -1121,7 +1150,7 @@
    "repo": "mistralai/mistral-vibe",
    "pypi": "mistral-vibe",
    "vscode": "mistralai.mistral-vibe-code",
-   "pricing": "Mistral API key (pay per token), or Vibe plans: limited Free, Pro $14.99/mo, Team $24.99/user/mo",
+   "pricing": "Mistral API key (pay per token), or Vibe plans: limited Free, Pro $14.99/mo, Max $74.99/mo, Team $24.99/user/mo",
    "kind": "coding",
    "notes": "Python CLI agent defaulting to Mistral Medium 3.5; it ships a default llama.cpp localhost provider and has Anthropic, OpenAI-compatible and Vertex backends. Mistral now brands its whole assistant 'Vibe' (Le Chat became 'Vibe for work'); this entry is the CLI coding agent.",
    "openvsx": "mistralai/mistral-vibe-code",
@@ -1137,7 +1166,7 @@
     "models": "any",
     "local_models": true,
     "telemetry": "on, opt-out",
-    "pricing": "Mistral API key (pay per token), or Vibe plans: limited Free, Pro $14.99/mo, Team $24.99/user/mo",
+    "pricing": "Mistral API key (pay per token), or Vibe plans: limited Free, Pro $14.99/mo, Max $74.99/mo, Team $24.99/user/mo",
     "status": "active",
     "website": "https://mistral.ai/products/vibe",
     "sources": {
@@ -1164,7 +1193,10 @@
      "Launch: PyPI has a 0.0.0 placeholder from 2025-11-17; 1.0.0 and the first GitHub release are 2025-12-09.",
      "Open VSX lists the VS Code extension licence as 'SEE LICENSE IN LICENSE.md' (not checked)."
     ],
-    "checked": "2026-10-15"
+    "checked": "2026-10-15",
+    "fact_checked": {
+     "pricing": "2026-12-30"
+    }
    },
    "status": "active",
    "aka": []
@@ -1172,13 +1204,13 @@
   {
    "id": "grok-build",
    "name": "Grok Build",
-   "vendor": "SpaceXAI (formerly xAI)",
+   "vendor": "SpaceXSI (formerly SpaceXAI, xAI)",
    "open_source": true,
    "launch": "2026-05-14",
    "repo": "xai-org/grok-build",
-   "pricing": "SuperGrok / X Premium+ subscription, or xAI API key",
+   "pricing": "X Subscription plans: Free (limited), Plus $8, Premium $30, Super $100, Ultra $200/mo; or xAI API key",
    "kind": "coding",
-   "notes": "Rust terminal agent; source published under Apache-2.0 on 2026-07-14, synced from SpaceXAI's internal monorepo, and outside contributions are not accepted.",
+   "notes": "Rust terminal agent whose source was published under Apache-2.0 on 2026-07-14; outside contributions are not accepted. Since 2026-11-30 it is the companion terminal product to the Grok Build desktop app (formerly Cursor), runs Cursor's agent harness and supports third-party models. The public repo was last pushed on 2026-09-29, before that change.",
    "facts": {
     "category": "cli-agent",
     "interfaces": [
@@ -1190,26 +1222,26 @@
     "models": "any",
     "local_models": true,
     "telemetry": "on, opt-out",
-    "pricing": "SuperGrok / X Premium+ subscription, or xAI API key",
+    "pricing": "X Subscription plans: Free (limited), Plus $8, Premium $30, Super $100, Ultra $200/mo; or xAI API key",
     "status": "active",
-    "website": "https://docs.x.ai/build/overview",
+    "website": "https://grok.com/product/build",
     "sources": {
      "id": "https://github.com/xai-org/grok-build",
      "name": "https://raw.githubusercontent.com/xai-org/grok-build/HEAD/README.md",
-     "vendor": "https://raw.githubusercontent.com/xai-org/grok-build/HEAD/LICENSE",
-     "website": "https://raw.githubusercontent.com/xai-org/grok-build/HEAD/README.md",
+     "vendor": "https://grok.com/news/cursor-is-now-grok-build",
+     "website": "https://grok.com/product/build",
      "category": "https://raw.githubusercontent.com/xai-org/grok-build/HEAD/README.md",
      "interfaces": "https://docs.x.ai/build/overview",
      "source": "https://raw.githubusercontent.com/xai-org/grok-build/HEAD/LICENSE",
      "license": "https://raw.githubusercontent.com/xai-org/grok-build/HEAD/LICENSE",
      "models": "https://raw.githubusercontent.com/xai-org/grok-build/HEAD/crates/codegen/xai-grok-pager/docs/user-guide/11-custom-models.md",
      "local_models": "https://raw.githubusercontent.com/xai-org/grok-build/HEAD/crates/codegen/xai-grok-pager/docs/user-guide/11-custom-models.md",
-     "pricing": "https://pasqualepillitteri.it/en/news/3442/grok-build-public-beta-imagine-orchestrator-26-may-2026",
+     "pricing": "https://grok.com/pricing",
      "telemetry": "https://raw.githubusercontent.com/xai-org/grok-build/HEAD/crates/codegen/xai-grok-pager/docs/user-guide/26-config-reference.md",
      "launch": "https://gigazine.net/gsc_news/en/20260515-grok-build-beta/",
      "status": "https://api.github.com/repos/xai-org/grok-build",
      "adoption": "https://api.github.com/repos/xai-org/grok-build",
-     "notes": "https://the-decoder.com/xai-open-sources-grok-build-on-github-after-massive-data-breach/"
+     "notes": "https://grok.com/news/cursor-is-now-grok-build"
     },
     "confidence": "medium",
     "open_questions": [
@@ -1218,7 +1250,10 @@
      "Not distributed via npm (the old @vibe-kit/grok-cli is an unrelated community tool); GitHub has no releases, binaries come from x.ai/cli.",
      "IDE use is via ACP only; no first-party VS Code extension found (several third-party ones exist)."
     ],
-    "checked": "2026-10-15"
+    "checked": "2026-10-15",
+    "fact_checked": {
+     "pricing": "2026-12-30"
+    }
    },
    "status": "active",
    "aka": []
@@ -1621,7 +1656,7 @@
    "launch": "2026-08-05",
    "pricing": "Meta Model API pay-as-you-go (cheaper 'contributor' rates if Meta may use your data) or subscription $5-$200/mo",
    "kind": "coding",
-   "notes": "Publicly available. Meta's terminal multi-agent coding agent, built for its Muse Spark models and installed with a curl script; it launched in beta on 2026-08-05 and is now out of beta. The agent is closed source; only its session-protocol SDK (meta-models/muse-code-sdk) is MIT.",
+   "notes": "Publicly available. Meta's terminal multi-agent coding agent, built for its Muse Spark models and installed with a curl script; it launched in beta on 2026-08-05 and is now out of beta. The agent is closed source; only its session-protocol SDK (meta-models/muse-code-sdk) is MIT. Subscriptions default to Contributor mode, which lets Meta train on your content; it can be turned off in settings.",
    "repo": null,
    "facts": {
     "category": "cli-agent",
@@ -1653,7 +1688,7 @@
      "launch": "https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2",
      "status": "https://dev.meta.ai",
      "adoption": null,
-     "notes": "https://registry.npmjs.org/@muse-code/sdk"
+     "notes": "https://dev.meta.ai/docs/muse-code/subscriptions"
     },
     "confidence": "medium",
     "open_questions": [
@@ -1729,7 +1764,7 @@
    "launch": "2023-05",
    "pricing": "Free app (incl. work use since 2025-07-08); optional cloud plans Bionic+ $20/mo, Pro $100/mo",
    "kind": "general",
-   "notes": "The desktop app is closed source; GitHub stars count only its open-source lms command-line tool.",
+   "notes": "The desktop app is closed source; GitHub stars count only its open-source lms command-line tool. Since July 2026 the company offers Bionic, an agent for open models that runs on local or optional cloud models; Bionic for iOS followed on 2026-12-22.",
    "repo": "lmstudio-ai/lms",
    "npm": "@lmstudio/sdk",
    "pypi": "lmstudio",
@@ -1766,7 +1801,7 @@
      "status": "https://api.github.com/repos/lmstudio-ai/lms",
      "adoption": "https://registry.npmjs.org/@lmstudio/sdk",
      "adoption_pypi": "https://pypi.org/pypi/lmstudio/json",
-     "notes": "https://lmstudio.ai/blog/introducing-lm-studio-bionic",
+     "notes": "https://lmstudio.ai/blog",
      "notes_open_parts": "https://api.github.com/orgs/lmstudio-ai/repos"
     },
     "confidence": "medium",
@@ -1789,7 +1824,7 @@
    "vendor": "Mintplex Labs Inc.",
    "open_source": true,
    "launch": "2023-06",
-   "pricing": "Free (desktop and self-hosted Docker); paid hosted Cloud",
+   "pricing": "Free (desktop and self-hosted Docker); hosted Cloud from $50/mo (Basic), $99/mo (Pro); Enterprise custom",
    "kind": "general",
    "notes": "An all-in-one chat-with-documents (RAG) and agent app for desktop or self-hosted Docker, with multi-user support, MCP and a no-code agent builder. It is a general AI workspace rather than a coding harness. Telemetry goes to PostHog and is switched off with DISABLE_TELEMETRY or a Privacy toggle in the app.",
    "repo": "Mintplex-Labs/anything-llm",
@@ -1807,7 +1842,7 @@
     "models": "any",
     "local_models": true,
     "telemetry": "on, opt-out",
-    "pricing": "Free (desktop and self-hosted Docker); paid hosted Cloud",
+    "pricing": "Free (desktop and self-hosted Docker); hosted Cloud from $50/mo (Basic), $99/mo (Pro); Enterprise custom",
     "status": "active",
     "website": "https://anythingllm.com",
     "sources": {
@@ -1821,7 +1856,7 @@
      "license": "https://github.com/Mintplex-Labs/anything-llm/blob/master/LICENSE",
      "models": "https://github.com/Mintplex-Labs/anything-llm/blob/master/README.md",
      "local_models": "https://github.com/Mintplex-Labs/anything-llm/blob/master/README.md",
-     "pricing": "https://anythingllm.com/",
+     "pricing": "https://anythingllm.com/cloud",
      "telemetry": "https://github.com/Mintplex-Labs/anything-llm/blob/master/README.md#telemetry--privacy",
      "launch": "https://api.github.com/repos/Mintplex-Labs/anything-llm",
      "status": "https://api.github.com/repos/Mintplex-Labs/anything-llm",
@@ -1835,7 +1870,10 @@
      "prices for the hosted Cloud plans are not on anythingllm.com",
      "the desktop installers come from anythingllm.com. I did not confirm they are built only from the MIT repo, or what the GitHub release assets are (about 573k downloads in total)"
     ],
-    "checked": "2026-10-15"
+    "checked": "2026-10-15",
+    "fact_checked": {
+     "pricing": "2026-12-30"
+    }
    },
    "status": "active"
   },
@@ -1958,7 +1996,9 @@
   {
    "id": "zed",
    "name": "Zed",
-   "aka": [],
+   "aka": [
+    "Zed Editor"
+   ],
    "vendor": "Zed Industries, Inc.",
    "open_source": true,
    "launch": "2023-03-15",
@@ -2125,6 +2165,429 @@
     "checked": "2026-10-15"
    },
    "status": "active"
+  },
+  {
+   "id": "antigravity-cli",
+   "name": "Antigravity CLI",
+   "vendor": "Google",
+   "open_source": false,
+   "launch": "2026-05-19",
+   "repo": "google-antigravity/antigravity-cli",
+   "app_downloads": "google-antigravity/antigravity-cli",
+   "pricing": "Free tier with weekly quota; Google AI Pro $19.99/mo, AI Ultra from $99.99/mo; Team plans from $20/seat/mo; or Gemini API key",
+   "kind": "coding",
+   "notes": "Google's terminal agent, which replaced Gemini CLI for free and Google AI Pro/Ultra accounts on 2026-06-18. It runs Gemini models plus Claude Sonnet and Opus on paid plans, and shares its agent engine with the Antigravity desktop app.",
+   "status": "active",
+   "aka": [],
+   "facts": {
+    "category": "cli-agent",
+    "interfaces": [
+     "cli",
+     "tui"
+    ],
+    "source": "proprietary",
+    "license": "Proprietary",
+    "models": "own-plus",
+    "local_models": null,
+    "telemetry": "on, opt-out",
+    "pricing": "Free tier with weekly quota; Google AI Pro $19.99/mo, AI Ultra from $99.99/mo; Team plans from $20/seat/mo; or Gemini API key",
+    "status": "active",
+    "website": "https://antigravity.google/product/antigravity-cli/",
+    "sources": {
+     "name": "https://raw.githubusercontent.com/google-antigravity/antigravity-cli/HEAD/README.md",
+     "vendor": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/",
+     "launch": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/",
+     "website": "https://antigravity.google/product/antigravity-cli/",
+     "interfaces": "https://raw.githubusercontent.com/google-antigravity/antigravity-cli/HEAD/README.md",
+     "source": "https://github.com/google-antigravity/antigravity-cli",
+     "license": "https://antigravity.google/terms",
+     "models": "https://antigravity.google/pricing",
+     "pricing": "https://antigravity.google/pricing",
+     "telemetry": "https://raw.githubusercontent.com/google-antigravity/antigravity-cli/HEAD/README.md",
+     "status": "https://api.github.com/repos/google-antigravity/antigravity-cli"
+    },
+    "confidence": "high, except source/license: inferred from the public repo holding only README, changelog and examples with no LICENSE file; the terms page was not opened",
+    "open_questions": [],
+    "checked": "2026-12-30"
+   }
+  },
+  {
+   "id": "strix",
+   "name": "Strix",
+   "vendor": "Strix",
+   "open_source": true,
+   "launch": "2025-08-05",
+   "repo": "usestrix/strix",
+   "pypi": "strix-agent",
+   "app_downloads": "usestrix/strix",
+   "pricing": "Free with your own LLM key; Strix Cloud Pro $29/dev/mo with pentests billed separately; Enterprise custom",
+   "kind": "coding",
+   "notes": "Security-testing agents that run an application, look for vulnerabilities and confirm them with proofs of concept. It is a penetration-testing tool, not a general coding agent, and needs Docker.",
+   "status": "active",
+   "aka": [],
+   "facts": {
+    "category": "cli-agent",
+    "interfaces": [
+     "cli",
+     "web"
+    ],
+    "source": "open-source",
+    "license": "Apache-2.0",
+    "models": "any",
+    "local_models": true,
+    "telemetry": "on, opt-out",
+    "pricing": "Free with your own LLM key; Strix Cloud Pro $29/dev/mo with pentests billed separately; Enterprise custom",
+    "status": "active",
+    "website": "https://strix.ai",
+    "sources": {
+     "name": "https://raw.githubusercontent.com/usestrix/strix/HEAD/README.md",
+     "vendor": "https://www.strix.ai/pricing",
+     "website": "https://strix.ai",
+     "interfaces": "https://raw.githubusercontent.com/usestrix/strix/HEAD/README.md",
+     "source": "https://github.com/usestrix/strix",
+     "license": "https://api.github.com/repos/usestrix/strix",
+     "models": "https://raw.githubusercontent.com/usestrix/strix/HEAD/README.md",
+     "local_models": "https://docs.strix.ai/llm-providers/local",
+     "pricing": "https://www.strix.ai/pricing",
+     "telemetry": "https://raw.githubusercontent.com/usestrix/strix/HEAD/strix/telemetry/README.md",
+     "launch": "https://api.github.com/repos/usestrix/strix",
+     "status": "https://api.github.com/repos/usestrix/strix"
+    },
+    "confidence": "high; launch is the repo creation date",
+    "open_questions": [],
+    "checked": "2026-12-30"
+   }
+  },
+  {
+   "id": "nanobot",
+   "name": "nanobot",
+   "vendor": "HKUDS",
+   "open_source": true,
+   "launch": "2026-02-01",
+   "repo": "HKUDS/nanobot",
+   "pypi": "nanobot-ai",
+   "app_downloads": "HKUDS/nanobot",
+   "pricing": "Free, bring your own key or local models",
+   "kind": "general",
+   "notes": "Self-hosted personal agent built around a lightweight Python gateway, used from a browser, a terminal or chat apps.",
+   "status": "active",
+   "aka": [],
+   "facts": {
+    "category": "general-agent",
+    "interfaces": [
+     "web",
+     "tui",
+     "cli",
+     "chat-apps"
+    ],
+    "source": "open-source",
+    "license": "MIT",
+    "models": "any",
+    "local_models": true,
+    "telemetry": null,
+    "pricing": "Free, bring your own key or local models",
+    "status": "active",
+    "website": "https://nanobot.wiki",
+    "sources": {
+     "name": "https://raw.githubusercontent.com/HKUDS/nanobot/HEAD/README.md",
+     "vendor": "https://github.com/HKUDS/nanobot",
+     "website": "https://nanobot.wiki",
+     "interfaces": "https://raw.githubusercontent.com/HKUDS/nanobot/HEAD/README.md",
+     "source": "https://github.com/HKUDS/nanobot",
+     "license": "https://api.github.com/repos/HKUDS/nanobot",
+     "models": "https://raw.githubusercontent.com/HKUDS/nanobot/HEAD/README.md",
+     "local_models": "https://raw.githubusercontent.com/HKUDS/nanobot/HEAD/README.md",
+     "pricing": "https://raw.githubusercontent.com/HKUDS/nanobot/HEAD/README.md",
+     "launch": "https://api.github.com/repos/HKUDS/nanobot",
+     "status": "https://api.github.com/repos/HKUDS/nanobot"
+    },
+    "confidence": "high; telemetry not documented in the README or configuration guide; launch is the repo creation date",
+    "open_questions": [],
+    "checked": "2026-12-30"
+   }
+  },
+  {
+   "id": "codewhale",
+   "name": "Codewhale",
+   "vendor": "Codewhale",
+   "open_source": true,
+   "launch": "2026-01-19",
+   "repo": "codewhale-hq/Codewhale",
+   "npm": "codewhale",
+   "app_downloads": "codewhale-hq/Codewhale",
+   "pricing": "Free, bring your own key or local models",
+   "kind": "coding",
+   "notes": "Coding agent written in Rust, with a terminal app, a desktop app for macOS and Linux and a local web client. It works with hosted providers and with Ollama, vLLM or SGLang.",
+   "status": "active",
+   "aka": [],
+   "facts": {
+    "category": "cli-agent",
+    "interfaces": [
+     "cli",
+     "tui",
+     "desktop",
+     "web"
+    ],
+    "source": "open-source",
+    "license": "MIT",
+    "models": "any",
+    "local_models": true,
+    "telemetry": "on, opt-out",
+    "pricing": "Free, bring your own key or local models",
+    "status": "active",
+    "website": "https://codewhale.net/",
+    "sources": {
+     "name": "https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/README.md",
+     "vendor": "https://github.com/codewhale-hq/Codewhale",
+     "website": "https://codewhale.net/",
+     "interfaces": "https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/README.md",
+     "source": "https://github.com/codewhale-hq/Codewhale",
+     "license": "https://api.github.com/repos/codewhale-hq/Codewhale",
+     "models": "https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/README.md",
+     "local_models": "https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/README.md",
+     "pricing": "https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/README.md",
+     "telemetry": "https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/docs/TELEMETRY.md",
+     "launch": "https://api.github.com/repos/codewhale-hq/Codewhale",
+     "status": "https://api.github.com/repos/codewhale-hq/Codewhale"
+    },
+    "confidence": "high; launch is the repo creation date; paid plans, if any, were not checked",
+    "open_questions": [],
+    "checked": "2026-12-30"
+   }
+  },
+  {
+   "id": "qwenpaw",
+   "name": "QwenPaw",
+   "vendor": "AgentScope",
+   "open_source": true,
+   "launch": "2026-02-24",
+   "repo": "agentscope-ai/QwenPaw",
+   "pypi": "qwenpaw",
+   "app_downloads": "agentscope-ai/QwenPaw",
+   "pricing": "Free, bring your own key or local models",
+   "kind": "general",
+   "notes": "Personal assistant that runs locally or in the cloud and is reached through chat apps such as DingTalk, Feishu, Discord and iMessage. Setup asks before sending install statistics, but 'qwenpaw init --defaults' accepts automatically.",
+   "status": "active",
+   "aka": [],
+   "facts": {
+    "category": "general-agent",
+    "interfaces": [
+     "cli",
+     "desktop",
+     "chat-apps"
+    ],
+    "source": "open-source",
+    "license": "Apache-2.0",
+    "models": "any",
+    "local_models": true,
+    "telemetry": "opt-in",
+    "pricing": "Free, bring your own key or local models",
+    "status": "active",
+    "website": "https://qwenpaw.agentscope.io/",
+    "sources": {
+     "name": "https://raw.githubusercontent.com/agentscope-ai/QwenPaw/HEAD/README.md",
+     "vendor": "https://github.com/agentscope-ai/QwenPaw",
+     "website": "https://qwenpaw.agentscope.io/",
+     "interfaces": "https://pypi.org/project/qwenpaw/",
+     "source": "https://github.com/agentscope-ai/QwenPaw",
+     "license": "https://api.github.com/repos/agentscope-ai/QwenPaw",
+     "models": "https://raw.githubusercontent.com/agentscope-ai/QwenPaw/HEAD/README.md",
+     "local_models": "https://raw.githubusercontent.com/agentscope-ai/QwenPaw/HEAD/README.md",
+     "pricing": "https://raw.githubusercontent.com/agentscope-ai/QwenPaw/HEAD/README.md",
+     "telemetry": "https://raw.githubusercontent.com/agentscope-ai/QwenPaw/HEAD/README.md",
+     "launch": "https://api.github.com/repos/agentscope-ai/QwenPaw",
+     "status": "https://api.github.com/repos/agentscope-ai/QwenPaw"
+    },
+    "confidence": "high on licence, models and telemetry; medium on interfaces ('desktop' comes from the install-method code in src/qwenpaw/utils/telemetry.py); launch is the repo creation date",
+    "open_questions": [],
+    "checked": "2026-12-30"
+   }
+  },
+  {
+   "id": "jcode",
+   "name": "jcode",
+   "vendor": "jcode (Y Combinator S26)",
+   "open_source": true,
+   "launch": "2026-01-05",
+   "repo": "1jehuang/jcode",
+   "app_downloads": "1jehuang/jcode",
+   "pricing": "Free, bring your own key or sign in with an existing provider subscription",
+   "kind": "coding",
+   "notes": "Rust terminal coding agent designed to run many agents in parallel through one shared background process. Usage statistics are on by default; sharing full transcripts is a separate opt-in.",
+   "status": "active",
+   "aka": [],
+   "facts": {
+    "category": "cli-agent",
+    "interfaces": [
+     "cli",
+     "tui"
+    ],
+    "source": "open-source",
+    "license": "MIT",
+    "models": "any",
+    "local_models": true,
+    "telemetry": "on, opt-out",
+    "pricing": "Free, bring your own key or sign in with an existing provider subscription",
+    "status": "active",
+    "website": "https://jcode.sh",
+    "sources": {
+     "name": "https://raw.githubusercontent.com/1jehuang/jcode/HEAD/README.md",
+     "vendor": "https://raw.githubusercontent.com/1jehuang/jcode/HEAD/README.md",
+     "website": "https://jcode.sh",
+     "interfaces": "https://raw.githubusercontent.com/1jehuang/jcode/HEAD/README.md",
+     "source": "https://github.com/1jehuang/jcode",
+     "license": "https://api.github.com/repos/1jehuang/jcode",
+     "models": "https://jcode.sh/docs",
+     "local_models": "https://jcode.sh/docs",
+     "pricing": "https://jcode.sh/docs",
+     "telemetry": "https://raw.githubusercontent.com/1jehuang/jcode/HEAD/TELEMETRY.md",
+     "launch": "https://api.github.com/repos/1jehuang/jcode",
+     "status": "https://api.github.com/repos/1jehuang/jcode"
+    },
+    "confidence": "high; launch is the repo creation date. The npm package named jcode is an unrelated project: do not track it",
+    "open_questions": [],
+    "checked": "2026-12-30"
+   }
+  },
+  {
+   "id": "paradev",
+   "name": "Paradev (formerly Superset)",
+   "vendor": "Superset Inc.",
+   "open_source": true,
+   "launch": "2025-10-21",
+   "repo": "ParadevAI/Paradev",
+   "app_downloads": "ParadevAI/Paradev",
+   "pricing": "Free for local use; Pro $20, Team $60, Ultra $200 per user/mo; you pay your own agent subscriptions",
+   "kind": "general",
+   "notes": "A workspace that runs other agents such as Claude Code, Codex and OpenCode in parallel, each in its own Git worktree; it has no model of its own. Renamed from Superset on 2026-10-26 and moved from Elastic License 2.0 to MIT on 2026-11-04.",
+   "status": "active",
+   "aka": [
+    "Superset",
+    "Paradev"
+   ],
+   "facts": {
+    "category": "editor-host",
+    "interfaces": [
+     "desktop",
+     "cli",
+     "web",
+     "mobile"
+    ],
+    "source": "open-source",
+    "license": "MIT",
+    "models": "any",
+    "local_models": null,
+    "telemetry": null,
+    "pricing": "Free for local use; Pro $20, Team $60, Ultra $200 per user/mo; you pay your own agent subscriptions",
+    "status": "active",
+    "website": "https://paradev.com",
+    "sources": {
+     "name": "https://paradev.com/blog",
+     "vendor": "https://raw.githubusercontent.com/ParadevAI/Paradev/HEAD/LICENSE.md",
+     "website": "https://paradev.com",
+     "interfaces": "https://raw.githubusercontent.com/ParadevAI/Paradev/HEAD/README.md",
+     "source": "https://github.com/ParadevAI/Paradev",
+     "license": "https://raw.githubusercontent.com/ParadevAI/Paradev/HEAD/LICENSE.md",
+     "models": "https://raw.githubusercontent.com/ParadevAI/Paradev/HEAD/README.md",
+     "pricing": "https://paradev.com/pricing",
+     "launch": "https://api.github.com/repos/ParadevAI/Paradev",
+     "status": "https://api.github.com/repos/ParadevAI/Paradev"
+    },
+    "confidence": "high; category is a judgement call (it hosts agents); in-app telemetry not established; launch is the repo creation date. The npm package named paradev is unverified: do not track it",
+    "open_questions": [],
+    "checked": "2026-12-30"
+   }
+  },
+  {
+   "id": "open-webui",
+   "name": "Open WebUI",
+   "vendor": "Open WebUI Inc.",
+   "open_source": false,
+   "launch": "2023-10-06",
+   "repo": "open-webui/open-webui",
+   "pypi": "open-webui",
+   "pricing": "Free to self-host; enterprise licence available",
+   "kind": "general",
+   "notes": "Self-hosted chat platform for local and cloud models that can also connect to agents such as Claude Code and Codex. Its licence forbids removing the Open WebUI branding in deployments of more than 50 users without permission or an enterprise licence.",
+   "status": "active",
+   "aka": [],
+   "facts": {
+    "category": "local-ai-app",
+    "interfaces": [
+     "web"
+    ],
+    "source": "source-available",
+    "license": "Open WebUI License",
+    "models": "any",
+    "local_models": true,
+    "telemetry": null,
+    "pricing": "Free to self-host; enterprise licence available",
+    "status": "active",
+    "website": "https://openwebui.com",
+    "sources": {
+     "name": "https://raw.githubusercontent.com/open-webui/open-webui/HEAD/README.md",
+     "vendor": "https://raw.githubusercontent.com/open-webui/open-webui/HEAD/LICENSE",
+     "website": "https://openwebui.com",
+     "interfaces": "https://raw.githubusercontent.com/open-webui/open-webui/HEAD/README.md",
+     "source": "https://raw.githubusercontent.com/open-webui/open-webui/HEAD/LICENSE",
+     "license": "https://raw.githubusercontent.com/open-webui/open-webui/HEAD/LICENSE",
+     "models": "https://raw.githubusercontent.com/open-webui/open-webui/HEAD/README.md",
+     "local_models": "https://raw.githubusercontent.com/open-webui/open-webui/HEAD/README.md",
+     "pricing": "https://raw.githubusercontent.com/open-webui/open-webui/HEAD/LICENSE",
+     "launch": "https://api.github.com/repos/open-webui/open-webui",
+     "status": "https://api.github.com/repos/open-webui/open-webui"
+    },
+    "confidence": "high; no telemetry statement found; launch is the repo creation date; image is on ghcr.io, not Docker Hub",
+    "open_questions": [],
+    "checked": "2026-12-30"
+   }
+  },
+  {
+   "id": "freehand",
+   "name": "Freehand",
+   "vendor": "Microsoft",
+   "open_source": true,
+   "launch": "2026-12",
+   "repo": "microsoft/FreeHand",
+   "pypi": "freehand-ai",
+   "app_downloads": "microsoft/FreeHand",
+   "pricing": "Free; sign in with a ChatGPT Plus/Pro plan or bring your own key",
+   "kind": "coding",
+   "notes": "Research harness, still in alpha, that gives the model one bash tool, a prompt of about 200 words and control over its own context. It has no sandbox and does not ask before running commands.",
+   "status": "active",
+   "aka": [],
+   "facts": {
+    "category": "cli-agent",
+    "interfaces": [
+     "cli",
+     "web",
+     "desktop"
+    ],
+    "source": "open-source",
+    "license": "MIT",
+    "models": "any",
+    "local_models": null,
+    "telemetry": "none",
+    "pricing": "Free; sign in with a ChatGPT Plus/Pro plan or bring your own key",
+    "status": "active",
+    "website": "https://microsoft.github.io/FreeHand/",
+    "sources": {
+     "name": "https://raw.githubusercontent.com/microsoft/FreeHand/HEAD/README.md",
+     "vendor": "https://github.com/microsoft/FreeHand",
+     "website": "https://microsoft.github.io/FreeHand/",
+     "interfaces": "https://raw.githubusercontent.com/microsoft/FreeHand/HEAD/README.md",
+     "source": "https://github.com/microsoft/FreeHand",
+     "license": "https://api.github.com/repos/microsoft/FreeHand",
+     "models": "https://raw.githubusercontent.com/microsoft/FreeHand/HEAD/docs/usage.md",
+     "pricing": "https://raw.githubusercontent.com/microsoft/FreeHand/HEAD/README.md",
+     "telemetry": "https://raw.githubusercontent.com/microsoft/FreeHand/HEAD/docs/security.md",
+     "launch": "https://raw.githubusercontent.com/microsoft/FreeHand/HEAD/README.md",
+     "status": "https://api.github.com/repos/microsoft/FreeHand"
+    },
+    "confidence": "high; first PyPI upload was 2026-12-02; docs mention a local server option but it was not read closely, so local_models is null",
+    "open_questions": [],
+    "checked": "2026-12-30"
+   }
   }
  ],
  "facts_checked": "2026-10-15"

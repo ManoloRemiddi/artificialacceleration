@@ -82,7 +82,7 @@ const VIZ = (() => {
       if (a >= 1e3) return (v / 1e3).toFixed(a >= 1e4 ? 0 : 1) + "k";
       return String(Math.round(v));
     },
-    pct(v) { return v == null ? "—" : (v > 0 ? "+" : "") + v.toFixed(0) + "%"; },
+    pct(v) { if (v == null) return "—"; const r = Math.round(v) || 0; return (r > 0 ? "+" : "") + r + "%"; },
     day(iso) {
       return new Date((iso.length === 7 ? iso + "-15" : iso) + "T00:00:00Z")
         .toLocaleDateString("en-GB", { day: iso.length > 7 ? "numeric" : undefined, month: "short", year: "numeric", timeZone: "UTC" });

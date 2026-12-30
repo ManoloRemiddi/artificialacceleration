@@ -18,13 +18,16 @@ npm keeps about 18 months of history and PyPI about 6, so everything is ARCHIVED
 run merges into data/harness_stats.json and old weeks are never dropped.
 Any source can fail without failing the job; the previous values stay.
 """
-import json, os, pathlib, re, sys, time, urllib.request
+import json, os, pathlib, re, sys, threading, time, urllib.error, urllib.request
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LIST = ROOT / "build" / "harnesses.json"
 OUT = ROOT / "data" / "harness_stats.json"
+PYPI_LOCK = threading.Lock()
+NPM_SLOTS = threading.Semaphore(2)          # npm's statistics API refuses bursts
 UA = "artificialacceleration.com data job (+https://artificialacceleration.com)"
 
 
@@ -36,8 +39,15 @@ def get(url, data=None, headers=None, timeout=40, limit=12_000_000):
     h = {"User-Agent": UA}
     h.update(headers or {})
     req = urllib.request.Request(url, data=data, headers=h, method="POST" if data else "GET")
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read(limit).decode("utf-8", "ignore")
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read(limit).decode("utf-8", "ignore")
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == 2:
+                raise
+            wait = e.headers.get("Retry-After") or ""      # "too many requests": wait as told, then ask again
+            time.sleep(min(20, int(wait) if wait.isdigit() else 4 * (attempt + 1)))
 
 
 def week_of(iso):
@@ -217,23 +227,28 @@ def main(force=False):
     st.setdefault("npm", {}); st.setdefault("pypi", {}); st.setdefault("github", {}); st.setdefault("stars", {})
     st.setdefault("vscode", {}); st.setdefault("openrouter_history", {})
     st.setdefault("openvsx", {}); st.setdefault("docker", {}); st.setdefault("app_downloads", {})
-    ok = 0
-    for h in hs:
+    done = []                                    # one entry per source that answered (append is thread-safe)
+
+    def one(h):
+        """Everything about one harness. Each writes only its own keys, so harnesses can run side by side."""
         names = lambda v: [v] if isinstance(v, str) else (v or [])      # a harness can have several package names
         for pkg in names(h.get("npm")):
             try:
-                st["npm"][pkg] = merge_weeks(st["npm"].get(pkg, []), npm(pkg)); ok += 1
+                with NPM_SLOTS:
+                    fresh = npm(pkg)
+                st["npm"][pkg] = merge_weeks(st["npm"].get(pkg, []), fresh); done.append(1)
             except Exception as e:
                 log(f"npm {pkg}: {type(e).__name__}")
         for pkg in names(h.get("pypi")):
             try:
-                st["pypi"][pkg] = merge_weeks(st["pypi"].get(pkg, []), pypi(pkg)); ok += 1
+                with PYPI_LOCK:                              # pypistats.org asks for one request at a time
+                    fresh = pypi(pkg); time.sleep(1)
+                st["pypi"][pkg] = merge_weeks(st["pypi"].get(pkg, []), fresh); done.append(1)
             except Exception as e:
                 log(f"pypi {pkg}: {type(e).__name__}")
-            time.sleep(1)
         if h.get("repo"):
             try:
-                g = github(h["repo"]); st["github"][h["repo"]] = g; ok += 1
+                g = github(h["repo"]); st["github"][h["repo"]] = g; done.append(1)
                 s = st["stars"].setdefault(h["repo"], [])
                 if not s or s[-1][0] != today:
                     s.append([today, g["stars"]])
@@ -242,12 +257,12 @@ def main(force=False):
         for key, fn, store in (("openvsx", openvsx, "openvsx"), ("docker", docker, "docker")):
             if h.get(key):
                 try:
-                    snapshot(st[store], h[key], today, fn(h[key])); ok += 1
+                    snapshot(st[store], h[key], today, fn(h[key])); done.append(1)
                 except Exception as e:
                     log(f"{key} {h[key]}: {type(e).__name__}")
         if h.get("app_downloads"):
             try:
-                per = release_downloads(h["app_downloads"]); ok += 1
+                per = release_downloads(h["app_downloads"]); done.append(1)
                 rec = st["app_downloads"].setdefault(h["app_downloads"], {"releases": {}, "history": []})
                 rec["releases"].update(per)                       # old releases keep their last count
                 tot = sum(rec["releases"].values())
@@ -257,6 +272,10 @@ def main(force=False):
                     rec["history"][-1] = [today, tot]
             except Exception as e:
                 log(f"app downloads {h['app_downloads']}: {type(e).__name__}")
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        list(pool.map(one, hs))
+    ok = len(done)
     ids = [h["vscode"] for h in hs if h.get("vscode")]
     try:
         inst = vscode(ids)

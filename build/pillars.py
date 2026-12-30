@@ -62,7 +62,7 @@ def _models(rows, labs, as_of):
     return {
         "k": "Models", "n": "01", "href": "#tlpanel", "cta": "The release record",
         "big": "%d" % len(recent), "unit": "releases in 90 days",
-        "line": ("from %d labs. Smartest on the Intelligence Index: <b>%s</b> (%s, %.1f)."
+        "line": ("from %d labs. Smartest on the Intelligence Index: <b>%s</b> (%s, %g)."
                  % (len({r["lab"] for r in recent}), esc(best["release"]), esc(labname.get(best["lab"], best["lab"])), best["ii"])) if best else "",
         "spark": spark(per), "cap": "releases per month, two years",
     }
@@ -82,11 +82,10 @@ def _hardware(as_of):
     gw = R / "data" / "gpu_world.json"
     if gw.exists():
         g = json.loads(gw.read_text())
-        us = g.get("latest", {}).get("rtx-5090", {}).get("us", {})
-        if g.get("format") == 2 and us.get("buy"):
-            line += (" The cheapest RTX 5090 <i>in stock</i> in the US costs <b>%s</b>%s; see 17 countries on the map."
-                     % (HS.money(us["buy"]), (" (advertised from %s)" % HS.money(us["listed_low"]))
-                        if us.get("listed_low") and us["listed_low"] < us["buy"] * 0.9 else ""))
+        de = g.get("latest", {}).get("rtx-5090", {}).get("germany", {})
+        if g.get("format") == 3 and de.get("buy"):
+            line += (" The cheapest RTX 5090 <i>in stock</i> costs <b>&euro;%s</b> in Germany; see %d countries on the map."
+                     % (format(round(de["buy"]), ","), len(g["countries"]) + 1))
     return {"k": "Hardware", "n": "02", "href": "hardware/", "cta": "Prices around the world",
             "big": big, "unit": unit, "line": line, "spark": sp, "cap": "H100 median $/GPU-hour, 12 months"}
 
@@ -99,10 +98,13 @@ def _harnesses(as_of):
     for h in hs:
         for wk, n in h["weekly"]:
             series[wk] = series.get(wk, 0) + n
-    weeks = sorted(series)[-52:]
+    allw = sorted(series)
+    weeks = allw[-52:]
     top = p["tbench"]["rows"][0] if p["tbench"]["rows"] else None
-    ago = series.get(weeks[0]) if len(weeks) >= 50 else None
-    line = ("<b class=\"up\">%.0f&times;</b> a year ago, across %d agents. " % (total / ago, len(hs))) if ago else ""
+    # four weeks against the same four a year earlier: a single week can be Christmas
+    now4, ago4 = allw[-4:], allw[-56:-52]
+    mult = sum(series[w] for w in now4) / sum(series[w] for w in ago4) if len(allw) >= 56 else None
+    line = ("<b class=\"up\">%.0f&times;</b> a year ago (four-week average), across %d agents. " % (mult, len(hs))) if mult else ""
     if top:
         line += "Best agent on %s: <b>%s + %s</b>, %.1f%%." % (esc(p["tbench"]["title"]), esc(top["agent"]), esc(top["model"]), top["accuracy"])
     return {"k": "Harnesses", "n": "03", "href": "harnesses/", "cta": "The agent tracker",

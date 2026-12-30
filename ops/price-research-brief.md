@@ -1,6 +1,6 @@
 # Research brief: BUY-NOW hardware prices for artificialacceleration.com
 
-Today is 2026-10-15. Your knowledge of prices is out of date: 2026 has a memory shortage and GPU
+Use today's real date (run `date`). Your knowledge of prices is out of date: 2026 has a memory shortage and GPU
 prices are far above launch prices. Verify everything live.
 
 THE RULE (from the site owner): a price only counts if a NEW unit can be bought at that price right
@@ -18,7 +18,8 @@ self-operated (京东自营), official flagship stores on JD/Tmall).
 For each product x market assigned to you, find the CHEAPEST in-stock new offer you can confirm.
 Fetch the page yourself (curl with header "User-Agent: artificialacceleration.com price check
 (+https://artificialacceleration.com)", or WebFetch). Respect robots.txt. Do NOT fetch geizhals, idealo,
-ComputerBase, PriceSpy, bestvaluegpu, apple.com store pages, vast.ai, runpod. Never sign in, never add to
+ComputerBase, PriceSpy, bestvaluegpu, gpuprix (closed to bots since Nov 2026), apple.com store pages, vast.ai,
+runpod. If a site shows a bot check or CAPTCHA, stop there: never try to get past it. Never sign in, never add to
 cart, never submit forms.
 
 IMPORTANT for verification: the site re-fetches every page you report with a plain HTTP GET (no
@@ -32,9 +33,9 @@ Output: a JSON object written to the file named in your task:
    "amount": number (as on the page; EU/UK/JP/CN prices include VAT, US before sales tax),
    "seller": "...", "url": "...", "price_text": "exact snippet containing the price",
    "stock_text": "exact snippet showing in stock / orderable now", "product_title": "...",
-   "condition": "new", "verifiable_without_js": true|false, "checked": "2026-10-15", "notes": "" } ],
+   "condition": "new", "verifiable_without_js": true|false, "checked": "today, YYYY-MM-DD", "notes": "" } ],
  "unavailable": [ {"product_id": "...", "region": "...", "evidence": "which sellers you checked, all out
-   of stock / pre-order only", "urls": ["..."]} ],
+   of stock / pre-order only", "note": "one short plain sentence for the page", "urls": ["..."]} ],
  "monitor_pages": [ {"product_id": "...", "region": "...", "url": "a stable product or category page
    worth re-checking every month"} ]}
 Then reply with a short summary. Accuracy over coverage: an honest "unavailable" beats a guessed price.

@@ -59,17 +59,25 @@ def load_records(path: Path | None = None):
     data = json.loads((path or ROOT / "data" / "releases.json").read_text())
     out = []
     for r in data["rows"]:
-        out.append((dt.date.fromisoformat(r["date"]), r["lab"], r.get("ii")))
+        out.append((dt.date.fromisoformat(r["date"]), r["lab"], r.get("ii"), r.get("ii_old")))
     # None scores sort last rather than blowing up the comparison
     out.sort(key=lambda r: (r[0], r[1], r[2] is None, r[2] or 0))
+    global OLD_UNTIL
+    last = (data.get("index") or {}).get("old_last")
+    OLD_UNTIL = dt.date.fromisoformat(last) if last else None
     return out, dt.datetime.fromisoformat(data["generated_utc"]).date()
+
+
+OLD_UNTIL = None           # last day scored on the older index version (set from releases.json)
 
 
 def metrics(recs, end: dt.date, window: int = WINDOW_DAYS) -> dict:
     lo = end - dt.timedelta(days=window)
     inside = [r for r in recs if lo < r[0] <= end]
-    before = [r[2] for r in recs if r[0] <= lo and r[2] is not None]
-    now = [r[2] for r in inside if r[2] is not None]
+    # "climb" is a difference of scores, so both ends must come from the same index version
+    i = 3 if OLD_UNTIL and end <= OLD_UNTIL else 2
+    before = [r[i] for r in recs if r[0] <= lo and r[i] is not None]
+    now = [r[i] for r in inside if r[i] is not None]
     climb = 0.0 if not before or not now else max(now) - max(before)
     burst = max((sum(1 for o in inside if 0 <= (o[0] - r[0]).days < BURST_DAYS) for r in inside),
                 default=0)

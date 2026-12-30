@@ -1,7 +1,7 @@
 {
  "_about": "Hardware the tracker follows. products: home-lab / workstation machines with dated price points per market; accelerators: datacenter parts across vendors and countries with dated purchase estimates. Every number carries a source. Rental prices are automatic (pipeline/fetch_hardware.py); exchange rates too (pipeline/fetch_fx.py). The monthly price agent (pipeline/price_agent.py) appends new dated points; nothing is overwritten, so the history grows.",
  "version": 2,
- "checked": "2026-10-14",
+ "checked": "2026-12-30",
  "regions": {
   "US": {
    "label": "United States",
@@ -816,6 +816,39 @@
      "stock": "in",
      "src": "https://gpuprix.com/germany/gpus/geforce-rtx-5090",
      "quote": "MSI Gaming Trio GeForce RTX 5090 Gaming Trio: 8,499 EUR, In stock (7 of 24 boards in stock)"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "UK",
+     "currency": "GBP",
+     "amount": 5999.99,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Scan)",
+     "stock": "in",
+     "src": "https://www.scan.co.uk/products/gigabyte-aorus-nvidia-geforce-rtx-5090-stealth-ice-32gb-gddr7-ray-tracing-graphics-card-dlss-4-21760",
+     "quote": "£5,999.99"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "EU",
+     "currency": "EUR",
+     "amount": 7699.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Caseking)",
+     "stock": "in",
+     "src": "https://www.caseking.de/zotac-gaming-geforce-rtx-5090-solid-oc-32768-mb-gddr7/GCZT-262.html",
+     "quote": "7.699,00 € Auf Lager"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "JP",
+     "currency": "JPY",
+     "amount": 1298000.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Sofmap)",
+     "stock": "in",
+     "src": "https://www.sofmap.com/product_detail.aspx?sku=101441978",
+     "quote": "¥1,298,000 (税込)"
     }
    ],
    "note": "NVIDIA's own Founders Edition nominally stays at $1,999 / €2,099 but is rarely in stock; the lines track the cheapest card actually on sale. Reported end-of-life in Oct 2026",
@@ -1196,6 +1229,50 @@
      "stock": "in",
      "src": "https://gpuprix.com/uk/gpus/geforce-rtx-5080",
      "quote": "MSI Inspire GeForce RTX 5080 Inspire: 1,500 GBP, In stock (18 of 28 boards in stock)"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "US",
+     "currency": "USD",
+     "amount": 2099.99,
+     "tax": "excl",
+     "basis": "cheapest new in stock (ASUS eShop US (official))",
+     "stock": "in",
+     "src": "https://eshop.asus.com/us/90yv0m30-m0aa00-asus-tuf-gaming-geforce-rtxtm-5080-16gb-gddr7-oc-edition.html",
+     "quote": "$2,099.99"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "UK",
+     "currency": "GBP",
+     "amount": 1584.98,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Scan)",
+     "stock": "in",
+     "src": "https://www.scan.co.uk/products/palit-nvidia-geforce-rtx-5080-gaming-pro-oc-v1-16gb-gddr7-ray-tracing-graphics-card-dlss-4-10752-cor",
+     "quote": "£1,584.98"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "JP",
+     "currency": "JPY",
+     "amount": 319800.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Dospara)",
+     "stock": "in",
+     "src": "https://www.dospara.co.jp/SBR1892/IC663515.html",
+     "quote": "319,800 円"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "EU",
+     "currency": "EUR",
+     "amount": 1990.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Alternate)",
+     "stock": "in",
+     "src": "https://www.alternate.de/Gainward/GeForce-RTX-5080-Python-III-Grafikkarte/html/product/100204362",
+     "quote": "€ 1.990,00 inkl. MwSt."
     }
    ],
    "unavailable": {
@@ -1537,6 +1614,39 @@
      "stock": "in",
      "src": "https://gpuprix.com/germany/gpus/geforce-rtx-5070-ti",
      "quote": "MSI Ventus GeForce RTX 5070 Ti Ventus: 1,329 EUR, In stock (8 of 26 boards in stock)"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "UK",
+     "currency": "GBP",
+     "amount": 1319.99,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Scan)",
+     "stock": "in",
+     "src": "https://www.scan.co.uk/products/palit-nvidia-geforce-rtx-5070-ti-gamingpro-s-oc-16gb-gddr7-ray-tracing-graphics-card-dlss-4-8960-cor",
+     "quote": "£1,319.99"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "JP",
+     "currency": "JPY",
+     "amount": 247800.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Dospara)",
+     "stock": "in",
+     "src": "https://www.dospara.co.jp/SBR1892/IC526330.html",
+     "quote": "247,800 円"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "EU",
+     "currency": "EUR",
+     "amount": 1556.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Alternate)",
+     "stock": "in",
+     "src": "https://www.alternate.de/MSI/GeForce-RTX-5070-Ti-16G-VENTUS-3X-OC-Grafikkarte/html/product/100111973",
+     "quote": "€ 1.556,00 inkl. MwSt."
     }
    ],
    "unavailable": {
@@ -1545,6 +1655,12 @@
      "src": "https://detail.zol.com.cn/vga/s11069/",
      "kind": "unverifiable",
      "note": "China's main shops can't be checked automatically: JD.com requires a login and Tmall forbids automated access"
+    },
+    "US": {
+     "date": "2026-12-30",
+     "src": "https://www.cdw.com/",
+     "kind": "out",
+     "note": "CDW takes orders but has none on the shelf; other main US shops could not be checked automatically"
     }
    }
   },
@@ -1678,26 +1794,43 @@
      "stock": "in",
      "src": "https://www.caseking.de/nvidia-dgx-spark-founders-edition-mini-pc-nvidia-blackwell-tensor-gb10/NVPC-001.html",
      "quote": "7.099,00 € Auf Lager"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "UK",
+     "currency": "GBP",
+     "amount": 6679.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Scan)",
+     "stock": "in",
+     "src": "https://www.scan.co.uk/products/nvidia-dgx-spark-personal-ai-supercomputer-gb10-blackwell-superchip-4tb-ssd-128gb-lpddr5x-connectx7",
+     "quote": "£ 6,679. 00 Add To Basket"
     }
    ],
    "unavailable": {
     "US": {
-     "date": "2026-10-15",
+     "date": "2026-12-30",
      "src": "https://www.cdw.com/product/nvidia-dgx-spark/8392823",
      "kind": "unverifiable",
-     "note": "CDW lists it as discontinued on 14 Oct 2026; NVIDIA's store, Newegg and B&H could not be checked"
+     "note": "CDW discontinued it on 17 Dec 2026; NVIDIA's own store, Newegg and B&H could not be checked"
     },
     "JP": {
-     "date": "2026-10-15",
-     "src": "https://shop.tsukumo.co.jp/goods/4560152390054/",
+     "date": "2026-12-30",
+     "src": "https://www.pc-koubou.jp/products/detail.php?product_id=1188379",
      "kind": "out",
-     "note": "sold out or sale ended at Tsukumo, PC Koubou and Ark"
+     "note": "out of stock at PC Koubou; NVIDIA's Founders Edition not orderable elsewhere"
     },
     "CN": {
      "date": "2026-10-15",
      "src": "https://www.nvidia.cn/products/workstations/dgx-spark/where-to-buy/",
      "kind": "out",
      "note": "not sold at retail in China: only through NVIDIA's distributors, by quotation"
+    },
+    "EU": {
+     "date": "2026-12-30",
+     "src": "https://www.caseking.de/professionell-und-ki/ai-llm-und-deep-learning-pcs-und-workstations/nvidia-dgx-spark",
+     "kind": "unverifiable",
+     "note": "out of stock at Caseking and Alternate"
     }
    }
   },
@@ -1815,14 +1948,47 @@
      "stock": "in",
      "src": "https://www.dospara.co.jp/SBR1899/IC559368.html",
      "quote": "1,079,980円"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "JP",
+     "currency": "JPY",
+     "amount": 1519980.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Dospara)",
+     "stock": "in",
+     "src": "https://www.dospara.co.jp/SBR1899/IC559368.html",
+     "quote": "1,519,980 円 送料無料"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "UK",
+     "currency": "GBP",
+     "amount": 5699.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Scan)",
+     "stock": "in",
+     "src": "https://www.scan.co.uk/products/asus-ascent-gx10-desktop-ai-supercomputer-gb10-superchip-128gb-lpddr5x-1tb-ssd-200gb-connectx-7",
+     "quote": "£ 5,699. 00 Add To Basket"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "EU",
+     "currency": "EUR",
+     "amount": 7892.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Alternate)",
+     "stock": "in",
+     "src": "https://www.alternate.de/ASUS/Ascent-GX10-GG0003BN-1TB-KI-Supercomputer-Mini-PC/html/product/100166008",
+     "quote": "€ 7.892,00 inkl. MwSt."
     }
    ],
    "unavailable": {
     "US": {
-     "date": "2026-10-15",
-     "src": "https://www.cdw.com/product/asus-ascent-gx10-ai-supercomputer-nvidia-gb10-superchip-taa-compliant-dgx-s/8534235",
-     "kind": "out",
-     "note": "backordered at CDW, ASUS's US retailer (4-6 weeks); Newegg and B&H could not be checked"
+     "date": "2026-12-30",
+     "src": "https://www.cdw.com/",
+     "kind": "unverifiable",
+     "note": "no main US shop's stock could be checked automatically"
     }
    }
   },
@@ -1833,7 +1999,7 @@
    "mem_gb": 64,
    "bw_gbps": 273,
    "launch": "2026-10-23",
-   "note": "partner systems only, on sale from 23 Oct 2026",
+   "note": "partner systems only, on sale since 23 Oct 2026",
    "kind": "desktop AI box",
    "id": "dgx-spark-64",
    "prices": [
@@ -1845,32 +2011,42 @@
      "tax": "excl",
      "basis": "announced MSRP",
      "src": "https://blogs.nvidia.com/blog/local-ai-dgx-spark-64gb-sync/"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "UK",
+     "currency": "GBP",
+     "amount": 5049.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Scan)",
+     "stock": "in",
+     "src": "https://www.scan.co.uk/products/asus-ascent-gx10-desktop-ai-supercomputer-gb10-blackwell-superchip-64gb-lpddr5x-1tb-ssd",
+     "quote": "£ 5,049. 00 Add To Basket"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "JP",
+     "currency": "JPY",
+     "amount": 998000.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Ark)",
+     "stock": "in",
+     "src": "https://www.ark-pc.co.jp/i/31401295/",
+     "quote": "税込価格: 998,000円"
     }
    ],
    "unavailable": {
     "US": {
-     "date": "2026-10-15",
-     "src": "https://hothardware.com/news/nvidia-dgx-spark-64gb-release",
-     "kind": "out",
-     "note": "not on sale until 23 Oct 2026"
+     "date": "2026-12-30",
+     "src": "https://www.dell.com/en-us/shop/desktop-computers/spd/dellpromaxwithgb10fcm1253",
+     "kind": "unverifiable",
+     "note": "Dell sells one, but shows its price only inside a configurator"
     },
     "EU": {
-     "date": "2026-10-15",
-     "src": "https://www.caseking.de/professionell-und-ki/ai-llm-und-deep-learning-pcs-und-workstations/nvidia-dgx-spark",
-     "kind": "out",
-     "note": "not on sale until 23 Oct 2026"
-    },
-    "UK": {
-     "date": "2026-10-15",
-     "src": "https://www.scan.co.uk/products/asus-ascent-gx10-desktop-ai-supercomputer-gb10-blackwell-superchip-64gb-lpddr5x-1tb-ssd",
-     "kind": "out",
-     "note": "not on sale until 23 Oct 2026 (Scan: notify me only)"
-    },
-    "JP": {
-     "date": "2026-10-15",
-     "src": "https://www.ark-pc.co.jp/category/NVIDIA%20GB10%20%E6%90%AD%E8%BC%89/?p2=c61090",
-     "kind": "out",
-     "note": "not on sale until 23 Oct 2026"
+     "date": "2026-12-30",
+     "src": "https://www.alternate.de/listing.xhtml?q=GB10",
+     "kind": "unverifiable",
+     "note": "not listed at Alternate or Caseking"
     }
    }
   },
@@ -1997,9 +2173,50 @@
      "stock": "in",
      "src": "https://www.caseking.de/pny-geforce-rtx-pro-6000-blackwell-workstation-edition-96-gb-gddr7/GCPN-119.html",
      "quote": "18.499,00 € Auf Lager"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "UK",
+     "currency": "GBP",
+     "amount": 14999.99,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Overclockers UK)",
+     "stock": "in",
+     "src": "https://www.overclockers.co.uk/nvidia-rtx-pro-6000-blackwell-workstation-edition-96gb-gddr7-graphics-card-oem/GRA-NVI-05589.html",
+     "quote": "£14,999.99"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "EU",
+     "currency": "EUR",
+     "amount": 17599.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Caseking)",
+     "stock": "in",
+     "src": "https://www.caseking.de/pny-rtx-pro-6000-blackwell-workstation-edition-96gb-gddr7/GCPN-120.html",
+     "quote": "17.599,00 € Auf Lager"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "JP",
+     "currency": "JPY",
+     "amount": 2598000.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Applied)",
+     "stock": "in",
+     "src": "https://shop.applied-net.co.jp/view/item/000000444180",
+     "quote": "￥ 2,598,000"
     }
    ],
-   "note": "NVIDIA never published a launch MSRP; the first point is the early US retail price"
+   "note": "NVIDIA never published a launch MSRP; the first point is the early US retail price",
+   "unavailable": {
+    "US": {
+     "date": "2026-12-30",
+     "src": "https://www.cdw.com/product/pny-nvidia-rtx-pro-6000-graphic-card-96-gb-gddr7/8326705",
+     "kind": "out",
+     "note": "backordered at CDW (4 to 6 weeks); other main US shops could not be checked automatically"
+    }
+   }
   },
   {
    "name": "AMD Radeon RX 9070 XT (16 GB)",
@@ -2318,6 +2535,50 @@
      "stock": "in",
      "src": "https://gpuprix.com/japan/gpus/radeon-rx-9070-xt",
      "quote": "GIGABYTE Gaming OC ICE Radeon RX 9070 XT Gaming OC: 133,395 JPY, In stock (10 of 18 boards in stock)"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "US",
+     "currency": "USD",
+     "amount": 1079.99,
+     "tax": "excl",
+     "basis": "cheapest new in stock (ASUS eShop US (official))",
+     "stock": "in",
+     "src": "https://eshop.asus.com/us/90yv0l71-mvaa00-asus-prime-radeontm-rx-9070-xt-oc-edition-16gb-gddr6.html",
+     "quote": "$1,079.99"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "UK",
+     "currency": "GBP",
+     "amount": 929.99,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Overclockers UK)",
+     "stock": "in",
+     "src": "https://www.overclockers.co.uk/xfx-swift-radeon-rx-9070-xt-triple-fan-gaming-edition-16gb-gddr6-pci-express-graphics-card/GRA-XFX-05454.html",
+     "quote": "£929.99"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "EU",
+     "currency": "EUR",
+     "amount": 1139.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Caseking)",
+     "stock": "in",
+     "src": "https://www.caseking.de/xfx-swift-radeon-rx-9070-xt-white-triple-fan-gaming-edition-16384-mb-gddr6/GCXF-170.html",
+     "quote": "1.139,00 € Auf Lager"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "JP",
+     "currency": "JPY",
+     "amount": 179790.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Ark)",
+     "stock": "in",
+     "src": "https://www.ark-pc.co.jp/i/20107857/",
+     "quote": "179,790円"
     }
    ],
    "unavailable": {
@@ -2404,6 +2665,17 @@
      "stock": "in",
      "src": "https://jp.gmktec.com/products/gmktec-evo-x2-amd-ryzen%E2%84%A2-ai-max-395-mini-pc?variant=48034799845428",
      "quote": "¥566,999 JPY"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "JP",
+     "currency": "JPY",
+     "amount": 566999.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (GMKtec official Japan store)",
+     "stock": "in",
+     "src": "https://jp.gmktec.com/products/gmktec-evo-x2-amd-ryzen%E2%84%A2-ai-max-395-mini-pc?variant=48034799845428",
+     "quote": "通常価格 ¥566,999 JPY"
     }
    ],
    "unavailable": {
@@ -2550,25 +2822,35 @@
      "tax": "excl",
      "basis": "official store",
      "src": "https://frame.work/products/desktop-diy-amd-aimax300/configuration/new"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "EU",
+     "currency": "EUR",
+     "amount": 3889.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Framework (DE store))",
+     "stock": "in",
+     "src": "https://frame.work/de/en/products/desktop-diy-amd-aimax300/configuration/new",
+     "quote": "System, Max+ 395 - 128GB % Off €3,889"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "UK",
+     "currency": "GBP",
+     "amount": 3449.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Framework (UK store))",
+     "stock": "in",
+     "src": "https://frame.work/gb/en/products/desktop-diy-amd-aimax300/configuration/new",
+     "quote": "System, Max+ 395 - 128GB % Off £3,449"
     }
    ],
    "unavailable": {
-    "EU": {
-     "date": "2026-10-15",
-     "src": "https://frame.work/de/en/meta_product_feeds.xml",
-     "kind": "out",
-     "note": "the complete DIY Edition is out of stock; the bare mainboard alone is in stock at €3,539"
-    },
-    "UK": {
-     "date": "2026-10-15",
-     "src": "https://frame.work/gb/en/meta_product_feeds.xml",
-     "kind": "out",
-     "note": "the complete DIY Edition can't be ordered (case out of stock); the bare mainboard alone is in stock at £3,149"
-    },
     "US": {
-     "date": "2026-10-15",
-     "src": null,
-     "kind": "unverifiable",
+     "date": "2026-12-30",
+     "src": "https://frame.work/products/desktop-diy-amd-aimax300/configuration/new",
+     "kind": "out",
      "note": "Framework's US store could not be checked (it redirects by location)"
     }
    }
@@ -2648,6 +2930,50 @@
      "stock": "in",
      "src": "https://www.scan.co.uk/products/powercolor-amd-radeon-ai-pro-r9700-32gb-gddr6-graphics-card-black-rdna-4-4096-stre",
      "quote": "Manufacturer code: AI PRO R9700 32G-B £1,609.99"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "US",
+     "currency": "USD",
+     "amount": 2224.1,
+     "tax": "excl",
+     "basis": "cheapest new in stock (PCNation)",
+     "stock": "in",
+     "src": "https://www.pcnation.com/asrock-america-inc-r9700-ct-32g-pna10yaft",
+     "quote": "$2,224.10"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "UK",
+     "currency": "GBP",
+     "amount": 1899.98,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Scan)",
+     "stock": "in",
+     "src": "https://www.scan.co.uk/products/powercolor-amd-radeon-ai-pro-r9700-32gb-gddr6-graphics-card-black-rdna-4-4096-stre",
+     "quote": "£1,899.98"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "EU",
+     "currency": "EUR",
+     "amount": 2349.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Caseking)",
+     "stock": "in",
+     "src": "https://www.caseking.de/powercolor-radeon-ai-pro-r9700-grafikkarte-32gb-gddr6/GCPC-079.html",
+     "quote": "2.349,00 € Auf Lager"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "JP",
+     "currency": "JPY",
+     "amount": 379800.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Dospara)",
+     "stock": "in",
+     "src": "https://www.dospara.co.jp/SBR1907/IC572511.html",
+     "quote": "379,800 円"
     }
    ]
   },
@@ -2690,21 +3016,21 @@
    ],
    "unavailable": {
     "EU": {
-     "date": "2026-10-15",
-     "src": "https://frame.work/de/en/meta_product_feeds.xml",
+     "date": "2026-12-30",
+     "src": "https://frame.work/de/en/products/desktop-diy-amd-aimax400/configuration/new",
      "kind": "out",
-     "note": "DIY Edition is a batch pre-order from €7,759; the bare mainboard alone is in stock at €7,279"
+     "note": "pre-order only, €7,659; the next batch ships in January 2027"
     },
     "UK": {
-     "date": "2026-10-15",
-     "src": "https://frame.work/gb/en/meta_product_feeds.xml",
+     "date": "2026-12-30",
+     "src": "https://frame.work/gb/en/products/desktop-diy-amd-aimax400/configuration/new",
      "kind": "out",
-     "note": "DIY Edition is a pre-order; the bare mainboard alone is in stock at £6,469"
+     "note": "pre-order only, £6,799; the next batch ships in January 2027"
     },
     "US": {
-     "date": "2026-10-15",
-     "src": null,
-     "kind": "unverifiable",
+     "date": "2026-12-30",
+     "src": "https://frame.work/products/desktop-diy-amd-aimax400/configuration/new",
+     "kind": "out",
      "note": "Framework's US store could not be checked (it redirects by location)"
     }
    }
@@ -2791,23 +3117,31 @@
      "stock": "in",
      "src": "https://gpuprix.com/us/gpus/arc-b580",
      "quote": "ASROCK Challenger Arc B580 Challenger: 330 USD, In stock (1 of 2 boards in stock)"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "UK",
+     "currency": "GBP",
+     "amount": 499.99,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Overclockers UK)",
+     "stock": "in",
+     "src": "https://www.overclockers.co.uk/sparkle-intel-arc-b580-titan-oc-12gb-gddr6-graphics-card/GRA-SPK-03779.html",
+     "quote": "£499.99"
     }
    ],
    "unavailable": {
     "EU": {
-     "date": "2026-11-04",
-     "src": "https://gpuprix.com/germany/gpus/arc-b580",
-     "note": "none of the 2 boards tracked is in stock"
-    },
-    "UK": {
-     "date": "2026-11-04",
-     "src": "https://gpuprix.com/uk/gpus/arc-b580",
-     "note": "none of the 2 boards tracked is in stock"
+     "date": "2026-12-30",
+     "src": "https://www.caseking.de/",
+     "kind": "out",
+     "note": "none in stock at Caseking or Alternate"
     },
     "JP": {
-     "date": "2026-11-04",
-     "src": "https://gpuprix.com/japan/gpus/arc-b580",
-     "note": "none of the 2 boards tracked is in stock"
+     "date": "2026-12-30",
+     "src": "https://www.dospara.co.jp/products/all-item?q=Arc+B580&includeNotInventory=true",
+     "kind": "unverifiable",
+     "note": "sold out or not listed at the Japanese shops checked"
     },
     "CN": {
      "date": "2026-10-15",
@@ -2816,9 +3150,10 @@
      "note": "China's main shops can't be checked automatically: JD.com requires a login and Tmall forbids automated access"
     },
     "US": {
-     "date": "2026-11-04",
-     "src": "https://gpuprix.com/us/gpus/arc-b580",
-     "note": "none of the 2 boards tracked is in stock"
+     "date": "2026-12-30",
+     "src": "https://www.newegg.com/p/pl?d=intel+arc+b580",
+     "kind": "out",
+     "note": "no shop that could be checked has it in stock"
     }
    }
   },
@@ -2917,14 +3252,47 @@
      "stock": "in",
      "src": "https://www.caseking.de/sparkle-arc-pro-b50-grafikkarte-16384-mb-gddr6/GCSK-015.html",
      "quote": "599,00 € Auf Lager"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "US",
+     "currency": "USD",
+     "amount": 707.52,
+     "tax": "excl",
+     "basis": "cheapest new in stock (PCNation)",
+     "stock": "in",
+     "src": "https://www.pcnation.com/intel-33p6peb0bb-pna10ya37",
+     "quote": "$707.52"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "UK",
+     "currency": "GBP",
+     "amount": 499.99,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Overclockers UK)",
+     "stock": "in",
+     "src": "https://www.overclockers.co.uk/intel-arc-pro-b50-16gb-gddr6-ray-tracing-workstation-sff-graphics-card/GRA-INT-06622.html",
+     "quote": "£499.99"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "EU",
+     "currency": "EUR",
+     "amount": 699.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Caseking)",
+     "stock": "in",
+     "src": "https://www.caseking.de/intel-arc-pro-b50-grafikkarte-16384-mb-gddr6/GCIT-004.html",
+     "quote": "699,00 € Auf Lager"
     }
    ],
    "unavailable": {
     "JP": {
-     "date": "2026-10-15",
-     "src": "https://www.ark-pc.co.jp/i/20107809/",
+     "date": "2026-12-30",
+     "src": "https://www.ark-pc.co.jp/search/?key=Arc+Pro&unselect=1",
      "kind": "out",
-     "note": "sold out at Ark, Tsukumo and OCN; two listings on Kakaku could not be confirmed"
+     "note": "sold out or not listed at the Japanese shops checked"
     }
    }
   },
@@ -3071,6 +3439,39 @@
      "stock": "in",
      "src": "https://www.caseking.de/sparkle-arc-pro-b60-blower-grafikkarte-24576-mb-gddr6/GCSK-014.html",
      "quote": "899,00 € Auf Lager"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "US",
+     "currency": "USD",
+     "amount": 1058.64,
+     "tax": "excl",
+     "basis": "cheapest new in stock (PCNation)",
+     "stock": "in",
+     "src": "https://www.pcnation.com/asrock-america-inc-b60-ct-24g-pna10yafu",
+     "quote": "$1,058.64"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "UK",
+     "currency": "GBP",
+     "amount": 799.99,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Overclockers UK)",
+     "stock": "in",
+     "src": "https://www.overclockers.co.uk/sparkle-intel-arc-pro-b60-blower-24gb-gddr6-graphics-card/GRA-SPK-07796.html",
+     "quote": "£799.99"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "EU",
+     "currency": "EUR",
+     "amount": 1049.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Caseking)",
+     "stock": "in",
+     "src": "https://www.caseking.de/sparkle-arc-pro-b60-blower-grafikkarte-24576-mb-gddr6/GCSK-014.html",
+     "quote": "1.049,00 € Auf Lager"
     }
    ],
    "name": "Intel Arc Pro B60 (24 GB)",
@@ -3081,10 +3482,10 @@
    "launch": "2025-11",
    "unavailable": {
     "JP": {
-     "date": "2026-10-15",
-     "src": "https://www.ark-pc.co.jp/i/20107763/",
+     "date": "2026-12-30",
+     "src": "https://www.ark-pc.co.jp/search/?key=Arc+Pro&unselect=1",
      "kind": "out",
-     "note": "sold out at Ark, Tsukumo and OCN"
+     "note": "sold out or not listed at the Japanese shops checked"
     },
     "CN": {
      "date": "2026-10-15",
@@ -3221,6 +3622,39 @@
      "stock": "in",
      "src": "https://www.dospara.co.jp/SBR1750/IC627450.html",
      "quote": "322,800円"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "UK",
+     "currency": "GBP",
+     "amount": 1399.99,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Overclockers UK)",
+     "stock": "in",
+     "src": "https://www.overclockers.co.uk/asrock-intel-arc-pro-b70-creator-32gb-gddr6-pci-express-graphics-card/GRA-ASR-08761.html",
+     "quote": "£1,399.99"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "EU",
+     "currency": "EUR",
+     "amount": 1849.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Caseking)",
+     "stock": "in",
+     "src": "https://www.caseking.de/asus-ugen-arc-pro-b70-grafikkarte-32768-mb-gddr6/GCAS-725.html",
+     "quote": "1.849,00 € Auf Lager"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "JP",
+     "currency": "JPY",
+     "amount": 352800.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Dospara)",
+     "stock": "in",
+     "src": "https://www.dospara.co.jp/SBR1750/IC627774.html",
+     "quote": "352,800 円"
     }
    ],
    "name": "Intel Arc Pro B70 (32 GB)",
@@ -3228,7 +3662,15 @@
    "segment": "workstation",
    "mem_gb": 32,
    "bw_gbps": 608,
-   "launch": "2026-03-25"
+   "launch": "2026-03-25",
+   "unavailable": {
+    "US": {
+     "date": "2026-12-30",
+     "src": "https://www.cdw.com/",
+     "kind": "out",
+     "note": "CDW takes orders but has none on the shelf; other main US shops could not be checked automatically"
+    }
+   }
   },
   {
    "name": "Intel Arc Pro B65 (32 GB)",
@@ -3276,26 +3718,37 @@
      "stock": "in",
      "src": "https://www.caseking.de/asrock-arc-pro-b65-creator-grafikkarte-32768-mb-gddr6/GCAR-042.html",
      "quote": "1.369,00 € Auf Lager"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "EU",
+     "currency": "EUR",
+     "amount": 1692.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Alternate)",
+     "stock": "in",
+     "src": "https://www.alternate.de/ASUS/UGen-Intel-Arct-Pro-B65-32-GB-GDDR6-mit-ECC-Grafikkarte/html/product/100231559",
+     "quote": "€ 1.692,00 inkl. MwSt."
     }
    ],
    "unavailable": {
     "US": {
-     "date": "2026-10-15",
-     "src": "https://www.neweggbusiness.com/Product/ProductList.aspx?Submit=ENE&DEPA=0&Order=BESTMATCH&Description=arc+pro+b65",
+     "date": "2026-12-30",
+     "src": "https://www.ipsecuritydepot.com/asrock-intel-arc-pro-b65-creator-32gb-256-bit-gddr6-pci-express-5-0-x16-dual-slo/b65-ct-32g/",
      "kind": "out",
-     "note": "not listed by Newegg Business, CDW or Best Buy"
+     "note": "the only listing found ships in 2 to 3 weeks"
     },
     "UK": {
-     "date": "2026-10-15",
-     "src": "https://www.overclockers.co.uk/pc-components/graphics-cards/intel-arc-graphics-cards/intel-arc-pro-graphics-cards",
+     "date": "2026-12-30",
+     "src": "https://www.overclockers.co.uk/asrock-intel-arc-pro-b65-creator-32gb-gddr6-pci-express-graphics-card/GRA-ASR-08976.html",
      "kind": "out",
-     "note": "not listed by Scan, Overclockers UK, CCL or Box"
+     "note": "pre-order only at Overclockers UK, £1,099.99"
     },
     "JP": {
-     "date": "2026-10-15",
-     "src": "https://www.ark-pc.co.jp/search/?key=Arc+Pro&unselect=1",
+     "date": "2026-12-30",
+     "src": "https://www.dospara.co.jp/SBR1750/IC686086.html",
      "kind": "out",
-     "note": "not listed by Ark, Tsukumo, Dospara or OCN"
+     "note": "sold out or not listed at the Japanese shops checked"
     }
    }
   },
@@ -3666,6 +4119,114 @@
      "note": "China's main shops can't be checked automatically: JD.com requires a login and Tmall forbids automated access"
     }
    }
+  },
+  {
+   "name": "NVIDIA RTX Spark desktop (128 GB)",
+   "vendor": "NVIDIA",
+   "segment": "home",
+   "mem_gb": 128,
+   "launch": "2026-11-18",
+   "kind": "desktop AI box",
+   "id": "rtx-spark-128",
+   "prices": [
+    {
+     "date": "2026-11-18",
+     "region": "US",
+     "currency": "USD",
+     "amount": 7499,
+     "tax": "excl",
+     "basis": "launch price",
+     "src": "https://thenextweb.com/news/nvidia-rtx-spark-compact-desktops-asus-dell-msi-local-ai"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "UK",
+     "currency": "GBP",
+     "amount": 8399.99,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Scan)",
+     "stock": "in",
+     "src": "https://www.scan.co.uk/products/msi-edgemesa-n-aiplus-silver-nvidia-rtx-spark-n1x-20-core-cpu-6144-core-gpu-128gb-unified-memory-4tb",
+     "quote": "£8,399.99 Get it Tomorrow"
+    }
+   ],
+   "bw_gbps": 300,
+   "note": "Windows desktops with NVIDIA's N1X chip, from ASUS and MSI; the launch price is MSI's"
+  },
+  {
+   "name": "NVIDIA RTX Spark desktop (64 GB)",
+   "vendor": "NVIDIA",
+   "segment": "home",
+   "mem_gb": 64,
+   "launch": "2026-11-18",
+   "kind": "desktop AI box",
+   "id": "rtx-spark-64",
+   "prices": [
+    {
+     "date": "2026-11-18",
+     "region": "US",
+     "currency": "USD",
+     "amount": 4399,
+     "tax": "excl",
+     "basis": "launch price",
+     "src": "https://thenextweb.com/news/nvidia-rtx-spark-compact-desktops-asus-dell-msi-local-ai"
+    }
+   ],
+   "bw_gbps": 300,
+   "note": "Windows desktops with NVIDIA's N1X chip, from ASUS and MSI; the launch price is MSI's"
+  },
+  {
+   "name": "Mac Studio M5 Ultra (512 GB)",
+   "vendor": "Apple",
+   "segment": "home",
+   "mem_gb": 512,
+   "launch": "2026-10-28",
+   "kind": "desktop AI box",
+   "id": "mac-studio-m5-ultra-512",
+   "prices": [
+    {
+     "date": "2026-10-28",
+     "region": "US",
+     "currency": "USD",
+     "amount": 22299,
+     "tax": "excl",
+     "basis": "launch price",
+     "src": "https://macrumors.com/2026/10/28/mac-studio-m5-ultra-512gb-ram/"
+    }
+   ],
+   "bw_gbps": 1200,
+   "note": "memory option added two months after the machine launched"
+  },
+  {
+   "name": "GMKtec EVO-X5 Pro (Ryzen AI Max+ PRO 495, 192 GB)",
+   "vendor": "AMD",
+   "segment": "home",
+   "mem_gb": 192,
+   "launch": "2026-09-28",
+   "kind": "desktop AI box",
+   "id": "gmktec-evo-x5-pro-192",
+   "prices": [
+    {
+     "date": "2026-09-28",
+     "region": "US",
+     "currency": "USD",
+     "amount": 6599,
+     "tax": "excl",
+     "basis": "launch price",
+     "src": "https://wccftech.com/gmktec-launches-evo-x5-pro-with-ryzen-ai-max-pro-495/amp/"
+    },
+    {
+     "date": "2026-12-30",
+     "region": "US",
+     "currency": "USD",
+     "amount": 6799.0,
+     "tax": "excl",
+     "basis": "cheapest new in stock (GMKtec official store)",
+     "stock": "in",
+     "src": "https://www.gmktec.com/products/gmktec-evo-x5-pro-amd-ryzen-ai-max-pro-495-ai-mini-pc",
+     "quote": "$6,799"
+    }
+   ]
   }
  ],
  "accelerators": [
@@ -3878,7 +4439,7 @@
     }
    ],
    "rent": [],
-   "notes": "Estimates doubled in three months as HBM4 memory prices surged (Morgan Stanley: memory is about $2M of the $7.8M).",
+   "notes": "Shipping since autumn 2026: NVIDIA said on 17 Nov that it is generally available on Oracle Cloud. Price estimates doubled in three months as HBM4 memory prices surged (Morgan Stanley: memory is about $2M of the $7.8M).",
    "launch": "2026-09"
   },
   {
@@ -3910,7 +4471,7 @@
    "bw_gbps": 19600,
    "fp16_tflops": 5033,
    "fp8_tflops": 20133,
-   "notes": "Announced July 2026, shipping H2 2026, mainly inside the Helios rack. Bandwidth 19.6 TB/s per launch materials (datasheet says 23.3)."
+   "notes": "In use inside the first Helios racks since autumn 2026. Bandwidth 19.6 TB/s per launch materials (datasheet says 23.3)."
   },
   {
    "id": "helios",
@@ -3929,7 +4490,7 @@
    "country": "US",
    "segment": "rack",
    "launch": "2026-09",
-   "notes": "Futurum estimate, about 40% above NVIDIA's Rubin rack.",
+   "notes": "First racks in use at Anthropic, Meta, Microsoft, OpenAI and Oracle (AMD, November 2026). Price is a Futurum estimate, about 40% above NVIDIA's Rubin rack.",
    "what": "72 × MI455X, one rack"
   },
   {
@@ -3967,13 +4528,12 @@
    "id": "crescent-island",
    "buy": [],
    "rent": [],
-   "name": "Intel Crescent Island",
+   "name": "Intel GPU D-series (Crescent Island)",
    "vendor": "Intel",
    "country": "US",
    "segment": "datacenter",
-   "launch": "2026-10",
    "mem_gb": 160,
-   "notes": "Inference-only GPU with LPDDR5X; sampling planned H2 2026; no price or bandwidth disclosed."
+   "notes": "Inference-only GPU with LPDDR5X, 160 GB in the reference design and up to 480 GB supported. Not shipping yet: the ramp is due in early 2027. No price disclosed."
   },
   {
    "id": "tpu-v6e",
@@ -4018,7 +4578,7 @@
    "bw_gbps": 7380,
    "fp16_tflops": 2307,
    "fp8_tflops": 4614,
-   "notes": "Not sold; rented only on Google Cloud. Large customers pay far less (one estimate: about $1.60/hr for Anthropic)."
+   "notes": "Rented on Google Cloud. Google has also begun selling TPU systems to customers, without saying which generation. Large customers pay far less (one estimate: about $1.60/hr for Anthropic)."
   },
   {
    "id": "trainium2",
@@ -4041,7 +4601,7 @@
    "bw_gbps": 2900,
    "fp16_tflops": 667,
    "fp8_tflops": 1299,
-   "notes": "Not sold; rented only on AWS."
+   "notes": "Not sold; rented only on AWS. Trainium3 followed in December 2025."
   },
   {
    "id": "maia200",
@@ -4486,6 +5046,64 @@
    "bw_gbps": 1600,
    "fp8_tflops": 1000,
    "notes": "Adds FP8; vendor-claimed specs. No card price published; Moore Threads' revenue rose 147% in H1 2026."
+  },
+  {
+   "id": "trainium3",
+   "buy": [],
+   "rent": [],
+   "name": "AWS Trainium3",
+   "vendor": "AWS",
+   "country": "US",
+   "segment": "cloud",
+   "launch": "2025-12-02",
+   "notes": "Not sold; rented only on AWS, generally available since December 2025.",
+   "mem_gb": 144,
+   "bw_gbps": 4900
+  },
+  {
+   "id": "trainium3sr",
+   "buy": [],
+   "rent": [],
+   "name": "AWS Trainium3SR",
+   "vendor": "AWS",
+   "country": "US",
+   "segment": "cloud",
+   "launch": "2026-12-01",
+   "notes": "Inference chip that keeps data in fast on-chip SRAM and is paired with Trainium3; limited preview since 1 Dec 2026, memory and bandwidth not published."
+  },
+  {
+   "id": "tpu-8t",
+   "buy": [],
+   "rent": [],
+   "name": "Google TPU 8t (training)",
+   "vendor": "Google",
+   "country": "US",
+   "segment": "cloud",
+   "notes": "Announced April 2026; still listed as “coming soon” on Google Cloud on 30 Dec 2026.",
+   "mem_gb": 216,
+   "bw_gbps": 6528
+  },
+  {
+   "id": "tpu-8i",
+   "buy": [],
+   "rent": [],
+   "name": "Google TPU 8i (inference)",
+   "vendor": "Google",
+   "country": "US",
+   "segment": "cloud",
+   "notes": "Announced April 2026; still listed as “coming soon” on Google Cloud on 30 Dec 2026.",
+   "mem_gb": 288,
+   "bw_gbps": 8601
+  },
+  {
+   "id": "hygon-dcu-4g",
+   "buy": [],
+   "rent": [],
+   "name": "Hygon DCU-4G",
+   "vendor": "Hygon",
+   "country": "CN",
+   "segment": "datacenter",
+   "notes": "Unveiled 15 Dec 2026; samples with customers, not in mass production, no price. Memory and speed are known only from press reports."
   }
  ]
 }

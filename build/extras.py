@@ -86,39 +86,40 @@ svg text{font-family:var(--mono)}
 THEME_JS = """<script>try{var t=localStorage.getItem("aa-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>"""
 
 
-def lab_steps(rows_lab):
-    """The lab's running best, as (date, score, row) steps, for the page's small chart."""
+def lab_steps(rows_lab, f="ii"):
+    """The lab's running best, as (date, score, row) steps, for the page's small chart.
+    f: "ii" (current index version) or "ii_old" (the v4.3 history); never mixed."""
     best, out = None, []
     for r in sorted(rows_lab, key=lambda r: r["date"]):
-        if r.get("ii") is None:
+        if r.get(f) is None:
             continue
-        if best is None or r["ii"] > best:
-            best = r["ii"]
+        if best is None or r[f] > best:
+            best = r[f]
             out.append((r["date"], best, r))
     return out
 
 
-def page_spark(rows_lab, me, hexc):
+def page_spark(rows_lab, me, hexc, f="ii"):
     """A small staircase of the lab's best score, with this release marked."""
-    scored = sorted([r for r in rows_lab if r.get("ii") is not None], key=lambda r: r["date"])
+    scored = sorted([r for r in rows_lab if r.get(f) is not None], key=lambda r: r["date"])
     if len(scored) < 2:
         return ""
     W, H, P = 820, 150, 26
     t0, t1 = date.fromisoformat(scored[0]["date"]), date.fromisoformat(scored[-1]["date"])
     span = max(1, (t1 - t0).days)
-    vmax = max(r["ii"] for r in scored) + 3
+    vmax = max(r[f] for r in scored) + 3
     x = lambda iso: P + (date.fromisoformat(iso) - t0).days / span * (W - 2 * P)
     y = lambda v: H - 18 - v / vmax * (H - 34)
-    steps = lab_steps(rows_lab)
+    steps = lab_steps(rows_lab, f)
     d = ""
     for i, (iso, v, _) in enumerate(steps):
         d += (f"M{x(iso):.1f} {y(v):.1f}" if not i else f" H{x(iso):.1f} V{y(v):.1f}")
     d += f" H{x(scored[-1]['date']):.1f}"
     dots = "".join(
-        f'<circle cx="{x(r["date"]):.1f}" cy="{y(r["ii"]):.1f}" r="2.6" fill="{hexc}" opacity=".45"/>' for r in scored)
+        f'<circle cx="{x(r["date"]):.1f}" cy="{y(r[f]):.1f}" r="2.6" fill="{hexc}" opacity=".45"/>' for r in scored)
     mark = ""
-    if me.get("ii") is not None:
-        mx, my = x(me["date"]), y(me["ii"])
+    if me.get(f) is not None:
+        mx, my = x(me["date"]), y(me[f])
         mark = (f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="7" fill="none" stroke="var(--ink)" stroke-width="1.6"/>'
                 f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="3.6" fill="{hexc}"/>')
     axis = (f'<text x="{P}" y="{H - 2}" fill="var(--faint)" font-size="11">{day_label(scored[0]["date"])}</text>'
@@ -135,15 +136,21 @@ def model_page(r, ctx):
     prev_r = lab_rows[i - 1] if i else None
     next_r = lab_rows[i + 1] if i + 1 < len(lab_rows) else None
 
-    # standing on the day it shipped, against every tracked release up to then
-    before = [x for x in ctx["rows"] if x["date"] <= r["date"] and x.get("ii") is not None and x is not r]
+    # standing on the day it shipped, against every tracked release up to then, on the index
+    # version that has the fuller field for its time: v4.3 while it was published, then the current one
+    idx = ctx["index"]
+    f = "ii_old" if r.get("ii_old") is not None else "ii"
+    ver = idx.get("old_label") if f == "ii_old" else idx.get("label")
+    score = r.get("ii") if r.get("ii") is not None else r.get("ii_old")
+    score_ver = idx.get("label") if r.get("ii") is not None else idx.get("old_label")
+    before = [x for x in ctx["rows"] if x["date"] <= r["date"] and x.get(f) is not None and x is not r]
     rank_txt, record = "", ""
-    if r.get("ii") is not None:
-        above = sum(1 for x in before if x["ii"] > r["ii"])
-        rank_txt = f"#{above + 1} of {len(before) + 1} scored releases to that date"
-        if not any(x["ii"] >= r["ii"] for x in before):
+    if r.get(f) is not None:
+        above = sum(1 for x in before if x[f] > r[f])
+        rank_txt = f"index {score_ver} · #{above + 1} of {len(before) + 1} scored releases to that date" + (f" on {ver}" if ver != score_ver else "")
+        if not any(x[f] >= r[f] for x in before):
             record = "a new all-time high across the nine labs"
-        elif not any(x["ii"] >= r["ii"] for x in before if x["lab"] == r["lab"]):
+        elif not any(x[f] >= r[f] for x in before if x["lab"] == r["lab"]):
             record = f"a new best for {L['name']}"
 
     gap = (f'{r["gap"]} days after <a href="../{prev_r["page"]}/">{esc(prev_r["release"])}</a>'
@@ -151,13 +158,13 @@ def model_page(r, ctx):
     note = ctx["notes"].get(re.sub(r"[^a-z0-9]", "", r["release"].lower()), "")
     title = f'{r["release"]} — {L["name"]}, released {day_label(r["date"])}'
     desc = (f'{r["release"]} by {L["name"]}, released {day_label(r["date"])}'
-            + (f', Intelligence Index {r["ii"]}' if r.get("ii") is not None else "")
+            + (f', Intelligence Index {score:g} ({score_ver})' if score is not None else "")
             + (f', {r["gap"]} days after the lab\'s previous release' if r.get("gap") is not None else "")
             + ". Tracked by Artificial Acceleration.")
     url = f'{BASE}/m/{r["page"]}/'
 
     stats = [
-        ("Intelligence", f'{r["ii"]}' if r.get("ii") is not None else "—",
+        ("Intelligence", f'{score:g}' if score is not None else "—",
          rank_txt or "no index score yet"),
         ("Price", price_label(r.get("price")),
          f'per 1M tokens, 3:1 in/out · ${r.get("price_in") or 0:g} in / ${r.get("price_out") or 0:g} out'
@@ -202,7 +209,7 @@ def model_page(r, ctx):
 <div style="margin-top:10px">{badges}</div>
 {f'<p class="note">{esc(note)}</p>' if note else ""}
 <div class="stats">{stat_html}</div>
-<div class="panel"><h2>{esc(L["name"])}&rsquo;s best score over time</h2>{page_spark(lab_rows, r, hexc)}</div>
+<div class="panel"><h2>{esc(L["name"])}&rsquo;s best score over time (index {ver or idx.get("label")})</h2>{page_spark(lab_rows, r, hexc, f)}</div>
 {nav}
 <footer>Benchmark data: <a href="https://artificialanalysis.ai">Artificial Analysis</a> · Intelligence Index at max effort.
 Open-weight status is our classification. Data as of {day_label(ctx["as_of"])}.
@@ -220,7 +227,7 @@ def atom(ctx):
         L = ctx["labmap"][r["lab"]]
         bits = [f"Released {day_label(r['date'])} by {L['name']}."]
         if r.get("ii") is not None:
-            bits.append(f"Artificial Analysis Intelligence Index: {r['ii']}.")
+            bits.append(f"Artificial Analysis Intelligence Index {ctx['index'].get('label') or ''}: {r['ii']:g}.")
         if r.get("gap") is not None:
             bits.append(f"{r['gap']} days after {L['short']}'s previous release.")
         if r.get("price") is not None:
@@ -348,8 +355,8 @@ def render_card(ctx, site):
 
 # ---------------------------------------------------------------- entry point
 
-def write_all(site, rows, labs, mark_html, notes, accel, as_of):
-    ctx = {"rows": rows, "labmap": {L["id"]: L for L in labs}, "mark_html": mark_html,
+def write_all(site, rows, labs, mark_html, notes, accel, as_of, index=None):
+    ctx = {"rows": rows, "index": index or {}, "labmap": {L["id"]: L for L in labs}, "mark_html": mark_html,
            "notes": notes, "accel": accel, "as_of": as_of}
     mdir = site / "m"
     if mdir.exists():

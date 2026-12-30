@@ -3,7 +3,7 @@
 How fast AI is moving, tracked on its three factors: intelligence = **models × hardware ×
 harnesses**. Models: nine labs, every release dated, release-cadence and intelligence charts.
 Hardware (`/hardware/`): what it costs to run AI, from home-lab cards to datacenter parts, with
-graphics-card prices on a world map of 17 countries. Harnesses (`/harnesses/`): the agents
+buy-now graphics-card prices on a world map. Harnesses (`/harnesses/`): the agents
 around the models (Claude Code, Codex, Gemini CLI, Cursor, OpenClaw…), their adoption,
 release rhythm and benchmark results.
 
@@ -16,7 +16,7 @@ No home server, no cron on your machine, no manual step.
 Actions (every 6h + manual)  --> pipeline/fetch.py           pulls Artificial Analysis (models, scores, prices)
                              --> scripts/build_data.py       one row per release: lab, region, open weights, notable
                              --> pipeline/fetch_hardware.py  GPU rental prices (GetDeploying, CC BY 4.0, weekly)
-                             --> pipeline/fetch_gpuprix.py   graphics-card prices in 17 countries (GPUPrix, daily)
+                             --> pipeline/fetch_retail.py    buy-now graphics-card prices, one shop in each of 8 countries (daily)
                              --> pipeline/fetch_harnesses.py npm/PyPI downloads, GitHub, VS Code, OpenRouter, Terminal-Bench (daily)
                              --> build/build_page.py         index.html + release pages, feed, sitemap, badge, embed, og.png
                              --> git commit + push           only when releases, prices or harness stats changed
@@ -84,7 +84,10 @@ Applied from 2026 data-visualisation guidance:
 | `build/hardware_page.py`, `build/hardware_template.html` | the full hardware tracker at `/hardware/`: every vendor, five markets, datacenter parts |
 | `build/hwdata.py` | the hardware data model (v2) and conversion to dollars at each price's own date |
 | `pipeline/fetch_fx.py` | weekly exchange rates (ECB via frankfurter.dev) → `data/fx.json` |
-| `pipeline/fetch_gpuprix.py` | graphics-card prices in 17 countries (GPUPrix's fixed "price history" sentence, read by pattern, 1 request/s, once a day) → `data/gpu_world.json` |
+| `pipeline/fetch_retail.py` | cheapest card in stock at one shop per country (Caseking, Overclockers UK, LDLC, Dospara, PLE), from the shops' own structured data → `data/gpu_world.json` |
+| `pipeline/sync_card_prices.py` | copies those into the price history for Germany, the UK and Japan |
+| `pipeline/verify_offers.py` | checks researched offers against the live pages (price, currency, in-stock words) before they are written |
+| `data/score_archive.json` | every Intelligence Index score ever fetched, per index version (never converted between versions) |
 | `build/worldmap.py`, `build/geo/` | Natural Earth 110m countries, Equal Earth projection, as SVG paths at build time |
 | `build/harnesses.json` | the harnesses we follow (editorial): vendor, package names, repo, VS Code id, pricing |
 | `pipeline/fetch_harnesses.py` | adoption and release data for each harness, archived weekly → `data/harness_stats.json` |
@@ -199,9 +202,9 @@ To force a refresh: *Actions → update-tracker → Run workflow*.
 
 ## Notes and limits
 
-- **World GPU prices** are GPUPrix's per-country numbers, converted at today's ECB rate.
-  Its "lowest today" sometimes catches a bundle or a prebuilt PC, so it is used only within
-  0.6–1.6× of that country's 12-month median; otherwise the median is shown and marked.
+- **World GPU prices** are the cheapest board in stock at one shop per country, not in the whole
+  country. GPUPrix, the first source, closed to automated readers in November 2026. No large US
+  shop allows it either, so US prices come only from the research pass and Germany is the reference.
 - **Harness downloads** are a proxy for use: CI inflates them and native installers hide them.
   A week more than 4× the weeks around it (a mirror or bot event) is left out and named on the page.
 
@@ -209,7 +212,8 @@ To force a refresh: *Actions → update-tracker → Run workflow*.
   webhook/notification channel, so "instant" here means "within the schedule". Change
   `cron` to `0 * * * *` for hourly. GitHub can delay scheduled runs at peak times.
 - **Rate limit** is 1,000 requests/day per key; this design uses ~4/day.
-- **Scores move.** The index is versioned (currently v4.3.2). When Artificial Analysis
+- **Scores move.** The index is versioned (v4.3 until 27 Oct 2026, then v5); the site keeps every
+  version's scores apart and never converts them. When Artificial Analysis
   re-runs a model the score changes and this page will pick the change up automatically.
 - **Editorial vs data.** `build/labs.json` decides which labs and which releases are
   "notable"; `build/notes.json` holds the hand-written lines. Data is automatic;

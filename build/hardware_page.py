@@ -82,46 +82,48 @@ ANCHORS = {"us": (-98, 39), "germany": (10.4, 51.1), "uk": (-1.8, 52.8), "japan"
 
 
 def world(hw, as_of):
-    """Graphics-card prices in 17 countries (data/gpu_world.json, from GPUPrix) for the map.
+    """Graphics-card prices by country for the map (data/gpu_world.json, pipeline/fetch_retail.py).
 
-    Only a price you can pay now counts: the cheapest board IN STOCK in that country, and the
-    median of the boards in stock. GPUPrix's headline "current low" mixes in out-of-stock
-    offers (an RTX 5090 "from $2,869" in the US when nothing under $7,200 can be bought), so it
-    is passed along only as the advertised figure, for contrast. Countries where boards are
-    tracked but none is in stock are marked as such. Cards whose pages report no stock at all
-    (the workstation cards) are left off the map and named in the note. USD at today's rate."""
+    One shop per country, the cheapest board it has IN STOCK and the median of those in stock; a
+    price nobody can pay does not count. The US has no large shop that allows automated reading, so
+    a US price appears only where the research pass verified one in the last 45 days, and Germany,
+    read every day, is the country the others are compared with. US dollars at today's rate."""
     gp = R / "data" / "gpu_world.json"
     if not gp.exists():
         return None
     g = json.loads(gp.read_text())
-    if g.get("format") != 2:
+    if g.get("format") != 3:
         return None
     rates = hwdata.Rates()
-    names = {p["id"]: (short(p["name"]), p["vendor"]) for p in hw["products"]}
+    prods = {p["id"]: p for p in hw["products"]}
     iso_day = as_of.isoformat()
-    products, no_stock_data = [], []
+    markets = dict(g["countries"])
+    shops = dict(g["shops"])
+    products = []
     for pid, by_c in g["latest"].items():
-        name, vendor = names.get(pid, (pid.replace("-", " ").upper(), ""))
-        if not vendor:
-            vendor = "AMD" if pid.startswith("amd") else ("Intel" if pid.startswith("arc") else "NVIDIA")
+        hp = prods.get(pid)
+        if not hp:
+            continue
         out = {}
         for c, o in by_c.items():
-            m = g["countries"].get(c)
-            if not m or not o.get("stock_reported"):
-                continue
+            m = markets[c]
             k = lambda v: None if v is None else round(rates.to_usd(v, m["currency"], iso_day) or 0, 2) or None
             out[c] = {"cur": k(o.get("buy")), "med": k(o.get("buy_median")), "low": None,
                       "local": o.get("buy"), "local_med": o.get("buy_median"), "out": not o.get("buy"),
                       "n": o.get("in_stock", 0), "of": o.get("offers", 0), "board": o.get("buy_board"),
-                      "listed": k(o.get("listed_low")), "date": o.get("date")}
-        if sum(1 for r in out.values() if not r["out"]) < 3:
-            no_stock_data.append(name)
-            continue
-        products.append({"id": pid, "name": name, "vendor": vendor, "prices": out})
-    used = {g["countries"][c]["iso"] for p in products for c in p["prices"]}
-    return {"source": g.get("source"), "url": g.get("url"), "fetched": g.get("fetched"),
-            "markets": g["countries"], "products": products, "no_stock_data": no_stock_data,
-            "used": sorted(used), "map": worldmap.paths(points=ANCHORS)}
+                      "listed": k(o.get("listed_low")), "date": o.get("date"), "shop": shops[c], "src": o.get("src")}
+        us = [x for x in hp["prices"] if x["region"] == "US" and x.get("stock") == "in"
+              and (as_of - date.fromisoformat(x["date"])).days <= 45]
+        if us:
+            u = max(us, key=lambda x: x["date"])
+            shop = re.sub(r"^cheapest new in stock \((.*)\)$", r"\1", u.get("basis", ""))
+            out["us"] = {"cur": u["amount"], "med": None, "low": None, "local": u["amount"], "local_med": None, "out": False,
+                         "n": None, "of": None, "board": None, "listed": None, "date": u["date"], "shop": shop, "src": u["src"]}
+            markets["us"] = {"iso": "840", "name": "United States", "currency": "USD", "vat": 0.0}
+        products.append({"id": pid, "name": short(hp["name"]), "vendor": hp["vendor"], "prices": out})
+    used = {markets[c]["iso"] for p in products for c in p["prices"]}
+    return {"fetched": g.get("fetched"), "ref": "germany", "refName": "Germany", "shops": shops,
+            "markets": markets, "products": products, "used": sorted(used), "map": worldmap.paths(points=ANCHORS)}
 
 
 def write(site, as_of=None):

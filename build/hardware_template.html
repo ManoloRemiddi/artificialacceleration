@@ -156,7 +156,7 @@
   </nav>
   <h1>The AI hardware tracker</h1>
   <p class="lede">What it costs to run AI yourself, from a desk to a data centre: <b>NVIDIA, AMD, Intel, Apple and China&rsquo;s chipmakers</b>,
-  with graphics-card prices in <b>17 countries</b> and full price histories in <b>the US, Europe, the UK, China and Japan</b>, each converted to dollars at that day&rsquo;s exchange rate.
+  with buy-now graphics-card prices in <b><span class="ncountry">several</span> countries</b> and full price histories in <b>the US, Europe, the UK, China and Japan</b>, each converted to dollars at that day&rsquo;s exchange rate.
   <span id="asof"></span></p>
 
   <div class="bar" role="toolbar" aria-label="Filter by manufacturer">
@@ -166,8 +166,8 @@
 
   <section id="map">
     <h2>Graphics cards around the world</h2>
-    <p class="sub">What a card costs if you buy it today: the cheapest board <b>actually in stock</b> in each of 17 countries, in US dollars at
-    today&rsquo;s rate, coloured by how much more (red) or less (blue) it costs than in the United States. Advertised prices for boards that are
+    <p class="sub">What a card costs if you buy it today: the cheapest board <b>actually in stock</b> at one large shop in each of <span class="ncountry">several</span> countries, in US dollars at
+    today&rsquo;s rate, coloured by how much more (red) or less (blue) it costs than in Germany. Advertised prices for boards that are
     out of stock are not prices and are left out; hatched countries have nothing in stock. The list re-sorts from cheapest to dearest; its bar
     runs from the cheapest board in stock to the typical (median) one.</p>
     <div class="panel">
@@ -185,10 +185,10 @@
         </div>
       </div>
       <div class="mapgrid">
-        <div><svg id="msvg" role="img" aria-label="World map of graphics-card prices against the US"></svg>
+        <div><svg id="msvg" role="img" aria-label="World map of graphics-card prices against Germany"></svg>
           <div class="mleg" id="mleg"></div>
           <h3 class="h3">Every card&rsquo;s spread</h3>
-          <svg id="mstrip" width="100%" role="img" aria-label="Each card's price in every country against the US"></svg></div>
+          <svg id="mstrip" width="100%" role="img" aria-label="Each card's price in every country against Germany"></svg></div>
         <div class="mlist" id="mlist"></div>
       </div>
       <p class="note" id="mnote"></p>
@@ -197,7 +197,7 @@
 
   <section id="matrix">
     <h2>Every card, every country</h2>
-    <p class="sub">The whole table at once: each cell is that card&rsquo;s price against the US, same colours as the map. Click a card to put it
+    <p class="sub">The whole table at once: each cell is that card&rsquo;s price against Germany, same colours as the map. Click a card to put it
     on the map; click a country to sort the cards by it.</p>
     <div class="panel scroll"><table class="mx" id="mx"></table><p class="note" id="mxnote"></p></div>
   </section>
@@ -441,7 +441,7 @@ function drawDC() {
 }
 
 /* ---------------- graphics cards around the world: map + ranked list + matrix ---------------- */
-const W0 = DATA.world;
+const W0 = DATA.world, REF = W0 ? W0.ref : "us", REFN = W0 ? W0.refName : "the US";
 const EU = ["germany", "france", "italy", "spain", "netherlands", "belgium", "ireland", "portugal", "sweden", "uk"];
 const CODE = { us: "US", germany: "DE", uk: "UK", japan: "JP", france: "FR", italy: "IT", spain: "ES", netherlands: "NL", belgium: "BE",
   ireland: "IE", portugal: "PT", sweden: "SE", australia: "AU", india: "IN", singapore: "SG", uae: "AE", brazil: "BR" };
@@ -458,7 +458,7 @@ function mval(p, c, which = M.metric) {
   return { v: v / div, low: r.low != null ? r.low / div : null, med: r.med != null ? r.med / div : null, cur: r.cur != null ? r.cur / div : null,
            fell, taxed: M.tax === "ex" && vat == null, local: which === "cur" ? (r.cur != null ? r.local : r.local_med) : (r.local_med ?? r.local), r };
 }
-const pctVsUS = (p, c) => { const a = mval(p, c), u = mval(p, "us"); return a && u ? (a.v / u.v - 1) * 100 : null; };
+const pctVsUS = (p, c) => { const a = mval(p, c), u = mval(p, REF); return a && u ? (a.v / u.v - 1) * 100 : null; };
 const mprods = () => W0 ? W0.products.filter(p => S.vendors.has(p.vendor)) : [];
 const pshort = p => p.name.replace(/^(AMD|Intel) /, "").replace("Radeon ", "");
 function vbTween(to) {
@@ -520,8 +520,8 @@ function mtip(c) {
   if (!a) return `<b>${esc(mk.name)}</b><br>not tracked for this card`;
   const pc = pctVsUS(p, c), loc = a.local != null ? VIZ.fmt.money(a.local, mk.currency) : "";
   return `<span class="t">${esc(pshort(p))}</span><b>${esc(mk.name)}</b><br>${M.metric === "cur" ? "cheapest in stock" : "typical in stock"}: <b>${money(a.v)}</b>${loc && mk.currency !== "USD" ? ` (${loc} as sold)` : ""}<br>`
-    + (c === "us" ? "the reference market" : `<b class="${pc > 0 ? "up" : "down"}">${VIZ.fmt.pct(pc)}</b> against the US`)
-    + `<br>${r.n} of ${r.of} boards in stock${r.board ? `; cheapest: ${esc(r.board)}` : ""}`
+    + (c === REF ? "the reference market" : `<b class="${pc > 0 ? "up" : "down"}">${VIZ.fmt.pct(pc)}</b> against ${REFN}`)
+    + (r.n != null ? `<br>${r.n} of ${r.of} boards in stock at ${esc(r.shop)}${r.board ? `; cheapest: ${esc(r.board)}` : ""}` : `<br>at ${esc(r.shop)}, checked ${dayLabel(r.date)}`)
     + (r.listed && r.listed < r.cur * 0.9 ? `<br><i>advertised from ${money(r.listed)}, but that board is not in stock</i>` : "")
     + (a.taxed ? `<br><i>includes Brazil's stacked taxes (no single rate to remove)</i>` : "")
     + (M.tax === "ex" && mk.vat ? `<br><span class="t">VAT of ${Math.round(mk.vat * 100)}% removed</span>` : "");
@@ -542,34 +542,34 @@ function drawMapTabs() {
 function drawMap() {
   if (!W0) { $("map").hidden = $("matrix").hidden = true; return; }
   const p = W0.products.find(x => x.id === M.p);
-  if (!p) { $("mkick").textContent = ""; $("mlist").innerHTML = `<p class="empty">No country prices for this manufacturer yet: GPUPrix covers NVIDIA, AMD and Intel cards.</p>`;
+  if (!p) { $("mkick").textContent = ""; $("mlist").innerHTML = `<p class="empty">No country prices for this manufacturer yet: the map covers NVIDIA and AMD cards.</p>`;
     $("msvg").querySelectorAll("[data-c]").forEach(el => el.style.fill = ""); $("mlabels").innerHTML = ""; return; }
   const svg = $("msvg"), mk = W0.markets;
   /* colour every market; the US is the grey reference */
   svg.querySelectorAll("[data-c]").forEach(el => {
-    const c = el.dataset.c, pc = c === "us" ? 0 : pctVsUS(p, c);
+    const c = el.dataset.c, pc = c === REF ? 0 : pctVsUS(p, c);
     el.style.fill = mval(p, c) ? VIZ.diverging(pc, CAP) : (p.prices[c] && p.prices[c].out ? "url(#hatch)" : "");
-    el.classList.toggle("ref", c === "us");
+    el.classList.toggle("ref", c === REF);
   });
   /* labels: everything when zoomed into Europe; outside Europe only on the world view */
   const shown = Object.keys(p.prices).filter(c => M.zoom === "europe" ? EU.includes(c) : !EU.includes(c));
   $("mlabels").innerHTML = shown.map(c => {
     const [x, y] = W0.map.points[c], pc = pctVsUS(p, c);
-    return `<text class="ml" data-c="${c}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle"><tspan class="cc">${CODE[c]}</tspan> ${p.prices[c].out ? "none" : c === "us" ? money(mval(p, c).v) : VIZ.fmt.pct(pc)}</text>`;
+    return `<text class="ml" data-c="${c}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle"><tspan class="cc">${CODE[c]}</tspan> ${p.prices[c].out ? "none" : c === REF ? money(mval(p, c).v) : VIZ.fmt.pct(pc)}</text>`;
   }).join("") + (M.zoom === "world" ? `<text class="ml" data-c="eu-hint" x="${W0.map.points.germany[0]}" y="${W0.map.points.sweden[1] - 22}" text-anchor="middle"><tspan class="cc">Europe: 10 markets, zoom in</tspan></text>` : "");
   labelSize(M.vb[2]);
   /* the ranked list, cheapest first; re-sorts with FLIP */
-  const rows = Object.keys(p.prices).map(c => ({ c, a: mval(p, c), pc: c === "us" ? 0 : pctVsUS(p, c) })).filter(r => r.a).sort((a, b) => a.a.v - b.a.v);
+  const rows = Object.keys(p.prices).map(c => ({ c, a: mval(p, c), pc: c === REF ? 0 : pctVsUS(p, c) })).filter(r => r.a).sort((a, b) => a.a.v - b.a.v);
   const outs = Object.keys(p.prices).filter(c => p.prices[c].out);
   const all = rows.flatMap(r => [r.a.v, r.a.low, r.a.med, r.a.cur].filter(v => v != null));
   const lo = Math.min(...all) * .96, hi = Math.max(...all) * 1.02, X = v => ((v - lo) / (hi - lo) * 100).toFixed(2);
   VIZ.flip($("mlist"), () => {
-    $("mlist").innerHTML = `<div class="ml-h"><span>Country</span><span>${money(lo)} … ${money(hi)}</span><span style="text-align:right">vs US</span></div>` + rows.map(({ c, a, pc }) => {
+    $("mlist").innerHTML = `<div class="ml-h"><span>Country</span><span>${money(lo)} … ${money(hi)}</span><span style="text-align:right">vs ${REFN}</span></div>` + rows.map(({ c, a, pc }) => {
       const span = [a.low, a.med, a.cur].filter(v => v != null), r0 = Math.min(...span, a.v), r1 = Math.max(...span, a.v);
-      return `<div class="mr${c === "us" ? " ref" : ""}" data-key="${c}"><span class="nm">${esc(mk[c].name.replace("United Arab Emirates", "UAE").replace("United Kingdom", "UK").replace("United States", "United States"))}</span>
+      return `<div class="mr${c === REF ? " ref" : ""}" data-key="${c}"><span class="nm">${esc(mk[c].name.replace("United Arab Emirates", "UAE").replace("United Kingdom", "UK").replace("United States", "United States"))}</span>
         <svg viewBox="0 0 100 18" preserveAspectRatio="none"><line class="rng" x1="${X(r0)}" x2="${X(r1)}" y1="9" y2="9" vector-effect="non-scaling-stroke"/>
         ${a.med != null ? `<line class="med" x1="${X(a.med)}" x2="${X(a.med)}" y1="3" y2="15" vector-effect="non-scaling-stroke"/>` : ""}</svg>
-        <span class="v">${money(a.v)}${a.fell || a.taxed ? "*" : ""}<small class="${c === "us" ? "" : pc > 0 ? "up" : "down"}">${c === "us" ? "reference" : VIZ.fmt.pct(pc)}</small></span></div>`;
+        <span class="v">${money(a.v)}${a.fell || a.taxed ? "*" : ""}<small class="${c === REF ? "" : pc > 0 ? "up" : "down"}">${c === REF ? "reference" : VIZ.fmt.pct(pc)}</small></span></div>`;
     }).join("") + outs.map(c => `<div class="mr out" data-key="${c}"><span class="nm">${esc(mk[c].name.replace("United Arab Emirates", "UAE").replace("United Kingdom", "UK"))}</span>
         <span class="oos">nothing in stock (${p.prices[c].of} boards tracked)</span><span class="v">—</span></div>`).join("");
   });
@@ -579,22 +579,22 @@ function drawMap() {
     const r = rows.find(x => x.c === el.dataset.key), sv = el.querySelector("svg");
     if (!r || !sv) return;
     const d = document.createElement("i");
-    d.style.cssText = `position:absolute;left:calc(${X(r.a.v)}% - 6px);top:3px;width:12px;height:12px;border-radius:50%;background:${r.c === "us" ? "var(--mid)" : VIZ.diverging(r.pc, CAP)};border:2px solid var(--ink);box-sizing:border-box;transition:left 420ms cubic-bezier(.2,.7,.3,1)`;
+    d.style.cssText = `position:absolute;left:calc(${X(r.a.v)}% - 6px);top:3px;width:12px;height:12px;border-radius:50%;background:${r.c === REF ? "var(--mid)" : VIZ.diverging(r.pc, CAP)};border:2px solid var(--ink);box-sizing:border-box;transition:left 420ms cubic-bezier(.2,.7,.3,1)`;
     const wrap = document.createElement("div"); wrap.style.position = "relative";
     sv.replaceWith(wrap); wrap.append(sv, d);
     el.onmouseenter = () => mhot(el.dataset.key); el.onmouseleave = () => mhot(null);
   });
   const cheap = rows[0], dear = rows[rows.length - 1];
-  const usr = p.prices.us;
+  const usr = p.prices[REF];
   $("mkick").innerHTML = `<b>${esc(pshort(p))}</b>, in stock today: cheapest in <b>${esc(mk[cheap.c].name)}</b> at ${money(cheap.a.v)}, dearest in <b>${esc(mk[dear.c].name)}</b> at ${money(dear.a.v)}.`
     + (outs.length ? ` Nothing in stock in ${outs.map(c => esc(mk[c].name)).join(", ")}.` : "")
-    + (usr && usr.listed && usr.cur && usr.listed < usr.cur * 0.9 ? ` In the US it is advertised from ${money(usr.listed)}; the cheapest you can buy is ${money(usr.cur)}.` : "");
-  $("mleg").innerHTML = `<span>cheaper than the US</span><span class="ramp"></span><span>dearer</span><span>(scale ±${CAP}%)</span>`
-    + `<span><i class="sw" style="background:var(--mid);outline:1px solid var(--ink)"></i>US, the reference</span><span><i class="sw" style="background:repeating-linear-gradient(45deg,var(--faint) 0 1.5px,var(--nodata) 1.5px 4px)"></i>nothing in stock</span><span><i class="sw" style="background:var(--nodata)"></i>not tracked</span>`;
-  $("mnote").innerHTML = `Offers and stock status from <a href="${W0.url}">GPUPrix</a>, which follows retailers in each country, read ${W0.fetched ? dayLabel(W0.fetched) : ""}; converted at today&rsquo;s ECB rate. `
-    + `Only new boards marked in stock count; advertised prices of boards that are out of stock (often far lower) are not used. `
-    + `US prices exclude sales tax, so &ldquo;without sales tax&rdquo; is the like-for-like view; Brazil keeps its taxes in both (*). `
-    + (W0.no_stock_data && W0.no_stock_data.length ? `Not on the map, because their pages do not report stock: ${W0.no_stock_data.map(esc).join(", ")}.` : "");
+    + (usr && usr.listed && usr.cur && usr.listed < usr.cur * 0.9 ? `` : "");
+  $("mleg").innerHTML = `<span>cheaper than ${REFN}</span><span class="ramp"></span><span>dearer</span><span>(scale ±${CAP}%)</span>`
+    + `<span><i class="sw" style="background:var(--mid);outline:1px solid var(--ink)"></i>${REFN}, the reference</span><span><i class="sw" style="background:repeating-linear-gradient(45deg,var(--faint) 0 1.5px,var(--nodata) 1.5px 4px)"></i>nothing in stock</span><span><i class="sw" style="background:var(--nodata)"></i>not tracked</span>`;
+  $("mnote").innerHTML = `One shop per country, read ${W0.fetched ? dayLabel(W0.fetched) : ""}: ` + Object.keys(p.prices).map(c => `<a href="${esc(p.prices[c].src || "")}" rel="nofollow">${esc(p.prices[c].shop)}</a> (${CODE[c]})`).join(", ")
+    + `. So this is the cheapest at that shop, not in the whole country. Only new boards marked in stock count; converted at today&rsquo;s ECB rate. `
+    + `Shelf prices include sales tax everywhere but the US, so &ldquo;without sales tax&rdquo; is the like-for-like view. `
+    + (p.prices.us ? "" : "No US price today: none of the large US shops allows automated reading, and no in-stock US offer has been verified for this card in the last 45 days.");
 }
 /* one row per card, one dot per country, by % against the US: the whole table in a glance */
 function drawStrip() {
@@ -602,17 +602,17 @@ function drawStrip() {
   if (!ps.length) { svg.innerHTML = ""; svg.setAttribute("height", 0); return; }
   const W = Math.max(300, svg.clientWidth || 640), narrow = W < 520, RH = 20, PL = narrow ? 92 : Math.min(150, W * .3), PR = 26, PT = 6, H = PT + ps.length * RH + 22;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
-  const vals = ps.flatMap(p => Object.keys(p.prices).filter(c => c !== "us").map(c => pctVsUS(p, c))).filter(v => v != null);
+  const vals = ps.flatMap(p => Object.keys(p.prices).filter(c => c !== REF).map(c => pctVsUS(p, c))).filter(v => v != null);
   const lo = Math.max(-80, Math.floor(Math.min(-10, ...vals) / 10) * 10), hi = Math.min(150, Math.ceil(Math.max(10, ...vals) / 10) * 10);
   const x = v => PL + (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (W - PL - PR);
   const step = hi - lo > 120 ? 50 : 25;
   let g = "";
   for (let v = Math.ceil(lo / step) * step; v <= hi; v += step)
-    g += `<line class="ax" x1="${x(v)}" x2="${x(v)}" y1="${PT}" y2="${H - 18}" opacity="${v ? .15 : .6}"/><text class="axl" x="${x(v)}" y="${H - 4}" text-anchor="middle">${v ? VIZ.fmt.pct(v) : "= US"}</text>`;
+    g += `<line class="ax" x1="${x(v)}" x2="${x(v)}" y1="${PT}" y2="${H - 18}" opacity="${v ? .15 : .6}"/><text class="axl" x="${x(v)}" y="${H - 4}" text-anchor="middle">${v ? VIZ.fmt.pct(v) : "= " + REFN}</text>`;
   ps.forEach((p, i) => {
     const cy = PT + i * RH + RH / 2;
     g += `<g class="${p.id === M.p ? "row-on" : ""}" data-p="${p.id}"><text class="pl" x="${PL - 8}" y="${cy + 4}" text-anchor="end">${esc(narrow ? pshort(p).replace(/ \(.*\)/, "") : pshort(p))}</text>`;
-    Object.keys(p.prices).filter(c => c !== "us").forEach(c => {
+    Object.keys(p.prices).filter(c => c !== REF).forEach(c => {
       const pc = pctVsUS(p, c); if (pc == null) return;
       g += `<circle class="sd" data-c="${c}" cx="${x(pc)}" cy="${cy}" r="${p.id === M.p ? 5 : 4}" style="fill:${VIZ.diverging(pc, CAP)}" opacity="${p.id === M.p ? 1 : .8}"/>`;
     });
@@ -635,11 +635,11 @@ function drawMatrix() {
   if (!ps.length) { $("mx").innerHTML = ""; $("mxnote").textContent = "No country prices for this manufacturer yet."; return; }
   /* countries ordered by how expensive they are on average, cheapest on the left */
   const avg = c => { const v = ps.map(p => pctVsUS(p, c)).filter(x => x != null); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : 999; };
-  const cols = Object.keys(mk).sort((a, b) => (a === "us" ? -1 : b === "us" ? 1 : avg(a) - avg(b)));
+  const cols = Object.keys(mk).sort((a, b) => (a === REF ? -1 : b === REF ? 1 : avg(a) - avg(b)));
   const rows = ps.slice();
   if (M.sortCol) rows.sort((a, b) => (pctVsUS(a, M.sortCol) ?? 999) - (pctVsUS(b, M.sortCol) ?? 999));
   const cell = (p, c) => {
-    if (c === "us") { const a = mval(p, "us"); return `<td class="us" title="${esc(pshort(p))} in the US">${a ? money(a.v) : "—"}</td>`; }
+    if (c === REF) { const a = mval(p, REF); return `<td class="us" title="${esc(pshort(p))} in ${REFN}">${a ? money(a.v) : "—"}</td>`; }
     const pc = pctVsUS(p, c);
     if (p.prices[c] && p.prices[c].out) return `<td class="na" title="nothing in stock">none</td>`;
     if (pc == null) return `<td class="na">·</td>`;
@@ -657,7 +657,7 @@ function drawMatrix() {
     td.onmousemove = ev => { const keep = M.p; M.p = td.dataset.p; VIZ.tip(mtip(td.dataset.c), ev); M.p = keep; };
     td.onmouseleave = () => VIZ.tip(null);
   });
-  $("mxnote").textContent = `Same measure and tax setting as the map (${M.metric === "cur" ? "cheapest in stock" : "typical in stock"}, ${M.tax === "ex" ? "without sales tax" : "as sold"}); "none" means nothing in stock. Countries run from cheapest on average (left) to dearest (right); the US column is the dollar price itself.`;
+  $("mxnote").textContent = `Same measure and tax setting as the map (${M.metric === "cur" ? "cheapest in stock" : "typical in stock"}, ${M.tax === "ex" ? "without sales tax" : "as sold"}); "none" means nothing in stock. Countries run from cheapest on average (left) to dearest (right); the ${REFN} column is the dollar price itself.`;
 }
 function mseg(id, key, after) {
   $(id).querySelectorAll("button").forEach(b => b.onclick = () => {
@@ -677,6 +677,7 @@ $("taxseg").querySelectorAll("button").forEach(b => b.onclick = () => {
 });
 $("asof").textContent = `Data as of ${dayLabel(DATA.as_of)}.`;
 $("fchecked").textContent = `Purchase prices last checked ${dayLabel(DATA.checked)}.`;
+document.querySelectorAll(".ncountry").forEach(e => { e.textContent = W0 ? Object.keys(W0.markets).length : "several"; });
 let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { drawWorld(); drawLaunch(); if (W0) { labelSize(M.vb[2]); drawStrip(); } }, 150); });
 draw();
 </script>

@@ -1,16 +1,44 @@
 [
- {
-  "d": "2026-06-05",
-  "lab": "anthropic",
-  "short": "Anthropic: “temporary pause”",
-  "text": "Anthropic floats a worldwide “temporary pause” on AI development.",
-  "src": "Quartz / The Guardian"
- },
- {
-  "d": "2026-08-07",
-  "lab": "openai",
-  "short": "OpenAI: “slow down” on Astra",
-  "text": "OpenAI says it will “slow down development on Astra” to scale up security and testing first.",
-  "src": "Axios"
- }
+  {
+    "d": "2026-06-05",
+    "lab": "anthropic",
+    "short": "Anthropic: “temporary pause”",
+    "text": "Anthropic floats a worldwide “temporary pause” on AI development.",
+    "src": "Quartz / The Guardian"
+  },
+  {
+    "d": "2026-08-07",
+    "lab": "openai",
+    "short": "OpenAI: “slow down” on Astra",
+    "text": "OpenAI says it will “slow down development on Astra” to scale up security and testing first.",
+    "src": "Axios"
+  },
+  {
+    "d": "2026-08-18",
+    "lab": "openai",
+    "short": "OpenAI: slowed “the pace of scaling”",
+    "text": "OpenAI says it “temporarily slowed the pace of scaling”, with a two-week pause in reinforcement-learning training.",
+    "src": "OpenAI"
+  },
+  {
+    "d": "2026-09-12",
+    "lab": "anthropic",
+    "short": "Anthropic: “must slow the pace”",
+    "text": "Anthropic's chief executive writes that labs “must slow the pace” at which model capabilities improve; OpenAI's and SpaceX's publicly agree.",
+    "src": "TechCrunch"
+  },
+  {
+    "d": "2026-09-26",
+    "lab": "openai",
+    "short": "OpenAI pauses training again",
+    "text": "OpenAI pauses training of its latest models until “additional safeguards” are in place.",
+    "src": "AP"
+  },
+  {
+    "d": "2026-11-30",
+    "lab": "anthropic",
+    "short": "Anthropic delays its next model",
+    "text": "Anthropic says it delayed training its next model by “at least six weeks”, to January, on safety grounds.",
+    "src": "Dario Amodei / AP"
+  }
 ]

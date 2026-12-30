@@ -24,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
+      models: ${{ steps.models.outcome }}
     steps:
       - uses: actions/checkout@v5
 
@@ -31,7 +32,12 @@ jobs:
         with:
           python-version: "3.12"
 
+      # A dead source must not freeze the rest of the site (this one did, 4 Nov to 30 Dec 2026,
+      # when the API moved): the step may fail, everything else still refreshes and deploys on
+      # the last good model data, and the last step then marks the run as failed.
       - name: Fetch from Artificial Analysis
+        id: models
+        continue-on-error: true
         env:
           AA_API_KEY: ${{ secrets.AA_API_KEY }}
         run: |
@@ -40,7 +46,7 @@ jobs:
             exit 1
           fi
           python3 pipeline/fetch.py
-          python3 scripts/build_data.py
+          python3 scripts/build_data.py || { git checkout -- data; exit 1; }
 
       - name: Fetch GPU rental prices and exchange rates (never fail the run)
         run: |
@@ -48,11 +54,11 @@ jobs:
           python3 pipeline/fetch_fx.py       || echo "::warning::exchange-rate fetch failed; using the committed file"
 
       # both run at most once a day (they skip if today's file is already there)
-      - name: Fetch graphics-card prices in 17 countries and harness statistics (never fail the run)
+      - name: Fetch buy-now graphics-card prices and harness statistics (never fail the run)
         env:
           GITHUB_TOKEN: ${{ github.token }}   # raises the GitHub API rate limit for release dates and stars
         run: |
-          python3 pipeline/fetch_gpuprix.py    || echo "::warning::GPUPrix fetch failed; using the committed file"
+          python3 pipeline/fetch_retail.py     || echo "::warning::retail price fetch failed; using the committed file"
           # buy-now card prices (cheapest board in stock) into the hardware price history
           python3 pipeline/sync_card_prices.py || echo "::warning::card price sync failed"
           python3 pipeline/fetch_harnesses.py  || echo "::warning::harness fetch failed; using the committed file"
@@ -133,21 +139,22 @@ jobs:
       # the next good run closes it. The page shows its own banner once data is 24h old,
       # which also covers the case GitHub stops scheduling the workflow altogether.
       - name: Report a failed run
-        if: failure()
+        if: failure() || steps.models.outcome == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           n=$(gh issue list --repo "${{ github.repository }}" --state open --search "in:title Refresh job failing" --json number -q '.[0].number')
           if [ -n "$n" ]; then
-            gh issue comment "$n" --repo "${{ github.repository }}" --body "Failed again: $url"
+            # keep one line up to date instead of adding a comment four times a day
+            gh issue edit "$n" --repo "${{ github.repository }}" --body "Still failing. Latest run: $url. If only the model data failed, prices and harnesses keep updating. This issue closes itself on the next fully successful run."
           else
             gh issue create --repo "${{ github.repository }}" --title "Refresh job failing" \
-              --body "The scheduled refresh failed: $url. The site keeps serving the last good build; it shows a stale-data banner once that is 24 hours old. This issue closes itself on the next successful run."
+              --body "The scheduled refresh had a failure: $url. If only the model data failed, prices and harnesses keep updating; the page shows a stale-data banner once the model data is 24 hours old. This issue closes itself on the next fully successful run."
           fi
 
       - name: Close the failure issue once a run succeeds
-        if: success()
+        if: success() && steps.models.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -165,3 +172,14 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deploy
+
+  # the site is already published at this point; this only turns the run red (and so sends
+  # GitHub's failure e-mail) when the model data could not be refreshed
+  flag:
+    needs: [refresh, publish]
+    if: needs.refresh.outputs.models == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::Model data could not be refreshed; the rest of the site was. See the 'Refresh job failing' issue."
+          exit 1

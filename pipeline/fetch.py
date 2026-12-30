@@ -3,10 +3,11 @@
 Frontier-model data fetcher.
 
 Source A (preferred): Artificial Analysis Data API
-    GET https://artificialanalysis.ai/api/v2/data/llms/models
+    GET https://artificialanalysis.ai/api/v2/language/models/free?page=N   (200 models a page)
     header: x-api-key: $AA_API_KEY
-    Free tier, 1000 requests/day. Per their terms: keep the key server-side,
-    cache and reuse responses, and attribute the data.
+    Free tier, 100 requests per 24 hours (a run uses one per page, so about 3). Per their terms:
+    keep the key server-side, cache and reuse responses, and attribute the data.
+    (The older /api/v2/data/llms/models was retired on 4 Nov 2026 and answers 410 Gone.)
 
 Source B (fallback, no key): parse the model ledger embedded in
     https://artificialanalysis.ai/models   — same fields, but markup-dependent.
@@ -26,9 +27,11 @@ LOGS = ROOT / "data"
 for d in (SNAP, STATE, LOGS):
     d.mkdir(parents=True, exist_ok=True)
 
-API_URL = "https://artificialanalysis.ai/api/v2/data/llms/models"
+API_URL = "https://artificialanalysis.ai/api/v2/language/models/free"
 PAGE_URL = "https://artificialanalysis.ai/models"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
+
+INDEX_VERSION = None      # Intelligence Index version the scores belong to, as the API reports it (5.1 = v5.1)
 
 # labs we track on the page
 TRACKED = {
@@ -66,9 +69,16 @@ def http_get(url, headers=None, timeout=40):
 # NOTE: the API speaks snake_case and nests scores under "evaluations";
 # the page's embedded JSON-LD uses camelCase. They are NOT interchangeable.
 def fetch_api(key):
-    body = http_get(API_URL, {"User-Agent": UA, "Accept": "application/json", "x-api-key": key})
-    data = json.loads(body)
-    models = data.get("data", [])
+    global INDEX_VERSION
+    models, page = [], 1
+    while page <= 20:                                  # a stop, in case has_more never turns false
+        body = http_get(f"{API_URL}?page={page}", {"User-Agent": UA, "Accept": "application/json", "x-api-key": key})
+        data = json.loads(body)
+        models += data.get("data", [])
+        INDEX_VERSION = data.get("intelligence_index_version") or INDEX_VERSION
+        if not (data.get("pagination") or {}).get("has_more"):
+            break
+        page += 1
     out = []
     for m in models:
         creator = m.get("model_creator") or {}
@@ -122,7 +132,7 @@ def fetch_scrape():
 
 # ---------- diff ----------
 EFFORT_SUFFIX = re.compile(
-    r"\s*\((?:[^()]*(?:Low|Medium|High|Xhigh|Max|Minimal|Adaptive|Reasoning|Effort|Fallback|Default|Preview|Thinking)[^()]*)\)\s*$",
+    r"\s*\((?:[^()]*(?:Low|Medium|High|Xhigh|Max|Minimal|Adaptive|Reasoning|Effort|Fallback|Default|Preview|Thinking|Persistent)[^()]*)\)\s*$",
     re.I)
 
 def base_release(name):
@@ -193,7 +203,7 @@ def main():
         log(f"collapsed {before} variant rows to {len(rows)} releases")
 
     snap = {"fetched_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-            "source": src, "count": len(rows), "rows": rows}
+            "source": src, "index_version": INDEX_VERSION, "count": len(rows), "rows": rows}
     base_f = STATE / "baseline.json"
     prev = json.loads(base_f.read_text())["rows"] if base_f.exists() else []
     new, removed, changed = diff(prev, rows)

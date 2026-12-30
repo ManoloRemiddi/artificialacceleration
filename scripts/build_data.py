@@ -20,7 +20,7 @@ def pick_source():
         sys.exit("no baseline found — run pipeline/fetch.py first")
     return p
 
-EFFORT = re.compile(r"\s*\((?=[^()]*(?:effort|fallback|reasoning|default|preview|thinking|low|medium|high|xhigh|max|minimal))[^()]*\)\s*$", re.I)
+EFFORT = re.compile(r"\s*\((?=[^()]*(?:effort|fallback|reasoning|default|preview|thinking|low|medium|high|xhigh|max|minimal|persistent))[^()]*\)\s*$", re.I)
 def base(n):
     n = (n or "").strip()
     for _ in range(3):
@@ -59,22 +59,64 @@ def blended(r):
     pi, po = r.get("price_in") or 0, r.get("price_out") or 0
     return round((3 * pi + po) / 4, 4) if (pi > 0 or po > 0) else None
 
+ARCHIVE = R / "data" / "score_archive.json"
+
+def akey(r):
+    return f'{r["lab"]}|{norm(r["release"])}|{r.get("date")}'
+
+def score_versions(out, version):
+    """Attach every measured score to its row, by index version, and archive today's.
+
+    Artificial Analysis re-bases the Intelligence Index now and then (v4.3 to v5.0 on 27 Oct 2026)
+    and stops publishing scores for superseded models. Versions are not comparable: the same
+    model moved by anything from 3 to 26 points. So scores are kept per version and never
+    converted: r["ii"] is the current version, r["ii_old"] the long v4.3 history."""
+    arc = json.loads(ARCHIVE.read_text()) if ARCHIVE.exists() else {"history_version": None, "versions": {}}
+    ver = f"{version:g}" if version else None
+    if ver:
+        v = arc["versions"].setdefault(ver, {"label": f"v{ver}", "scores": {}})
+        for r in out:
+            if r.get("ii") is not None:
+                v["scores"][f'{r["lab"]}|{r["release"]}|{r.get("date")}'] = r["ii"]
+                v["last"] = date.today().isoformat()
+        ARCHIVE.write_text(json.dumps(arc, indent=0, ensure_ascii=False, sort_keys=True))
+    look = {}
+    for name, v in arc["versions"].items():
+        look[name] = {}
+        for k, s in v["scores"].items():
+            lab, rel, d = k.rsplit("|", 2) if k.count("|") > 2 else k.split("|")
+            look[name][f"{lab}|{norm(rel)}|{d}"] = s
+    for r in out:
+        r["scores"] = {name: tab[akey(r)] for name, tab in look.items() if akey(r) in tab}
+        if r.get("ii") is None and ver in r["scores"]:
+            r["ii"] = r["scores"][ver]              # superseded since, but scored on this version
+        r["ii_old"] = r["scores"].get(arc.get("history_version"))
+    hist = arc["versions"].get(arc.get("history_version") or "", {})
+    return {"version": ver, "label": f"v{ver}" if ver else None,
+            "old_version": arc.get("history_version"), "old_label": hist.get("label"), "old_last": hist.get("last")}
+
 def mark_notable(out):
-    """Set r["notable"] on rows sorted by date: curated names first, then the rule."""
+    """Set r["notable"] on rows sorted by date: curated names first, then the rule.
+    The rule compares a release with the lab's best so far on the newest index version
+    that scored it, never across versions."""
     listed = {L["id"]: {norm(n) for n in L.get("notable", [])} for L in LABS}
     vetoed = {L["id"]: {norm(n) for n in L.get("not_notable", [])} for L in LABS}
     best = {}
     for r in out:
-        lab, key, ii = r["lab"], norm(r["release"]), r.get("ii")
+        lab, key = r["lab"], norm(r["release"])
+        vs = r.get("scores") or {}
+        ver = max(vs, key=lambda v: [int(x) for x in v.split(".")]) if vs else None
+        ii = vs.get(ver)
+        top = best.setdefault(lab, {})
         if key in listed[lab]:
             r["notable"] = True
         elif (r.get("date") or "") > CURATED_THROUGH and key not in vetoed[lab]:
-            r["notable"] = (ii is not None and ii >= best.get(lab, ii) - AUTO_MARGIN
+            r["notable"] = (ii is not None and ii >= top.get(ver, ii) - AUTO_MARGIN
                             and not VARIANT.search(r["release"]))
         else:
             r["notable"] = False
-        if ii is not None:
-            best[lab] = max(best.get(lab, ii), ii)
+        for v, s in vs.items():
+            top[v] = max(top.get(v, s), s)
 
 def main():
     src = pick_source()
@@ -107,6 +149,13 @@ def main():
             best[k] = r
 
     out = sorted(best.values(), key=lambda r: (r.get("date") or "", r["lab"]))
+    # a lab that disappears is a renamed creator, not a lab that closed ("Z AI" became "Z.ai")
+    dest = R / "data" / "releases.json"
+    had = {r["lab"] for r in json.loads(dest.read_text())["rows"]} if dest.exists() else set()
+    lost = had - {r["lab"] for r in out}
+    if lost:
+        sys.exit(f"no releases left for {', '.join(sorted(lost))}: check aa_names in labs.json against the API's creator names")
+    index = score_versions(out, raw.get("index_version"))
     mark_notable(out)
     # gap since the same lab's previous release
     prev = {}
@@ -123,6 +172,7 @@ def main():
     payload = {
         "generated_utc": raw.get("fetched_utc"),
         "source": raw.get("source", "api"),
+        "index": index,
         "row_count": len(out),
         "rows": out,
     }
