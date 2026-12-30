@@ -1,5 +1,8 @@
 # How the site's data stays up to date
 
+**The weekly work that needs reading and judgement is described in [WEEKLY-UPDATE.md](WEEKLY-UPDATE.md):
+that is the document to hand to whoever, or whatever agent, does it.** This page is the overview.
+
 Three kinds of data, three ways of keeping them fresh. The rule throughout: anything a
 public source publishes as a number is fetched by script, never typed; anything that
 needs judgement (is this a harness? what does its licence allow?) is proposed by an agent
@@ -37,18 +40,18 @@ page says, and keeps one GitHub issue, "Harness watch", up to date with:
 
 The issue is a to-do list, not an automatic edit: nothing is added to the site without a review.
 
-## 2. Monthly, by an agent on the maintainer's machine (MiniMax, local fallback)
+## 2. Weekly, by an agent following WEEKLY-UPDATE.md; plus a monthly price check on the maintainer's machine
 
 | Data | Why it needs an agent | Output |
 |---|---|---|
 | Purchase prices of home-lab and datacenter hardware in five markets | no keyless source publishes them | a pull request with every price quoted from its page |
-| Harness facts (pricing, which models it works with, local-model support, telemetry, interfaces) | written on web pages, not in an API | a pull request that changes only facts it can quote, with the quote and the link. **Proposed, not built yet**: the first full check was done by hand-supervised research on 15 Oct 2026 (37 tools, every fact sourced) |
+| Harness facts (pricing, models, local models, telemetry, licence), new harnesses, new hardware, lab statements | written on web pages, not in an API | the weekly update: every change has a link, and `scripts/check_data.py` must pass before it is published |
 
 The price check runs on the systemd timer `aa-price-check.timer` (3rd of each month) and opens a pull
 request. Its November and December runs found nothing it could verify, because its main source had
 closed and it could not see price and stock inside shops' order forms; both were fixed on 30 Dec 2026,
 and the registry now lists shops that allow automated reading. US offers, mini PCs and harness facts
-still need a research pass like the ones of 15 Oct and 30 Dec 2026.
+are covered by the weekly update.
 
 ## 3. Editorial (a person decides)
 

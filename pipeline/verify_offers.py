@@ -4,13 +4,13 @@ build/hardware.json (and their pages into build/price_sources.json for the month
 
 Usage: python3 pipeline/verify_offers.py offers1.json [offers2.json ...]
 Each file: {"offers": [...], "unavailable": [...], "monitor_pages": [...]} as described in
-ops/price-research-brief.md. Run by the weekly research agent; safe to re-run on the same day
-(an offer already recorded for that product, market and date is not added twice).
+ops/WEEKLY-UPDATE.md, section 6. Run by the weekly agent; safe to re-run on the same day
+(only the cheapest verified offer per product, market and day is kept).
 
 An offer is accepted only if a fresh fetch shows: the price text (with that number and the
 currency), the stock text, an in-stock marker, and no out-of-stock / pre-order / used marker.
 Pages that need JavaScript are rendered in headless Chromium for the check."""
-import html, json, pathlib, re, shutil, subprocess, sys, tempfile
+import html, json, os, pathlib, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
@@ -20,7 +20,8 @@ sys.path.insert(0, str(REPO / "pipeline"))
 import price_agent as pa  # noqa: E402
 
 RENDER = HERE / "render.js"
-PLAYWRIGHT = "/home/manolo/jade-glade-v2/src/node_modules/playwright-core"   # optional: renders JavaScript-only shops
+# optional: renders JavaScript-only shops; set PLAYWRIGHT to another copy of playwright-core
+PLAYWRIGHT = os.environ.get("PLAYWRIGHT", "/home/manolo/jade-glade-v2/src/node_modules/playwright-core")
 RENDER.write_text("""const { chromium } = require('""" + PLAYWRIGHT + """');
 (async () => { const b = await chromium.launch({ executablePath: '/usr/bin/chromium', args: ['--no-sandbox'] });
   const p = await b.newPage({ userAgent: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36 artificialacceleration.com price check' });
@@ -159,6 +160,8 @@ def main():
                     "note": ("China's main shops can't be checked automatically: JD.com requires a login and Tmall forbids automated access"
                              if region == "CN" else short or ("the main shops could not be checked automatically" if unver
                                                               else "none of the shops checked has it in stock"))[:200]}
+    if files:
+        hw["checked"] = today                                  # shown on the page as "last checked"
     (REPO / "build" / "hardware.json").write_text(json.dumps(hw, indent=1, ensure_ascii=False) + "\n")
     (REPO / "build" / "price_sources.json").write_text(json.dumps(reg, indent=1, ensure_ascii=False) + "\n")
     for r in sorted(report, key=lambda x: (str(x[0]), str(x[1]))):

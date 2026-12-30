@@ -86,6 +86,8 @@ Applied from 2026 data-visualisation guidance:
 | `pipeline/fetch_fx.py` | weekly exchange rates (ECB via frankfurter.dev) → `data/fx.json` |
 | `pipeline/fetch_retail.py` | cheapest card in stock at one shop per country (Caseking, Overclockers UK, LDLC, Dospara, PLE), from the shops' own structured data → `data/gpu_world.json` |
 | `pipeline/sync_card_prices.py` | copies those into the price history for Germany, the UK and Japan |
+| `ops/WEEKLY-UPDATE.md` | the guide for the agent that does the weekly research and publishes it |
+| `scripts/check_data.py`, `scripts/check_pages.js` | the gate before publishing: data rules, and a click through every control |
 | `pipeline/verify_offers.py` | checks researched offers against the live pages (price, currency, in-stock words) before they are written |
 | `data/score_archive.json` | every Intelligence Index score ever fetched, per index version (never converted between versions) |
 | `build/worldmap.py`, `build/geo/` | Natural Earth 110m countries, Equal Earth projection, as SVG paths at build time |
