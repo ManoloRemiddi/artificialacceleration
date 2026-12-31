@@ -1,8 +1,8 @@
 {
- "fetched_utc": "2026-12-30T13:42:00.927443+00:00",
+ "fetched_utc": "2026-12-31T06:25:49.653189+00:00",
  "source": "api",
  "index_version": 5.1,
- "count": 569,
+ "count": 570,
  "rows": [
   {
    "creator": "Z.ai",
@@ -10047,6 +10047,24 @@
    "effort": null,
    "open": null,
    "variant": "Quasar 438B (Max, Based on GLM-5.2)"
+  },
+  {
+   "creator": "China Telecom AI",
+   "release": "Xing4.1-flash",
+   "slug": "xing4-1-flash",
+   "date": "2026-12-30",
+   "ii": 33,
+   "coding": null,
+   "hle": null,
+   "gpqa": null,
+   "swe": null,
+   "price_in": null,
+   "price_out": null,
+   "tps": null,
+   "estimated": false,
+   "effort": null,
+   "open": null,
+   "variant": "Xing4.1-flash"
   },
   {
    "creator": "KwaiKAT",
