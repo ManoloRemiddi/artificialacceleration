@@ -1,10 +1,10 @@
 // Click every control on the three built pages, on a desktop and a phone, in both themes.
 // Usage, after python3 build/build_page.py:   node scripts/check_pages.js
-// Needs playwright-core (set PLAYWRIGHT to its folder) and Chromium (set CHROMIUM). Exit 1 = problem.
-const { chromium } = require(process.env.PLAYWRIGHT || '/home/manolo/jade-glade-v2/src/node_modules/playwright-core');
-const base = 'file://' + require('path').resolve(__dirname, '..', 'site');
+// Needs playwright-core and Chrome, Chromium or Edge: see browser.js. Exit 1 = problem.
+const { launch } = require('./browser.js');
+const base = require('url').pathToFileURL(require('path').resolve(__dirname, '..', 'site')).href;
 let failed = 0;
-(async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox']});
+(async()=>{const b=await launch();
 const run=async(path,sels,w,theme)=>{const p=await b.newPage({viewport:{width:w,height:900}});const e=[];p.on('pageerror',x=>e.push(String(x)));p.on('console',m=>m.type()==='error'&&e.push(m.text()));
 await p.goto(base+path);await p.waitForTimeout(500);if(theme)await p.evaluate(()=>document.documentElement.dataset.theme='light');let n=0;
 for(const s of sels){const c=await p.evaluate(async s=>{let n=0;const k=document.querySelectorAll(s).length;for(let i=0;i<k;i++){const el=document.querySelectorAll(s)[i];if(el&&!el.closest('[hidden]')){el.click();n++;await new Promise(r=>setTimeout(r,25));}}return n;},s);n+=c;}

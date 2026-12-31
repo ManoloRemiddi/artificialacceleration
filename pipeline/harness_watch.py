@@ -12,8 +12,12 @@ the site: every item is for a person to review.
   candidates  apps in the OpenRouter top 50, agents on Terminal-Bench, and GitHub repositories
               tagged as agents with 15,000+ stars (lists and tutorials skipped), that are not on the list and not ignored
 """
-import json, pathlib, sys
+import json, locale, pathlib, subprocess, sys
 from datetime import date, timedelta
+
+if not sys.flags.utf8_mode and locale.getpreferredencoding(False).lower().replace("-", "") != "utf8":
+    # Windows: without this, Python reads and writes the euro and pound signs wrongly
+    sys.exit(subprocess.call([sys.executable, "-X", "utf8", *sys.argv]))
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LIST = ROOT / "build" / "harnesses.json"

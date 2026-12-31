@@ -114,13 +114,31 @@ These come from the owner or from mistakes made before. They have no exceptions.
 
 You need `git`, `gh` (logged in to GitHub with write access to the repository), `python3` (3.11 or
 newer, standard library only) and web access. For the page test you also need `node`,
-`playwright-core` and Chromium.
+`playwright-core` and Chrome, Chromium or Edge.
 
 **Work in a fresh clone, never in the owner's folder:**
 
 ```bash
 work=$(mktemp -d) && git clone -q https://github.com/ManoloRemiddi/artificialacceleration "$work/site" && cd "$work/site"
 ```
+
+**On Windows:**
+
+- Run the commands in this guide in Git Bash, not in PowerShell or cmd.
+- If `python3` does not start Python 3.11 or newer, use `python` or `py -3` wherever this guide says `python3`.
+- Make the work folder inside your own workspace instead of using `mktemp`, and write its path as
+  `C:/Users/...`: Python does not understand Git Bash paths such as `/tmp/...`.
+- Run `export PYTHONUTF8=1` in every new shell, before any Python command. Without it, signs such as € and £
+  can be damaged when a file is saved.
+
+**The browser for the page test** is found by itself. `playwright-core` goes next to the clone, not into it:
+
+```bash
+npm install --prefix "$work" playwright-core
+```
+
+If you have a copy of this guide from somewhere else (a chat, a skill, a memory), ignore it: only the file in
+the fresh clone is current.
 
 Keep your own notes and offer files in `$work`, outside the clone. Shell variables may not survive
 between your commands: write the real path down and use it.
@@ -135,10 +153,10 @@ can see what you did. Change values in place with a text editor, or use exactly 
 python3 - <<'EOF'
 import json
 path = "build/harnesses.json"
-data = json.load(open(path))
+data = json.load(open(path, encoding="utf-8"))
 entry = next(h for h in data["harnesses"] if h["id"] == "opencode")
 entry["facts"]["checked"] = "2027-01-04"
-open(path, "w").write(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
+open(path, "w", encoding="utf-8", newline="\n").write(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
 EOF
 git diff --stat
 ```
@@ -554,7 +572,7 @@ node scripts/check_pages.js
 
 - `check_data.py` must end with `safe to publish`. Fix every ERROR. Explain every WARN in the report.
 - `build_page.py` must finish without an error. It writes the pages to `site/`, which is not committed.
-- `check_pages.js` clicks through all pages and must end with `pages ok`. If you cannot install its tools,
+- `check_pages.js` clicks through all pages and must end with `pages ok`. If you cannot install its tools (section 4),
   open the three built pages in any browser you control, at desktop and phone width, and say so in the
   report.
 

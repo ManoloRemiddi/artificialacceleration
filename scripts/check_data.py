@@ -9,8 +9,12 @@ The check compares the working files with the last commit (HEAD): entries that w
 there are taken as they are, anything added or changed must meet the rules in
 ops/WEEKLY-UPDATE.md. ERROR = must be fixed. WARN = look again, and explain it in the report.
 """
-import json, pathlib, re, subprocess, sys
+import json, locale, pathlib, re, subprocess, sys
 from datetime import date, timedelta
+
+if not sys.flags.utf8_mode and locale.getpreferredencoding(False).lower().replace("-", "") != "utf8":
+    # Windows: without this, Python reads and writes the euro and pound signs wrongly
+    sys.exit(subprocess.call([sys.executable, "-X", "utf8", *sys.argv]))
 
 R = pathlib.Path(__file__).resolve().parent.parent
 TODAY = date.today()

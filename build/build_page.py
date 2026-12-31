@@ -8,9 +8,13 @@ Everything numeric (dates, scores, gaps, counts, charts, cadence bars) comes fro
 live dataset. build/notes.json only supplies optional human-written colour for a few
 releases; build/sections.py supplies the fixed editorial sections.
 """
-import json, pathlib, sys, html, re
+import json, locale, pathlib, subprocess, sys, html, re
 from datetime import date, timedelta
 from statistics import median, mean
+
+if not sys.flags.utf8_mode and locale.getpreferredencoding(False).lower().replace("-", "") != "utf8":
+    # Windows: without this, Python reads and writes the euro and pound signs wrongly
+    sys.exit(subprocess.call([sys.executable, "-X", "utf8", *sys.argv]))
 
 R = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(R / "build"))

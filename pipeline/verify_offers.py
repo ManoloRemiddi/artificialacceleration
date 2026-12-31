@@ -10,24 +10,19 @@ ops/WEEKLY-UPDATE.md, section 6. Run by the weekly agent; safe to re-run on the 
 An offer is accepted only if a fresh fetch shows: the price text (with that number and the
 currency), the stock text, an in-stock marker, and no out-of-stock / pre-order / used marker.
 Pages that need JavaScript are rendered in headless Chromium for the check."""
-import html, json, os, pathlib, re, shutil, subprocess, sys, tempfile
+import html, json, locale, pathlib, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
+if not sys.flags.utf8_mode and locale.getpreferredencoding(False).lower().replace("-", "") != "utf8":
+    # Windows: without this, Python reads and writes the euro and pound signs wrongly
+    sys.exit(subprocess.call([sys.executable, "-X", "utf8", *sys.argv]))
+
 REPO = pathlib.Path(__file__).resolve().parent.parent
-HERE = pathlib.Path(tempfile.gettempdir())
 sys.path.insert(0, str(REPO / "pipeline"))
 import price_agent as pa  # noqa: E402
 
-RENDER = HERE / "render.js"
-# optional: renders JavaScript-only shops; set PLAYWRIGHT to another copy of playwright-core
-PLAYWRIGHT = os.environ.get("PLAYWRIGHT", "/home/manolo/jade-glade-v2/src/node_modules/playwright-core")
-RENDER.write_text("""const { chromium } = require('""" + PLAYWRIGHT + """');
-(async () => { const b = await chromium.launch({ executablePath: '/usr/bin/chromium', args: ['--no-sandbox'] });
-  const p = await b.newPage({ userAgent: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36 artificialacceleration.com price check' });
-  try { await p.goto(process.argv[2], { timeout: 45000, waitUntil: 'domcontentloaded' }); await p.waitForTimeout(5000);
-        console.log(await p.evaluate(() => document.body.innerText)); } catch (e) { console.error(String(e)); }
-  await b.close(); })();""")
+RENDER = REPO / "scripts" / "render_page.js"     # optional: reads shops that need JavaScript
 
 
 def page(url, js):
@@ -36,10 +31,12 @@ def page(url, js):
         texts.append(pa.page_text(url))
     except Exception as e:
         texts.append("")
-    if (js or not texts[0]) and shutil.which("node") and pathlib.Path(PLAYWRIGHT).exists():
+    if (js or not texts[0]) and shutil.which("node"):
         try:
-            out = subprocess.run(["node", str(RENDER), url], capture_output=True, text=True, timeout=90).stdout
-            texts.append(out)
+            r = subprocess.run(["node", str(RENDER), url], capture_output=True, text=True, timeout=90)
+            texts.append(r.stdout)
+            if r.returncode:
+                print(f"note: could not open {url} in a browser: {r.stderr.strip()[:200]}", file=sys.stderr)
         except Exception:
             pass
     return texts
@@ -101,7 +98,7 @@ def main():
     if not files:
         sys.exit(__doc__)
     for f in files:
-        d = json.loads(f.read_text())
+        d = json.loads(f.read_text(encoding="utf-8-sig"))
         # check the pages side by side: a few at a time, they are mostly different shops
         with ThreadPoolExecutor(max_workers=6) as pool:
             todo = [o for o in d.get("offers", []) if o.get("url")]
@@ -143,10 +140,10 @@ def main():
             lst.append(o["url"])
     # unavailable markets: only where nothing verified was found
     for f in files:
-        for u in json.loads(f.read_text()).get("unavailable", []):
+        for u in json.loads(f.read_text(encoding="utf-8-sig")).get("unavailable", []):
             pid, region = u.get("product_id"), u.get("region")
             if pid in prods and region in hw["regions"] and (pid, region) not in best:
-                mb = [o for f2 in files for o in json.loads(f2.read_text()).get("offers", [])
+                mb = [o for f2 in files for o in json.loads(f2.read_text(encoding="utf-8-sig")).get("offers", [])
                       if o.get("product_id") == pid + "-mainboard-only" and o.get("region") == region]
                 if mb:
                     u = dict(u, evidence=(u.get("evidence") or "") + f" (the bare mainboard alone is in stock at {mb[0]['amount']:,} {mb[0]['currency']})")
