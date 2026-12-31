@@ -89,7 +89,7 @@ def rental_chart(series, slugs, title, aria):
     while m <= d1:
         if m >= d0 and m.month in (1, 4, 7, 10):
             o.append('<text class="axl" x="%.1f" y="%d" text-anchor="middle">%s</text>'
-                     % (x(m.isoformat()), H - 6, m.strftime("%b ’%y")))
+                     % (x(m.isoformat()), H - 6, "%s ’%s" % (m.strftime("%b"), m.strftime("%y"))))
         m = date(m.year + (m.month // 12), m.month % 12 + 1, 1)
     labels = []
     for s, ps in pts.items():
@@ -215,7 +215,7 @@ def checked_note(hw, as_of):
     """'Checked by hand on …', plus a visible flag once the hand-checked prices are overdue."""
     checked = date.fromisoformat(hw["checked"])
     age = (as_of - checked).days
-    txt = "Checked on %s." % checked.strftime("%-d %b %Y")
+    txt = "Checked on %d %s." % (checked.day, checked.strftime("%b %Y"))
     if age > RECHECK_DAYS:
         txt += ' <b class="due">Due for re-check: these purchase prices are %d days old.</b>' % age
     return txt

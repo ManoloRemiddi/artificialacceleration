@@ -170,7 +170,7 @@ def whos_due():
             % (cls, lab_var(L["id"]), mark_html(L["id"]), esc(L["short"]), last["page"], esc(last["release"]),
                ("today" if it["since"] == 0 else "1 day ago" if it["since"] == 1 else "%d days ago" % it["since"]),
                it["since"], it["med"], min(it["since"], scale) / scale * 100, it["med"] / scale * 100,
-               it["med"], status, it["eta"].strftime("%-d %b"), acc))
+               it["med"], status, "%d %s" % (it["eta"].day, it["eta"].strftime("%b")), acc))
     o.append('</div>')
     return "".join(o)
 
