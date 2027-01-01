@@ -163,7 +163,9 @@
  },
  "products": {
   "rtx-5090": {
-   "US": [],
+   "US": [
+    "https://www.cdw.com/product/p/8249559"
+   ],
    "EU": [
     "https://www.caseking.de/pc-komponenten/grafikkarten/nvidia/rtx-5000/geforce-rtx-5090",
     "https://www.caseking.de/zotac-gaming-geforce-rtx-5090-solid-oc-32768-mb-gddr7/GCZT-262.html"
@@ -531,11 +533,48 @@
   "rtx-spark-128": {
    "UK": [
     "https://www.scan.co.uk/products/msi-edgemesa-n-aiplus-silver-nvidia-rtx-spark-n1x-20-core-cpu-6144-core-gpu-128gb-unified-memory-4tb"
+   ],
+   "US": [
+    "https://www.cdw.com/product/msi-edgemesa-n-ai-xa-082us-ai-desktop-nvidia-rtx-spark-n1x-128gb-unifi/9321402"
+   ],
+   "JP": [
+    "https://www.sofmap.com/product_detail.aspx?sku=102460879",
+    "https://www.dospara.co.jp/contents/nvidia-rtx-spark.html"
    ]
   },
   "gmktec-evo-x5-pro-192": {
    "US": [
     "https://www.gmktec.com/products/gmktec-evo-x5-pro-amd-ryzen-ai-max-pro-495-ai-mini-pc"
+   ],
+   "EU": [
+    "https://de.gmktec.com/products/gmktec-evo-x5-pro-ai-max-495"
+   ],
+   "UK": [
+    "https://www.gmktec.uk/products/gmktec-evo-x5-pro-ai-max-pro-495-mini-pc"
+   ],
+   "JP": [
+    "https://jp.gmktec.com/products/gmktec-evo-x5-pro-amd-ryzen%E2%84%A2ai-max-pro-495-%E3%83%9F%E3%83%8Bpc"
+   ]
+  },
+  "gmktec-evo-x2-plus": {
+   "JP": [
+    "https://jp.gmktec.com/products/gmktec-evo-x2-amd-ryzen%E2%84%A2-ai-max-395-%E3%83%9F%E3%83%8Bpc"
+   ]
+  },
+  "rtx-spark-64": {
+   "UK": [
+    "https://www.scan.co.uk/products/msi-edgemesa-n-aiplus-silver-nvidia-rtx-spark-n1x-20-core-cpu-6144-core-gpu-64gb-unified-memory-1tb",
+    "https://www.scan.co.uk/shop/robotics/robotics-workstations/nvidia-rtx-spark-n1x-64gb-sff-desktop"
+   ]
+  },
+  "chuwi-unibox-ai495-pro": {
+   "US": [
+    "https://store.chuwi.com/products/unibox-ai495-pro"
+   ]
+  },
+  "chuwi-unibox-ai395": {
+   "US": [
+    "https://store.chuwi.com/products/unibox-ai395"
    ]
   }
  },

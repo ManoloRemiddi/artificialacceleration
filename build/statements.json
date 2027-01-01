@@ -40,5 +40,47 @@
     "short": "Anthropic delays its next model",
     "text": "Anthropic says it delayed training its next model by “at least six weeks”, to January, on safety grounds.",
     "src": "Dario Amodei / AP"
+  },
+  {
+    "d": "2026-12-03",
+    "lab": "deepseek",
+    "short": "DeepSeek: “red-line” limits on open releases",
+    "text": "DeepSeek sets out “red-line” conditions under which it would withhold its most advanced models from public download.",
+    "src": "Reuters via Gulf Times"
+  },
+  {
+    "d": "2026-12-04",
+    "lab": "anthropic",
+    "short": "Anthropic: measuring capabilities to pace the frontier",
+    "text": "Anthropic shares its pretraining loss curve and says it is “eager to collaborate on shared measures for pacing”, while warning that “we must avoid recursive self-improvement without human oversight”.",
+    "src": "Anthropic (Jared Kaplan)"
+  },
+  {
+    "d": "2026-12-14",
+    "lab": "openai",
+    "short": "OpenAI: criteria for when to slow or pause",
+    "text": "OpenAI says measurements of human understanding “should inform when further development must slow or pause” and that it will “work towards shared rules on pacing development”.",
+    "src": "OpenAI"
+  },
+  {
+    "d": "2026-12-21",
+    "lab": "anthropic",
+    "short": "Anthropic: speed-limit pilot completed",
+    "text": "Anthropic says its 14-day waiting period on a new frontier model is complete: “the waiting period met its core goals”.",
+    "src": "Anthropic"
+  },
+  {
+    "d": "2026-12-22",
+    "lab": "openai",
+    "short": "OpenAI: at least 41 training pauses disclosed",
+    "text": "OpenAI discloses it “documented at least 41 pauses in model output” from September through November and that every research job involving inference “must be covered by an approved safety case before it can run” — “a significant cost to the speed of our research”.",
+    "src": "OpenAI"
+  },
+  {
+    "d": "2026-12-23",
+    "lab": "openai",
+    "short": "Altman: OpenAI “substantially slowed” capability gains",
+    "text": "Proposing a federal AI agency, Sam Altman writes that OpenAI has “substantially slowed the rate of our capability improvement” to focus on safety, and that the agency should “place limits on how smart AI can be relative to people”.",
+    "src": "Sam Altman (X) / The Guardian"
   }
 ]

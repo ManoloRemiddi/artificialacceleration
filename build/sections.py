@@ -25,7 +25,7 @@ EVIDENCE = [
     "12 September 2026 · TechCrunch"),
  ], foot="Grok 4.7 landed on 21 September, 40 days after 4.6."),
  dict(colour="meta", title="The labs that said nothing", paras=[
-   "We found no statement about slowing down from Meta, DeepSeek, Alibaba, Moonshot or Z.ai.",
+   "We found no statement about slowing down from Meta, Alibaba, Moonshot or Z.ai.",
    "The talk of pacing comes from the labs at or near the top of the index. The ones behind them have not joined it.",
  ]),
  dict(colour="qwen", title="__GAP_TITLE__", paras=["__GAP_1__", "__GAP_2__"]),      # computed at build time from the scores
