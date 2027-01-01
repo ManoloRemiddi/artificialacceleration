@@ -330,7 +330,7 @@
 },
 "5.1": {
 "label": "v5.1",
-"last": "2026-12-31",
+"last": "2027-01-01",
 "scores": {
 "anthropic|Claude Fable 5.2|2026-11-09": 62,
 "anthropic|Claude Haiku 5.5|2026-10-07": 34,
@@ -359,7 +359,8 @@
 "openai|GPT-6.3 Astra|2026-12-11": 61,
 "qwen|Qwen4 35B A3B|2026-12-04": 24,
 "qwen|Qwen4 Max|2026-11-16": 39,
-"xai|Grok 4.7|2026-09-21": 34
+"xai|Grok 4.7|2026-09-21": 34,
+"xai|Grok 5|2026-12-31": 60
 }
 }
 }

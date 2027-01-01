@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-31T19:52:24.456797+00:00",
+ "generated_utc": "2027-01-01T19:01:09.427605+00:00",
  "source": "api",
  "index": {
   "version": "5.1",
@@ -8,7 +8,7 @@
   "old_label": "v4.3",
   "old_last": "2026-10-27"
  },
- "row_count": 307,
+ "row_count": 308,
  "rows": [
   {
    "creator": "OpenAI",
@@ -549,7 +549,7 @@
    "gap": 0
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok-1",
    "slug": "grok-1",
    "date": "2024-03-17",
@@ -1008,7 +1008,7 @@
    "gap": 19
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok Beta",
    "slug": "grok-beta",
    "date": "2024-08-13",
@@ -1656,7 +1656,7 @@
    "gap": 69
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 2 (Dec '24)",
    "slug": "grok-2-1212",
    "date": "2024-12-12",
@@ -2138,7 +2138,7 @@
    "gap": 15
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 3",
    "slug": "grok-3",
    "date": "2025-02-19",
@@ -2165,7 +2165,7 @@
    "gap": 69
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 3 Reasoning Beta",
    "slug": "grok-3-reasoning",
    "date": "2025-02-19",
@@ -2192,7 +2192,7 @@
    "gap": 0
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 3 mini Reasoning",
    "slug": "grok-3-mini-reasoning",
    "date": "2025-02-19",
@@ -3299,7 +3299,7 @@
    "gap": 0
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 4",
    "slug": "grok-4",
    "date": "2025-07-10",
@@ -3893,7 +3893,7 @@
    "gap": 84
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok Code Fast 1",
    "slug": "grok-code-fast-1",
    "date": "2025-08-28",
@@ -4028,7 +4028,7 @@
    "gap": 0
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 4 Fast",
    "slug": "grok-4-fast",
    "date": "2025-09-19",
@@ -4812,7 +4812,7 @@
    "gap": 54
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 4.1 Fast",
    "slug": "grok-4-1-fast-reasoning",
    "date": "2025-11-19",
@@ -5619,7 +5619,7 @@
    "gap": 0
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 4.20 0309",
    "slug": "grok-4-20-0309",
    "date": "2026-03-10",
@@ -5970,7 +5970,7 @@
    "gap": 6
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 4.20 0309 v2",
    "slug": "grok-4-20-non-reasoning",
    "date": "2026-04-07",
@@ -6265,7 +6265,7 @@
    "gap": 0
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 4.3",
    "slug": "grok-4-3-medium",
    "date": "2026-04-30",
@@ -6562,7 +6562,7 @@
    "gap": 70
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok Build 0.1 0616",
    "slug": "grok-build-0-1-06-16",
    "date": "2026-06-16",
@@ -6643,7 +6643,7 @@
    "gap": 21
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 4.5",
    "slug": "grok-4-5",
    "date": "2026-07-08",
@@ -7027,7 +7027,7 @@
    "gap": 9
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 4.6",
    "slug": "grok-4-6-medium",
    "date": "2026-08-12",
@@ -7416,7 +7416,7 @@
    "gap": 20
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 4.7",
    "slug": "grok-4-7-high",
    "date": "2026-09-21",
@@ -8324,6 +8324,33 @@
    "ii_old": null,
    "notable": true,
    "gap": 59
+  },
+  {
+   "creator": "SpaceX",
+   "release": "Grok 5",
+   "slug": "grok-5-high",
+   "date": "2026-12-31",
+   "ii": 60,
+   "coding": null,
+   "hle": null,
+   "gpqa": null,
+   "swe": null,
+   "price_in": 2,
+   "price_out": 6,
+   "tps": null,
+   "estimated": false,
+   "effort": null,
+   "open": false,
+   "variant": "Grok 5",
+   "lab": "xai",
+   "region": "US",
+   "price": 3.0,
+   "scores": {
+    "5.1": 60
+   },
+   "ii_old": null,
+   "notable": true,
+   "gap": 101
   }
  ]
 }

@@ -1,8 +1,8 @@
 {
- "fetched_utc": "2026-12-31T19:52:24.456797+00:00",
+ "fetched_utc": "2027-01-01T19:01:09.427605+00:00",
  "source": "api",
  "index_version": 5.1,
- "count": 570,
+ "count": 571,
  "rows": [
   {
    "creator": "Z.ai",
@@ -383,7 +383,7 @@
    "variant": "Gemma 3 270M"
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 4.20 0309",
    "slug": "grok-4-20-0309",
    "date": "2026-03-10",
@@ -815,7 +815,7 @@
    "variant": "Qwen3 Omni 30B A3B Instruct"
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok Build 0.1 0616",
    "slug": "grok-build-0-1-06-16",
    "date": "2026-06-16",
@@ -1895,7 +1895,7 @@
    "variant": "Claude Haiku 5.5 (Max)"
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 4.7",
    "slug": "grok-4-7-high",
    "date": "2026-09-21",
@@ -2003,7 +2003,7 @@
    "variant": "MiMo-V2.5"
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 4.1 Fast",
    "slug": "grok-4-1-fast-reasoning",
    "date": "2025-11-19",
@@ -2057,7 +2057,7 @@
    "variant": "NVIDIA Nemotron 3 Nano 30B A3B (Non-reasoning)"
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 3",
    "slug": "grok-3",
    "date": "2025-02-19",
@@ -2165,7 +2165,7 @@
    "variant": "Claude Opus 4.5 (Reasoning)"
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 4.6",
    "slug": "grok-4-6-medium",
    "date": "2026-08-12",
@@ -2327,7 +2327,7 @@
    "variant": "GPT-6.2 Sol (Max)"
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 2 (Dec '24)",
    "slug": "grok-2-1212",
    "date": "2024-12-12",
@@ -2633,7 +2633,7 @@
    "variant": "Gemini Helium (Xhigh)"
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 4 Fast",
    "slug": "grok-4-fast",
    "date": "2025-09-19",
@@ -4019,7 +4019,7 @@
    "variant": "MiniMax-M2.7"
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok-1",
    "slug": "grok-1",
    "date": "2024-03-17",
@@ -4937,7 +4937,7 @@
    "variant": "Qwen3.8 Max"
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 4.3",
    "slug": "grok-4-3-medium",
    "date": "2026-04-30",
@@ -4955,7 +4955,7 @@
    "variant": "Grok 4.3 (Medium)"
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 4",
    "slug": "grok-4",
    "date": "2025-07-10",
@@ -5207,7 +5207,7 @@
    "variant": "MiniCPM5-2B"
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 4.20 0309 v2",
    "slug": "grok-4-20-non-reasoning",
    "date": "2026-04-07",
@@ -6071,7 +6071,7 @@
    "variant": "Jamba 1.7 Large"
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 4.5",
    "slug": "grok-4-5",
    "date": "2026-07-08",
@@ -6177,6 +6177,24 @@
    "effort": null,
    "open": null,
    "variant": "Gemini 2.0 Flash-Lite (Feb '25)"
+  },
+  {
+   "creator": "SpaceX",
+   "release": "Grok 5",
+   "slug": "grok-5-high",
+   "date": "2026-12-31",
+   "ii": 60,
+   "coding": null,
+   "hle": null,
+   "gpqa": null,
+   "swe": null,
+   "price_in": 2,
+   "price_out": 6,
+   "tps": null,
+   "estimated": false,
+   "effort": null,
+   "open": null,
+   "variant": "Grok 5 (High)"
   },
   {
    "creator": "depthfirst",
@@ -7403,7 +7421,7 @@
    "variant": "Phi-4 Mini Instruct"
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok Beta",
    "slug": "grok-beta",
    "date": "2024-08-13",
@@ -7421,7 +7439,7 @@
    "variant": "Grok Beta"
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok Code Fast 1",
    "slug": "grok-code-fast-1",
    "date": "2025-08-28",
@@ -9797,7 +9815,7 @@
    "variant": "Muse Spark"
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 3 Reasoning Beta",
    "slug": "grok-3-reasoning",
    "date": "2025-02-19",
@@ -10050,7 +10068,7 @@
   },
   {
    "creator": "China Telecom AI",
-   "release": "Xing4.1-flash",
+   "release": "Xing4.1-Flash",
    "slug": "xing4-1-flash",
    "date": "2026-12-30",
    "ii": 33,
@@ -10064,7 +10082,7 @@
    "estimated": false,
    "effort": null,
    "open": null,
-   "variant": "Xing4.1-flash"
+   "variant": "Xing4.1-Flash"
   },
   {
    "creator": "KwaiKAT",
@@ -10229,7 +10247,7 @@
    "variant": "Qwen4 Max"
   },
   {
-   "creator": "SpaceXAI",
+   "creator": "SpaceX",
    "release": "Grok 3 mini Reasoning",
    "slug": "grok-3-mini-reasoning",
    "date": "2025-02-19",
