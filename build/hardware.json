@@ -2579,6 +2579,17 @@
      "stock": "in",
      "src": "https://www.ark-pc.co.jp/i/20107857/",
      "quote": "179,790円"
+    },
+    {
+     "date": "2027-01-01",
+     "region": "UK",
+     "currency": "GBP",
+     "amount": 899.99,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Overclockers UK)",
+     "stock": "in",
+     "src": "https://www.overclockers.co.uk/pc-components/graphics-cards/amd-graphics-cards",
+     "quote": "Asus Radeon RX 9070 XT Prime OC 16GB GDDR6 PCI-Express Graphics Card: 900 GBP, In stock (22 of 22 boards in stock)"
     }
    ],
    "unavailable": {
