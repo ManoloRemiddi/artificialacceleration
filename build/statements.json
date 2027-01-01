@@ -40,5 +40,26 @@
     "short": "Anthropic delays its next model",
     "text": "Anthropic says it delayed training its next model by “at least six weeks”, to January, on safety grounds.",
     "src": "Dario Amodei / AP"
+  },
+  {
+    "d": "2026-12-21",
+    "lab": "anthropic",
+    "short": "Anthropic: speed-limit pilot completed",
+    "text": "Anthropic says its 14-day waiting period on a new frontier model is complete: “the waiting period met its core goals”.",
+    "src": "Anthropic"
+  },
+  {
+    "d": "2026-12-22",
+    "lab": "openai",
+    "short": "OpenAI: agent-fleet research paused for six weeks",
+    "text": "OpenAI discloses that it paused all further research using agent fleets of one of its models from September 10 to October 20 — “nearly six weeks” — pending an approved safety case, and that rolling out safety cases “came at a significant cost to the speed of our research”.",
+    "src": "OpenAI"
+  },
+  {
+    "d": "2026-12-23",
+    "lab": "openai",
+    "short": "Altman: OpenAI “substantially slowed” capability gains",
+    "text": "Proposing a federal AI agency, Sam Altman writes that OpenAI has “substantially slowed the rate of our capability improvement to focus on safety and security” on its own initiative, and that the agency should place limits on “how smart AI can be relative to people to ensure that people stay in control of the future.”",
+    "src": "Sam Altman (X) / The Guardian"
   }
 ]

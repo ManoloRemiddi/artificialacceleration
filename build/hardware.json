@@ -1,7 +1,7 @@
 {
  "_about": "Hardware the tracker follows. products: home-lab / workstation machines with dated price points per market; accelerators: datacenter parts across vendors and countries with dated purchase estimates. Every number carries a source. Rental prices are automatic (pipeline/fetch_hardware.py); exchange rates too (pipeline/fetch_fx.py). The monthly price agent (pipeline/price_agent.py) appends new dated points; nothing is overwritten, so the history grows.",
  "version": 2,
- "checked": "2026-12-30",
+ "checked": "2027-01-01",
  "regions": {
   "US": {
    "label": "United States",
@@ -241,7 +241,33 @@
      "src": "https://gpuprix.com/germany/gpus/geforce-rtx-3090",
      "quote": "ASUS TUF Gaming GeForce RTX 3090 TUF Gaming: 2,606 EUR, In stock (3 of 9 boards in stock)"
     }
-   ]
+   ],
+   "unavailable": {
+    "US": {
+     "date": "2027-01-01",
+     "src": "https://cdw.com/product/pny-geforce-rtx-3090-graphic-card/8077895",
+     "kind": "unverifiable",
+     "note": "no buy-now price could be verified at the shops checked"
+    },
+    "EU": {
+     "date": "2027-01-01",
+     "src": "https://www.alternate.de/listing.xhtml?q=RTX+3090",
+     "kind": "out",
+     "note": "no new 3090 board at the German shops checked"
+    },
+    "UK": {
+     "date": "2027-01-01",
+     "src": "https://www.overclockers.co.uk/search?q=RTX+3090",
+     "kind": "unverifiable",
+     "note": "Scan's search could not be read automatically; no cards at Overclockers or Box"
+    },
+    "JP": {
+     "date": "2027-01-01",
+     "src": "https://www.dospara.co.jp/products/all-item?q=RTX3090",
+     "kind": "out",
+     "note": "no results at the Japanese shops checked"
+    }
+   }
   },
   {
    "id": "rtx-4090",
@@ -405,7 +431,33 @@
      "src": "https://gpuprix.com/uk/gpus/geforce-rtx-4090",
      "quote": "ASUS ROG Strix White GeForce RTX 4090 ROG Strix: 6,168 GBP, In stock (2 of 9 boards in stock)"
     }
-   ]
+   ],
+   "unavailable": {
+    "US": {
+     "date": "2027-01-01",
+     "src": "https://cdw.com/product/nvidia-geforce-rtx-4090-graphics-card-nvidia-geforce-rtx-4090-24-gb/7508747",
+     "kind": "unverifiable",
+     "note": "no buy-now price could be verified at the shops checked"
+    },
+    "EU": {
+     "date": "2027-01-01",
+     "src": "https://www.alternate.de/listing.xhtml?q=RTX+4090",
+     "kind": "out",
+     "note": "no new 4090 board at the German shops checked"
+    },
+    "UK": {
+     "date": "2027-01-01",
+     "src": "https://www.scan.co.uk/search?q=RTX+4090",
+     "kind": "unverifiable",
+     "note": "Scan's search could not be read automatically; the other shops were not checked for the 4090 this week"
+    },
+    "JP": {
+     "date": "2027-01-01",
+     "src": "https://www.dospara.co.jp/products/all-item?q=RTX4090",
+     "kind": "out",
+     "note": "only a used 4090 at Dospara; no new board found in Japan"
+    }
+   }
   },
   {
    "id": "rtx-5090",
@@ -858,6 +910,12 @@
      "src": "https://detail.zol.com.cn/2162/2161602/price.shtml",
      "kind": "unverifiable",
      "note": "China's main shops can't be checked automatically: JD.com requires a login and Tmall forbids automated access"
+    },
+    "US": {
+     "date": "2027-01-01",
+     "src": "https://www.cdw.com/product/p/8249559",
+     "kind": "out",
+     "note": "CDW listings were backorder or estimated-in-stock, not buy-now"
     }
    }
   },
@@ -2687,6 +2745,17 @@
      "stock": "in",
      "src": "https://jp.gmktec.com/products/gmktec-evo-x2-amd-ryzen%E2%84%A2-ai-max-395-mini-pc?variant=48034799845428",
      "quote": "通常価格 ¥566,999 JPY"
+    },
+    {
+     "date": "2027-01-01",
+     "region": "EU",
+     "currency": "EUR",
+     "amount": 3449.99,
+     "tax": "incl",
+     "basis": "cheapest new in stock (GMKtec official EU store (de.gmktec.com))",
+     "stock": "in",
+     "src": "https://de.gmktec.com/products/gmktec-evo-x2-amd-ryzen%E2%84%A2-ai-max-395-mini-pc-1?variant=53775601270968",
+     "quote": "€3.449,99"
     }
    ],
    "unavailable": {
@@ -2695,6 +2764,18 @@
      "src": "https://www.gmktec.cn/",
      "kind": "unverifiable",
      "note": "China's main shops can't be checked automatically: JD.com requires a login and Tmall forbids automated access"
+    },
+    "US": {
+     "date": "2027-01-01",
+     "src": "https://www.gmktec.com/products/amd-ryzen%E2%84%A2-ai-max-395-evo-x2-ai-mini-pc",
+     "kind": "unverifiable",
+     "note": "the variant price is in the product data, not in readable page text"
+    },
+    "UK": {
+     "date": "2027-01-01",
+     "src": "https://www.gmktec.uk/products/gmktec-evo-x2-amd-ryzen%E2%84%A2-ai-max-395-ai-mini-pc",
+     "kind": "unverifiable",
+     "note": "the variant price is in the product data, not in readable page text"
     }
    }
   },
@@ -4159,10 +4240,35 @@
      "stock": "in",
      "src": "https://www.scan.co.uk/products/msi-edgemesa-n-aiplus-silver-nvidia-rtx-spark-n1x-20-core-cpu-6144-core-gpu-128gb-unified-memory-4tb",
      "quote": "£8,399.99 Get it Tomorrow"
+    },
+    {
+     "date": "2027-01-01",
+     "region": "US",
+     "currency": "USD",
+     "amount": 7683.99,
+     "tax": "excl",
+     "basis": "cheapest new in stock (CDW)",
+     "stock": "in",
+     "src": "https://www.cdw.com/product/msi-edgemesa-n-ai-xa-082us-ai-desktop-nvidia-rtx-spark-n1x-128gb-unifi/9321402",
+     "quote": "$7,683.99"
     }
    ],
    "bw_gbps": 300,
-   "note": "Windows desktops with NVIDIA's N1X chip, from ASUS and MSI; the launch price is MSI's"
+   "note": "Windows desktops with NVIDIA's N1X chip, from ASUS and MSI; the launch price is MSI's",
+   "unavailable": {
+    "EU": {
+     "date": "2027-01-01",
+     "src": "https://www.alternate.de/listing.xhtml?q=RTX+Spark",
+     "kind": "unverifiable",
+     "note": "the shops list the machines but prices load via JavaScript"
+    },
+    "JP": {
+     "date": "2027-01-01",
+     "src": "https://www.sofmap.com/product_detail.aspx?sku=102460879",
+     "kind": "unverifiable",
+     "note": "Japanese shops list the price but no readable stock line"
+    }
+   }
   },
   {
    "name": "NVIDIA RTX Spark desktop (64 GB)",
@@ -4181,10 +4287,41 @@
      "tax": "excl",
      "basis": "launch price",
      "src": "https://thenextweb.com/news/nvidia-rtx-spark-compact-desktops-asus-dell-msi-local-ai"
+    },
+    {
+     "date": "2027-01-01",
+     "region": "UK",
+     "currency": "GBP",
+     "amount": 4499.98,
+     "tax": "incl",
+     "basis": "cheapest new in stock (Scan)",
+     "stock": "in",
+     "src": "https://www.scan.co.uk/products/msi-edgemesa-n-aiplus-silver-nvidia-rtx-spark-n1x-20-core-cpu-6144-core-gpu-64gb-unified-memory-1tb",
+     "quote": "£4,499.98"
     }
    ],
    "bw_gbps": 300,
-   "note": "Windows desktops with NVIDIA's N1X chip, from ASUS and MSI; the launch price is MSI's"
+   "note": "Windows desktops with NVIDIA's N1X chip, from ASUS and MSI; the launch price is MSI's",
+   "unavailable": {
+    "US": {
+     "date": "2027-01-01",
+     "src": "https://www.cdw.com/product/msi-edgemesa-n-ai-xa-082us-ai-desktop-nvidia-rtx-spark-n1x-128gb-unifi/9321402",
+     "kind": "out",
+     "note": "no 64 GB configuration found at the shops checked"
+    },
+    "EU": {
+     "date": "2027-01-01",
+     "src": "https://www.alternate.de/listing.xhtml?q=RTX+Spark",
+     "kind": "unverifiable",
+     "note": "the shops list the machines but prices load via JavaScript"
+    },
+    "JP": {
+     "date": "2027-01-01",
+     "src": "https://www.dospara.co.jp/contents/nvidia-rtx-spark.html",
+     "kind": "unverifiable",
+     "note": "Dospara lists the price but no readable stock line"
+    }
+   }
   },
   {
    "name": "Mac Studio M5 Ultra (512 GB)",
@@ -4236,6 +4373,114 @@
      "stock": "in",
      "src": "https://www.gmktec.com/products/gmktec-evo-x5-pro-amd-ryzen-ai-max-pro-495-ai-mini-pc",
      "quote": "$6,799"
+    },
+    {
+     "date": "2027-01-01",
+     "region": "EU",
+     "currency": "EUR",
+     "amount": 6599.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (GMKtec official EU store (de.gmktec.com))",
+     "stock": "in",
+     "src": "https://de.gmktec.com/products/gmktec-evo-x5-pro-ai-max-495",
+     "quote": "€6.599,00"
+    }
+   ],
+   "unavailable": {
+    "JP": {
+     "date": "2027-01-01",
+     "src": "https://jp.gmktec.com/products/gmktec-evo-x5-pro-amd-ryzen%E2%84%A2ai-max-pro-495-%E3%83%9F%E3%83%8Bpc",
+     "kind": "unverifiable",
+     "note": "GMKtec Japan lists the price but no explicit stock line"
+    },
+    "UK": {
+     "date": "2027-01-01",
+     "src": "https://www.gmktec.uk/products/gmktec-evo-x5-pro-ai-max-pro-495-mini-pc",
+     "kind": "unverifiable",
+     "note": "the store's UK price excludes VAT, so it does not count as a UK buy-now price"
+    }
+   }
+  },
+  {
+   "id": "chuwi-unibox-ai495-pro",
+   "name": "CHUWI UniBox AI495 Pro (Ryzen AI Max+ PRO 495, 192 GB)",
+   "vendor": "AMD",
+   "segment": "home",
+   "kind": "desktop AI box",
+   "mem_gb": 192,
+   "bw_gbps": 273,
+   "launch": "2026-12",
+   "note": "CHUWI's own store lists 192 GB LPDDR5X-8533 unified memory, up to 160 GB allocatable as VRAM; the launch price is a discount off the regular $8,199.00",
+   "prices": [
+    {
+     "date": "2026-12-23",
+     "region": "US",
+     "currency": "USD",
+     "amount": 6999,
+     "tax": "excl",
+     "basis": "launch price",
+     "src": "https://finance.sina.com.cn/roll/2026-12-25/doc-inkfiztf7017664.shtml"
+    }
+   ],
+   "unavailable": {
+    "US": {
+     "date": "2027-01-01",
+     "src": "https://store.chuwi.com/products/unibox-ai495-pro",
+     "kind": "unverifiable",
+     "note": "CHUWI's store price is in the product data, not in readable page text"
+    }
+   }
+  },
+  {
+   "id": "chuwi-unibox-ai395",
+   "name": "CHUWI UniBox AI395 (Ryzen AI Max+ 395, 128 GB)",
+   "vendor": "AMD",
+   "segment": "home",
+   "kind": "desktop AI box",
+   "mem_gb": 128,
+   "bw_gbps": 256,
+   "launch": "2026-12",
+   "note": "CHUWI's own store lists 128 GB LPDDR5X-8000 unified memory, up to 96 GB allocatable as VRAM; the launch price is a discount off the regular $4,499.00",
+   "prices": [
+    {
+     "date": "2026-12-23",
+     "region": "US",
+     "currency": "USD",
+     "amount": 3799,
+     "tax": "excl",
+     "basis": "launch price",
+     "src": "https://finance.sina.com.cn/roll/2026-12-25/doc-inkfiztf7017664.shtml"
+    }
+   ],
+   "unavailable": {
+    "US": {
+     "date": "2027-01-01",
+     "src": "https://store.chuwi.com/products/unibox-ai395",
+     "kind": "unverifiable",
+     "note": "CHUWI's store price is in the product data, not in readable page text"
+    }
+   }
+  },
+  {
+   "id": "gmktec-evo-x2-plus",
+   "name": "GMKtec EVO-X2 Plus (Ryzen AI Max+ 495, 128 GB)",
+   "vendor": "AMD",
+   "segment": "home",
+   "kind": "desktop AI box",
+   "mem_gb": 128,
+   "launch": "2026-12",
+   "note": "The GMKtec Japan store names the chip 'Ryzen AI Max+ 495'; distinct from the EVO-X2 (AI Max+ 395)",
+   "prices": [
+    {
+     "date": "2027-01-01",
+     "region": "JP",
+     "currency": "JPY",
+     "amount": 639999.0,
+     "tax": "incl",
+     "basis": "cheapest new in stock (GMKtec official Japan store (jp.gmktec.com))",
+     "stock": "in",
+     "src": "https://jp.gmktec.com/products/gmktec-evo-x2-amd-ryzen%E2%84%A2-ai-max-395-%E3%83%9F%E3%83%8Bpc",
+     "quote": "¥639,999"
     }
    ]
   }
@@ -5057,6 +5302,26 @@
    "bw_gbps": 1600,
    "fp8_tflops": 1000,
    "notes": "Adds FP8; vendor-claimed specs. No card price published; Moore Threads' revenue rose 147% in H1 2026."
+  },
+  {
+   "id": "moorethreads-mtt-s6000",
+   "buy": [],
+   "rent": [],
+   "name": "Moore Threads MTT S6000",
+   "vendor": "Moore Threads",
+   "country": "CN",
+   "segment": "datacenter",
+   "notes": "Announced 29 Dec 2026 at the MUSA Developer Conference; flagship successor to the MTT S5000 for cloud large-model training and inference, with a claimed three times the S5000's AI computing power. The company's 29 Dec filing says the new products are still in customer technical discussions with no sales revenue yet — announced, not shipping. No card price published."
+  },
+  {
+   "id": "moorethreads-mtt-t1000",
+   "buy": [],
+   "rent": [],
+   "name": "Moore Threads MTT T1000",
+   "vendor": "Moore Threads",
+   "country": "CN",
+   "segment": "datacenter",
+   "notes": "Announced 29 Dec 2026 at the MUSA Developer Conference; PCIe datacenter inference GPU for large language models, computer vision and video generation; reports describe a C32 supernode of 32 cards (28 PFLOPS, 6 TB unified memory). The company's filing says no sales revenue yet — announced, not shipping. Memory and bandwidth not confirmed in the filing."
   },
   {
    "id": "trainium3",

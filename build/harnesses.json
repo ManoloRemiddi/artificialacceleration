@@ -55,7 +55,7 @@
      "launch uses first npm publish (0.2.6, 2025-02-24, research preview); GA came later (May 2025) — pick which date the site means by 'launch'.",
      "Metrics telemetry is on by default only for the direct Claude API; off by default on Bedrock/Vertex/Foundry."
     ],
-    "checked": "2026-10-15",
+    "checked": "2027-01-01",
     "fact_checked": {
      "pricing": "2026-12-30"
     }
@@ -124,7 +124,7 @@
      "developers.openai.com/codex docs now 308-redirect to learn.chatgpt.com/docs; website field may need updating.",
      "Telemetry: anonymous usage/health metrics on by default, disabled with [analytics] enabled=false; OTel export is opt-in."
     ],
-    "checked": "2026-10-15"
+    "checked": "2027-01-01"
    },
    "status": "active"
   },
@@ -135,9 +135,9 @@
    "open_source": false,
    "launch": "2023-03",
    "repo": "cursor/cursor",
-   "pricing": "Free tier; Plus $8/mo (Grok and Composer models only); Premium $30, Super $100, Ultra $200/mo; Teams and Enterprise; third-party models billed at API list price from prepaid credit",
+   "pricing": "Free tier; Plus $8/mo; Premium $30, Super $100, Ultra $200/mo; Teams and Enterprise; plans include generous usage of Grok models, third-party models are billed separately at API list prices",
    "kind": "coding",
-   "notes": "SpaceX completed its acquisition of Cursor in August 2026, and on 2026-11-30 Cursor was renamed Grok Build: it is now the desktop app alongside the Grok Build terminal UI, which runs Cursor's agent harness. Only Grok and Composer models are in the included usage; third-party models are billed at API list price on Premium and above. The public cursor/cursor repo holds no source.",
+   "notes": "SpaceX completed its acquisition of Cursor in August 2026, and on 2026-11-30 Cursor was renamed Grok Build: it is now the desktop app alongside the Grok Build terminal UI, which runs Cursor's agent harness. Plans include generous usage of Grok models; third-party models remain available in Grok Build and are billed separately at API list prices. The public cursor/cursor repo holds no source.",
    "aka": [
     "Cursor",
     "Cursor (editor, Cursor CLI, cloud agents)",
@@ -156,7 +156,7 @@
     "models": "own-plus",
     "local_models": null,
     "telemetry": null,
-    "pricing": "Free tier; Plus $8/mo (Grok and Composer models only); Premium $30, Super $100, Ultra $200/mo; Teams and Enterprise; third-party models billed at API list price from prepaid credit",
+    "pricing": "Free tier; Plus $8/mo; Premium $30, Super $100, Ultra $200/mo; Teams and Enterprise; plans include generous usage of Grok models, third-party models are billed separately at API list prices",
     "status": "renamed:Grok Build",
     "website": "https://grok.com/product/build",
     "sources": {
@@ -182,11 +182,12 @@
      "models: BYOK limited to OpenAI, Anthropic, Google, Azure OpenAI, AWS Bedrock (chat only); docs do not mention custom base URLs or local models — 'own-plus' vs 'curated' is a judgement call now that Grok is the default.",
      "Telemetry: data-use page only describes Privacy Mode (training/retention), nothing on client telemetry or whether it can be disabled.",
      "Whether 'web' (cloud agents) and Slack/'Grok Bot' should count as interfaces; only CLI confirmed from docs.",
-     "cursor/cursor repo is empty apart from README/SECURITY; stars are a weak adoption signal."
+     "cursor/cursor repo is empty apart from README/SECURITY; stars are a weak adoption signal.",
+     "Tier prices ($8/$30/$100/$200) rest on the 2026-12-30 check; the pricing page renders amounts client-side and they could not be re-verified on 2027-01-01."
     ],
-    "checked": "2026-10-15",
+    "checked": "2027-01-01",
     "fact_checked": {
-     "pricing": "2026-12-30"
+     "pricing": "2027-01-01"
     }
    },
    "status": "active"
@@ -249,7 +250,7 @@
      "Launch = Copilot technical preview 2021-06-29 (marketplace release date); Copilot CLI npm package first published 2025-09-25.",
      "Plans page did not show Business/Enterprise prices."
     ],
-    "checked": "2026-10-15",
+    "checked": "2027-01-01",
     "fact_checked": {
      "pricing": "2026-12-30"
     }
@@ -309,7 +310,7 @@
      "Quota page still lists free tiers (1,000 req/day Google account, 250/day unpaid key) alongside the replacement notice; unclear which free paths still work.",
      "Experimental Gemma router can call a local LiteRT-LM endpoint, but only as a router alongside Gemini, so local_models=false."
     ],
-    "checked": "2026-10-15"
+    "checked": "2027-01-01"
    },
    "status": "active",
    "aka": []
@@ -370,7 +371,7 @@
      "Telemetry: no telemetry statement found in the docs; the CLI shows no product analytics in code search, but the desktop app initialises Sentry error reporting when built with a DSN (packages/desktop/src/renderer/startup/sentry.ts). Left null.",
      "Launch date is the first GitHub release (0.0.45, 2025-05-14); the wider public launch announcement may be later (npm opencode-ai first published 2025-05-31)."
     ],
-    "checked": "2026-10-15"
+    "checked": "2027-01-01"
    },
    "status": "active",
    "aka": [
@@ -396,7 +397,8 @@
      "tui",
      "desktop",
      "web",
-     "chat-apps"
+     "chat-apps",
+     "mobile"
     ],
     "source": "open-source",
     "license": "MIT",
@@ -410,7 +412,7 @@
      "vendor": "https://github.com/openclaw/openclaw#readme",
      "website": "https://api.github.com/repos/openclaw/openclaw",
      "category": "https://openclaw.ai",
-     "interfaces": "https://github.com/openclaw/openclaw#readme",
+     "interfaces": "https://openclaw.ai",
      "source": "https://github.com/openclaw/openclaw/blob/HEAD/LICENSE",
      "license": "https://github.com/openclaw/openclaw/blob/HEAD/LICENSE",
      "models": "https://github.com/openclaw/openclaw#readme",
@@ -428,7 +430,7 @@
      "Telemetry is 'opt-in' for usage statistics, but a daily update check (version/OS in User-Agent, Cloudflare-derived location) is on by default. You could also describe that as 'on, opt-out'.",
      "OpenClaw Enterprise (an MIT control plane, announced 2026-09-29) is a separate project and is not covered here."
     ],
-    "checked": "2026-10-15"
+    "checked": "2027-01-01"
    },
    "status": "active",
    "aka": []
@@ -451,7 +453,9 @@
      "cli",
      "tui",
      "desktop",
-     "chat-apps"
+     "chat-apps",
+     "web",
+     "mobile"
     ],
     "source": "open-source",
     "license": "MIT",
@@ -484,7 +488,7 @@
      "There is an ACP adapter (acp_adapter/) for editor integration; 'ide-extension' was not added because I found no official extension.",
      "GitHub releases carry no binary assets, so github_release_downloads=false."
     ],
-    "checked": "2026-10-15"
+    "checked": "2027-01-01"
    },
    "status": "active",
    "aka": [],
@@ -515,7 +519,7 @@
     "license": "MIT",
     "models": "any",
     "local_models": true,
-    "telemetry": "on, opt-out",
+    "telemetry": "opt-in",
     "pricing": "Free, bring your own key or log in with a provider subscription",
     "status": "active",
     "website": "https://pi.dev",
@@ -539,10 +543,10 @@
     "open_questions": [
      "Status could also be 'acquired:Earendil' (acquired 2026-04-08, still actively developed). I used 'active' and named Earendil as vendor.",
      "Launch = first npm publish of @mariozechner/pi-coding-agent (2025-11-12, at version 0.6.2), so there may have been earlier releases. The pi-mono repo was created 2025-08-09.",
-     "Telemetry: enableInstallTelemetry defaults to true (anonymous install/update reports and provider attribution headers); enableAnalytics is opt-in and off.",
+     "Telemetry: 2027-01-01 — enableInstallTelemetry was removed from the repo (0 code-search hits); the only analytics setting is enableAnalytics, default false (opt-in), per settings.md.",
      "npm downloads are split: old package @mariozechner/pi-coding-agent (deprecated) and new @earendil-works/pi-coding-agent (from 2026-05-07). Sum both for history."
     ],
-    "checked": "2026-10-15"
+    "checked": "2027-01-01"
    },
    "status": "active",
    "aka": [
@@ -600,7 +604,7 @@
      "Launch = VS Code Marketplace first publish (2025-03-07); the repo was created 2025-03-10.",
      "'tui' assumed because the Kilo CLI is an OpenCode fork (OpenCode has a TUI); not separately confirmed in Kilo docs."
     ],
-    "checked": "2026-10-15"
+    "checked": "2027-01-01"
    },
    "status": "active",
    "aka": []
@@ -2588,6 +2592,168 @@
     "open_questions": [],
     "checked": "2026-12-30"
    }
+  },
+  {
+   "id": "paperclip",
+   "name": "Paperclip",
+   "vendor": "Paperclip",
+   "open_source": true,
+   "launch": "2026-03",
+   "repo": "paperclipai/paperclip",
+   "pricing": "Free and open source; self-hosted, no account required",
+   "kind": "general",
+   "notes": "Open-source app that orchestrates a team of AI agents to run work: org charts, budgets, goals and review for agents you bring (Claude Code, Codex, Cursor, OpenClaw and others). A Node.js server with a web UI and a CLI, self-hosted.",
+   "facts": {
+    "category": "general-agent",
+    "interfaces": [
+     "cli",
+     "web",
+     "api"
+    ],
+    "source": "open-source",
+    "license": "MIT",
+    "models": "any",
+    "local_models": null,
+    "telemetry": "on, opt-out",
+    "pricing": "Free and open source; self-hosted, no account required",
+    "status": "active",
+    "website": "https://paperclip.ing",
+    "sources": {
+     "name": "https://github.com/paperclipai/paperclip#readme",
+     "vendor": "https://api.github.com/repos/paperclipai/paperclip",
+     "website": "https://paperclip.ing",
+     "category": "https://github.com/paperclipai/paperclip#readme",
+     "interfaces": "https://github.com/paperclipai/paperclip#readme",
+     "source": "https://github.com/paperclipai/paperclip",
+     "license": "https://api.github.com/repos/paperclipai/paperclip",
+     "models": "https://github.com/paperclipai/paperclip#readme",
+     "local_models": null,
+     "pricing": "https://github.com/paperclipai/paperclip#readme",
+     "telemetry": "https://github.com/paperclipai/paperclip#readme",
+     "launch": "https://api.github.com/repos/paperclipai/paperclip",
+     "status": "https://api.github.com/repos/paperclipai/paperclip",
+     "adoption": "https://api.github.com/repos/paperclipai/paperclip",
+     "notes": "https://github.com/paperclipai/paperclip#readme"
+    },
+    "confidence": "high",
+    "open_questions": [
+     "launch uses the repo creation date (2026-03-02); the first release date was not checked.",
+     "local_models is not documented either way; left null.",
+     "Telemetry is on by default and disableable (PAPERCLIP_TELEMETRY_DISABLED=1 or telemetry.enabled:false); experimental OTel tracing is separate and opt-in.",
+     "No npm or VS Code identifier verified this week; the README says the CLI runs from npm's cache."
+    ],
+    "checked": "2027-01-01"
+   },
+   "status": "active",
+   "aka": []
+  },
+  {
+   "id": "freefall",
+   "name": "Freefall",
+   "vendor": "Walid Boulanouar",
+   "open_source": true,
+   "launch": "2026-12",
+   "repo": "walidboulanouar/freefall",
+   "pricing": "Free, bring your own key or a local model",
+   "kind": "general",
+   "notes": "Open-source voice and screen agent for macOS (Windows and Linux in preview) that acts on the computer with any model, including local ones via Ollama, LM Studio or vLLM; the maker says it has no telemetry. The README warns about look-alike sites and repos.",
+   "facts": {
+    "category": "general-agent",
+    "interfaces": [
+     "cli",
+     "desktop",
+     "api"
+    ],
+    "source": "open-source",
+    "license": "MIT",
+    "models": "any",
+    "local_models": true,
+    "telemetry": "none",
+    "pricing": "Free, bring your own key or a local model",
+    "status": "active",
+    "website": "https://freefall.run",
+    "sources": {
+     "name": "https://github.com/walidboulanouar/freefall",
+     "vendor": "https://api.github.com/repos/walidboulanouar/freefall",
+     "website": "https://freefall.run",
+     "category": "https://raw.githubusercontent.com/walidboulanouar/freefall/HEAD/README.md",
+     "interfaces": "https://raw.githubusercontent.com/walidboulanouar/freefall/HEAD/README.md",
+     "source": "https://github.com/walidboulanouar/freefall",
+     "license": "https://api.github.com/repos/walidboulanouar/freefall",
+     "models": "https://raw.githubusercontent.com/walidboulanouar/freefall/HEAD/README.md",
+     "local_models": "https://raw.githubusercontent.com/walidboulanouar/freefall/HEAD/README.md",
+     "pricing": "https://raw.githubusercontent.com/walidboulanouar/freefall/HEAD/README.md",
+     "telemetry": "https://raw.githubusercontent.com/walidboulanouar/freefall/HEAD/README.md",
+     "launch": "https://api.github.com/repos/walidboulanouar/freefall",
+     "status": "https://api.github.com/repos/walidboulanouar/freefall",
+     "adoption": "https://api.github.com/repos/walidboulanouar/freefall",
+     "notes": "https://raw.githubusercontent.com/walidboulanouar/freefall/HEAD/README.md"
+    },
+    "confidence": "high",
+    "open_questions": [
+     "launch uses the repo creation date (2026-12-15); earlier release dates were not checked.",
+     "Windows and Linux builds are preview; the macOS app is the stable surface.",
+     "Telemetry 'none' is the maker's own statement in the README.",
+     "Author known by GitHub handle (walidboulanouar); no company named in the README."
+    ],
+    "checked": "2027-01-01"
+   },
+   "status": "active",
+   "aka": [],
+   "app_downloads": "walidboulanouar/freefall"
+  },
+  {
+   "id": "openwork",
+   "name": "OpenWork",
+   "vendor": "Different AI",
+   "open_source": true,
+   "launch": "2026-01",
+   "repo": "different-ai/openwork",
+   "pricing": "Free desktop app (MIT); paid OpenWork subscription for the Den control plane in production, free up to 5 users",
+   "kind": "general",
+   "notes": "Open-source desktop app (macOS, Windows, Linux) where AI agents do real work on your own files; works with any of 50+ model providers and your own keys, built on OpenCode. The repo is open core: everything outside /ee is MIT; the Den control plane under /ee is a source-available enterprise licence.",
+   "facts": {
+    "category": "general-agent",
+    "interfaces": [
+     "desktop",
+     "cli"
+    ],
+    "source": "open-core",
+    "license": "MIT",
+    "models": "any",
+    "local_models": true,
+    "telemetry": null,
+    "pricing": "Free desktop app (MIT); paid OpenWork subscription for the Den control plane in production, free up to 5 users",
+    "status": "active",
+    "website": "https://openworklabs.com",
+    "sources": {
+     "name": "https://github.com/different-ai/openwork",
+     "vendor": "https://github.com/different-ai/openwork/blob/HEAD/LICENSE",
+     "website": "https://openworklabs.com",
+     "category": "https://raw.githubusercontent.com/different-ai/openwork/HEAD/README.md",
+     "interfaces": "https://raw.githubusercontent.com/different-ai/openwork/HEAD/README.md",
+     "source": "https://github.com/different-ai/openwork",
+     "license": "https://github.com/different-ai/openwork/blob/HEAD/LICENSE",
+     "models": "https://raw.githubusercontent.com/different-ai/openwork/HEAD/README.md",
+     "local_models": "https://raw.githubusercontent.com/different-ai/openwork/HEAD/README.md",
+     "pricing": "https://github.com/different-ai/openwork#licensing",
+     "telemetry": null,
+     "launch": "https://api.github.com/repos/different-ai/openwork",
+     "status": "https://api.github.com/repos/different-ai/openwork",
+     "adoption": "https://api.github.com/repos/different-ai/openwork",
+     "notes": "https://github.com/different-ai/openwork#licensing"
+    },
+    "confidence": "high",
+    "open_questions": [
+     "launch uses the repo creation date (2026-01-14); the first release date was not checked.",
+     "local_models: the README model picker shows Ollama and 'connect any OpenAI-compatible server' is documented — judged true; a dedicated local-models page was not read.",
+     "Telemetry: no statement found in the README this week; left null.",
+     "Vendor 'Different AI, Inc.' per the LICENSE copyright; the company page was not opened."
+    ],
+    "checked": "2027-01-01"
+   },
+   "status": "active",
+   "aka": []
   }
  ],
  "facts_checked": "2026-10-15"
