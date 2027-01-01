@@ -4240,17 +4240,22 @@
      "stock": "in",
      "src": "https://www.scan.co.uk/products/msi-edgemesa-n-aiplus-silver-nvidia-rtx-spark-n1x-20-core-cpu-6144-core-gpu-128gb-unified-memory-4tb",
      "quote": "£8,399.99 Get it Tomorrow"
+    },
+    {
+     "date": "2027-01-01",
+     "region": "US",
+     "currency": "USD",
+     "amount": 7683.99,
+     "tax": "excl",
+     "basis": "cheapest new in stock (CDW)",
+     "stock": "in",
+     "src": "https://www.cdw.com/product/msi-edgemesa-n-ai-xa-082us-ai-desktop-nvidia-rtx-spark-n1x-128gb-unifi/9321402",
+     "quote": "$7,683.99"
     }
    ],
    "bw_gbps": 300,
    "note": "Windows desktops with NVIDIA's N1X chip, from ASUS and MSI; the launch price is MSI's",
    "unavailable": {
-    "US": {
-     "date": "2027-01-01",
-     "src": "https://www.cdw.com/product/msi-edgemesa-n-ai-xa-082us-ai-desktop-nvidia-rtx-spark-n1x-128gb-unifi/9321402",
-     "kind": "out",
-     "note": "CDW listings were backorder or estimated-in-stock, not buy-now"
-    },
     "EU": {
      "date": "2027-01-01",
      "src": "https://www.alternate.de/listing.xhtml?q=RTX+Spark",
@@ -4379,17 +4384,6 @@
      "stock": "in",
      "src": "https://de.gmktec.com/products/gmktec-evo-x5-pro-ai-max-495",
      "quote": "€6.599,00"
-    },
-    {
-     "date": "2027-01-01",
-     "region": "UK",
-     "currency": "GBP",
-     "amount": 5299.0,
-     "tax": "incl",
-     "basis": "cheapest new in stock (GMKtec official UK store (gmktec.uk))",
-     "stock": "in",
-     "src": "https://www.gmktec.uk/products/gmktec-evo-x5-pro-ai-max-pro-495-mini-pc",
-     "quote": "£5,299.00"
     }
    ],
    "unavailable": {
@@ -4398,6 +4392,12 @@
      "src": "https://jp.gmktec.com/products/gmktec-evo-x5-pro-amd-ryzen%E2%84%A2ai-max-pro-495-%E3%83%9F%E3%83%8Bpc",
      "kind": "unverifiable",
      "note": "GMKtec Japan lists the price but no explicit stock line"
+    },
+    "UK": {
+     "date": "2027-01-01",
+     "src": "https://www.gmktec.uk/products/gmktec-evo-x5-pro-ai-max-pro-495-mini-pc",
+     "kind": "unverifiable",
+     "note": "the store's UK price excludes VAT, so it does not count as a UK buy-now price"
     }
    }
   },
@@ -4410,7 +4410,7 @@
    "mem_gb": 192,
    "bw_gbps": 273,
    "launch": "2026-12",
-   "note": "CHUWI's own store lists 192 GB LPDDR5X-8533 unified memory, up to 160 GB allocatable as VRAM",
+   "note": "CHUWI's own store lists 192 GB LPDDR5X-8533 unified memory, up to 160 GB allocatable as VRAM; the launch price is a discount off the regular $8,199.00",
    "prices": [
     {
      "date": "2026-12-23",
@@ -4440,7 +4440,7 @@
    "mem_gb": 128,
    "bw_gbps": 256,
    "launch": "2026-12",
-   "note": "CHUWI's own store lists 128 GB LPDDR5X-8000 unified memory, up to 96 GB allocatable as VRAM",
+   "note": "CHUWI's own store lists 128 GB LPDDR5X-8000 unified memory, up to 96 GB allocatable as VRAM; the launch price is a discount off the regular $4,499.00",
    "prices": [
     {
      "date": "2026-12-23",
