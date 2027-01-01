@@ -182,8 +182,7 @@
      "models: BYOK limited to OpenAI, Anthropic, Google, Azure OpenAI, AWS Bedrock (chat only); docs do not mention custom base URLs or local models — 'own-plus' vs 'curated' is a judgement call now that Grok is the default.",
      "Telemetry: data-use page only describes Privacy Mode (training/retention), nothing on client telemetry or whether it can be disabled.",
      "Whether 'web' (cloud agents) and Slack/'Grok Bot' should count as interfaces; only CLI confirmed from docs.",
-     "cursor/cursor repo is empty apart from README/SECURITY; stars are a weak adoption signal.",
-     "Tier prices ($8/$30/$100/$200) rest on the 2026-12-30 check; the pricing page renders amounts client-side and they could not be re-verified on 2027-01-01."
+     "cursor/cursor repo is empty apart from README/SECURITY; stars are a weak adoption signal."
     ],
     "checked": "2027-01-01",
     "fact_checked": {

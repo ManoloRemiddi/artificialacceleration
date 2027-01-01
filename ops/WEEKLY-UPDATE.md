@@ -623,7 +623,7 @@ gh run view "$(gh run list --workflow update-tracker --limit 1 --json databaseId
 
 | Symptom | Likely meaning | What to do |
 |---|---|---|
-| Issue "Refresh job failing" is open | the model source failed; the rest still updates | read the log. A 410 or 404 usually names the new address in its message. Documentation: https://artificialanalysis.ai/data-api/docs. The code is `pipeline/fetch.py`. The key is a GitHub secret, so test by pushing the fix and watching the run |
+| Issue "Refresh job failing" is open | the model source failed; the rest still updates | read the log. The real error is the line just above `Process completed with exit code 1`. GitHub also prints the script itself at the top of each step, including error messages that never happened (for example "AA_API_KEY secret is not set"): those are not the cause. A 410 or 404 usually names the new address in its message. Documentation: https://artificialanalysis.ai/data-api/docs. The code is `pipeline/fetch.py`. The key is a GitHub secret, so test by pushing the fix and watching the run |
 | "no releases left for ..." | a lab was renamed by the source | add the new name to `aa_names` in `build/labs.json`; keep the old one |
 | "card prices for ... were last read ..." | a shop changed its page or refuses the server | open the page yourself. Changed layout: repair that shop in `pipeline/fetch_retail.py`. Refusal: do not work around it. Look for another shop in that country that allows reading and shows price **and** stock, and ask the owner before switching |
 | A number jumps or falls to zero | often the source, not the world | check the source by hand before believing or removing it |
