@@ -93,7 +93,8 @@
   "hex_light": "#232a36",
   "mark": "<svg viewBox=\"0 0 24 24\" fill=\"#cbd5e1\"><path d=\"M17.6 3h3.1l-6.9 7.9L22 21h-6.1l-4.3-5.6L6.6 21H3.4l7.3-8.4L2.6 3h6.2l4 5.3L17.6 3Zm-1.1 16.1h1.7L7 4.8H5.2l11.3 14.3Z\"/></svg>",
   "aa_names": [
-   "SpaceXAI"
+   "SpaceXAI",
+   "SpaceX"
   ],
   "notable": [
    "Grok 4.3",

@@ -53,6 +53,10 @@ def whole_text(url):
     return html.unescape(re.sub(r"<[^>]+>", " ", h))
 
 
+# a shop that says so prices before tax, while the site lists UK, EU and Japanese prices with tax
+BEFORE_TAX = re.compile(r"prices? (shown |listed )?(exclude|excludes|do not include|are exclusive of|are shown without) vat|preise (zzgl\.?|ohne|exkl\.?) (mwst|mehrwertsteuer)", re.I)
+
+
 def check(o):
     url = o["url"]
     if not pa.allowed(url):
@@ -63,6 +67,8 @@ def check(o):
         texts.insert(1, whole_text(url))
     except Exception:
         pass
+    if o.get("region") != "US" and any(BEFORE_TAX.search(re.sub(r"\s+", " ", t or "")) for t in texts):
+        return "the page says its prices exclude VAT, and the site lists prices with tax: record it as unavailable"
     for text in texts:
         if not text:
             continue

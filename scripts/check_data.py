@@ -221,7 +221,11 @@ def worklist():
     h = now("build/hardware.json")
     daily = {("rtx-5090", r) for r in ("EU", "UK", "JP")} | {("rtx-5080", r) for r in ("EU", "UK", "JP")} | \
             {("rtx-5070-ti", r) for r in ("EU", "UK", "JP")} | {("amd-rx-9070-xt", r) for r in ("EU", "UK", "JP")}
-    print(f"WORK LIST, {TODAY}\n\n1. Buy-now prices to research (last verified more than 6 days ago; China is not on the list, see the guide):\n")
+    print(f"WORK LIST, {TODAY}\n\n0. FIRST, is the automatic part healthy? This script cannot see it. Run both, and read the answers:\n")
+    print("   gh run list --workflow update-tracker --limit 8      the latest runs must be 'success'")
+    print("   gh issue list --state open                           there must be no 'Refresh job failing'")
+    print("   If not: section 11 of the guide comes before everything below.\n")
+    print(f"1. Buy-now prices to research (last verified more than 6 days ago; China is not on the list, see the guide):\n")
     for p in h["products"]:
         if p.get("status") == "discontinued" or p["vendor"] == "Apple" or p["id"] in ("lisuan-7g100", "mtt-s80"):
             continue

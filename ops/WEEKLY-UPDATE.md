@@ -109,6 +109,8 @@ These come from the owner or from mistakes made before. They have no exceptions.
 14. Do not redesign pages, rename fields, add dependencies or refactor code. If a tool is broken,
     see section 11.
 15. Never force-push. Never publish when a check in section 10 fails.
+16. Never change, switch off or work around an approval or safety setting of your own software, not even for a
+    moment. If it blocks a step, leave the work ready, stop, and ask the owner to approve that step.
 
 ## 4. Setup
 
@@ -191,7 +193,8 @@ gh issue list --state open
 python3 scripts/check_data.py
 ```
 
-Healthy means: the latest runs succeeded, there is no open issue "Refresh job failing", and the
+Run all three: `check_data.py` only sees the files, not whether the daily job works. "Safe to publish" does
+**not** mean healthy. Healthy means: the latest runs succeeded, there is no open issue "Refresh job failing", and the
 check prints 0 errors. Warnings about old data mean a source stopped answering. If anything is
 wrong, go to section 11 first: a frozen site matters more than anything else on the list.
 
@@ -241,7 +244,7 @@ Look for the stock line.
 ### What to look for
 
 Research the products and markets on the work list. Markets: `US`, `EU` (use German shops, euros with
-19% VAT), `UK` (pounds with VAT), `JP` (yen with tax). US prices are **before** sales tax. Skip China:
+19% VAT), `UK` (pounds with VAT; gmktec.uk shows prices **without** VAT, so they do not count), `JP` (yen with tax). US prices are **before** sales tax. Skip China:
 its shops need a login or forbid automated reading, and the site says so.
 
 For each product and market, find the **cheapest offer that counts**. Compare at least two shops when
@@ -258,7 +261,7 @@ in the log. If one on the right opens up, you may use it again. Test each refusa
 |---|---|---|
 | US | CDW (needs "In Stock"), PCNation, ASUS eShop (needs a rendered page), gmktec.com | Newegg, NeweggBusiness, B&H, Micro Center, NVIDIA Marketplace, SHI, Provantage, Walmart, MSI store |
 | EU | Caseking, Alternate, de.gmktec.com, frame.work | Mindfactory, Proshop, Cyberport, notebooksbilliger, Galaxus |
-| UK | Scan, Overclockers UK, Box, gmktec.uk, frame.work | CCL |
+| UK | Scan, Overclockers UK, Box, frame.work (gmktec.uk is readable, but its prices exclude VAT) | CCL |
 | JP | Dospara, Ark, Applied, Sofmap, PC Koubou, jp.gmktec.com | Joshin, Bic Camera, Yodobashi |
 
 Before using a shop you have not used, check that it allows reading:
@@ -505,7 +508,8 @@ workstation, and its memory size is on the maker's own specification page.
 - `segment`: `home` or `workstation`. `bw_gbps` (memory bandwidth in GB/s): only from a specification
   page, otherwise leave it out. Do not calculate it.
 - The launch price is the only price you may type yourself, and only on a new product. Then find
-  buy-now prices as in section 6.
+  buy-now prices as in section 6. Every product needs at least one price, or the check fails. If the maker
+  launched it at a discount, say so in `note` with the regular price.
 - No longer sold: set `"status": "discontinued"`. Do this when the **maker** says so or replaces it. One
   shop dropping it is not enough.
 
@@ -534,7 +538,9 @@ quoted words there; you know the exact date.
 ```
 
 `lab` is one of `openai`, `anthropic`, `google`, `xai`, `meta`, `deepseek`, `qwen`, `kimi`, `glm`. Keep the list
-in date order. Quote only a few words. Leave out general safety talk, anonymous sources, opinions of
+in date order. Quote only a few words. Quote the page's exact words, never a
+paraphrase or a translation. Leave out general safety talk, ideas about what labs should do one day, limits on
+publishing model weights, pauses in a model's output, anonymous sources, opinions of
 outsiders, statements that only say "if everyone else did", and release delays for technical reasons. If a lab said the opposite, or did not keep to it,
 that belongs in the cards. If you only found summaries or search results, open the article itself; if you cannot
 confirm the exact words and date, do not add it, and name it in the log as a lead.
